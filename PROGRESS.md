@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 1 — rascunho da especificação aguardando aprovação
-- **Próximo passo:** Após aprovação da Fase 1, iniciar a Fase 2 (briefing de design)
+- **Ciclo/fase/etapa atuais:** Fase 1 concluída
+- **Próximo passo:** Fase 2 — interfaces e marca (definir ferramentas e gerar o briefing de design)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -21,3 +21,4 @@
 | Fase | Entrega | Quem validou | Data |
 |---|---|---|---|
 | 0 | Triagem de porte e repositório inicial | Erick | 2026-12-22 |
+| 1 | Especificação inicial e ideias | Erick | 2026-12-22 |
