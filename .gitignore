@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# Dados de atividade (não versionar)
+sessoes.csv
+
 # Sistema e editores
 .DS_Store
 Thumbs.db

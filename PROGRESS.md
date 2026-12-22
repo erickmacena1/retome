@@ -1,19 +1,20 @@
 # PROGRESS
 
-- **Projeto:** pendente (sugestão: Retome)
+- **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 0 concluída; Fase 1 não iniciada
-- **Próximo passo:** Fase 1 — entrevista para a especificação inicial
+- **Ciclo/fase/etapa atuais:** Fase 1 — rascunho da especificação aguardando aprovação
+- **Próximo passo:** Após aprovação da Fase 1, iniciar a Fase 2 (briefing de design)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Nome definitivo do projeto (pré-requisito da Fase 7; definir até o fim da Fase 2).
-- Confirmar se o projeto trata dados pessoais ou sigilosos que agentes não devem ler, citar ou registrar.
+- Nenhuma pendência aberta.
 
 ## Decisões vigentes
 
 - Porte Médio — triagem da Fase 0.
+- Nome definitivo: Retome — Fase 1.
+- Apenas metadados de atividade, sem dados sensíveis; registros de uso não vão para o repositório — Fase 1.
 
 ## Tabela de validações
 
