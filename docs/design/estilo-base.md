@@ -3,7 +3,7 @@
 ## Identidade e tom
 
 - **Direção:** “Papel e tinta” — acolhedora, calma, natural e editorial, com personalidade gráfica vinda do Caco.
-- **Promessa visual:** uma interface de leitura silenciosa e espaçosa; o passatempo ReadEra é sempre o protagonista da Início, sem ruído e sem confirmação.
+- **Promessa visual:** uma interface calma, silenciosa e espaçosa; o passatempo escolhido é sempre o protagonista da Início, sem ruído e sem confirmação.
 - **Tom de voz:** curto, direto e gentil em pt-BR; orienta sem culpar, sem gamificação e sem exclamações em excesso.
 - **Referências:** identidade compartilhada do Caco em grafismo expressivo (traço preto artesanal, áreas preenchidas e espaços transparentes); a interface usa formas limpas e funcionais, sem imitar o traço à mão nos componentes.
 - **Plataforma:** Android nativo, celular em retrato, tema claro/escuro seguindo o sistema, sem login, backend ou internet.
@@ -94,11 +94,12 @@
 - **Botão secundário:** contorno 1,5 dp `outline`, fundo transparente, texto `text`; mesma altura e raio do primário.
 - **Botão de texto:** apenas rótulo em `accent` ou `text`, alvo de 48 dp, sem caixa.
 - **Cartão:** `surface`, borda 1 dp `border`, raio 16 dp, padding de 16–20 dp.
-- **Cartão de destaque (Início):** `surface`, raio 20 dp, padding de 24 dp; é o próprio alvo de toque do passatempo, sem botão de confirmação separado.
+- **Cartão de destaque (Início):** `surface`, raio 20 dp, padding de 24 dp; é o alvo principal de toque para iniciar a sessão, sem botão de confirmação separado; o ícone de editar nome é um alvo separado de 48 dp no canto superior direito e não inicia a sessão.
 - **Controle segmentado:** trilho em `surfaceMuted`, raio 12 dp, altura 48 dp; segmento selecionado em `primary` com texto `onPrimary`; segmentos não selecionados em `textMuted`.
 - **Chip de status:** pílula de 28–32 dp de altura, ícone de 16 dp + rótulo 13/18 sp peso 600; cores conforme seção de acessibilidade.
 - **Linha de lista:** ícone 24 dp à esquerda, título 16/22 sp peso 500, subtítulo 13/18 sp em `textMuted`, seta à direita; alvo de 56 dp.
 - **Campo numérico:** altura 52 dp, borda 1,5 dp `outline`, raio 12 dp, sufixo “min” em `textMuted`; foco com borda `accent` de 2 dp; acompanhado de botões − e + de 48 dp.
+- **Campo de texto:** altura 52 dp, borda 1,5 dp `outline`, raio 12 dp, rótulo e texto de apoio em 13/18 sp `textMuted`; foco com borda `accent` de 2 dp; linha única.
 - **Aviso inline:** fundo `warningTint` com texto `onWarningTint`, ícone de 20 dp, texto 14/20 sp; não bloqueia a ação principal.
 - **Erro inline / painel de erro:** fundo `dangerTint` com texto `onDangerTint`, ícone de 20–24 dp; ações “Tentar novamente” (primária) e “Escolher outra pasta” / “Abrir Configurações” (secundária/texto).
 - **Dialog:** superfície `surface`, raio 24 dp, padding de 24 dp, scrim de 32% preto; título 20/26 sp peso 600, corpo 15/22 sp; ações alinhadas à direita, destrutiva em `danger`.
@@ -119,19 +120,18 @@
 - Todo texto normal deve ter contraste mínimo 4,5:1 e texto grande mínimo 3:1; componentes e ícones essenciais, 3:1.
 - Não usar apenas cor para status, seleção ou erro; sempre acompanhar de ícone e/ou texto.
 - Alvos de toque mínimos de 48 dp; permitir que botões e linhas cresçam com fonte ampliada, sem cortar texto; suportar escala de fonte do Android e rolagem vertical.
-- Rótulos de acessibilidade em pt-BR para ações, controles e status; o cartão da Início é um único botão acessível com rótulo “Abrir ReadEra e iniciar sessão de leitura”.
+- Rótulos de acessibilidade em pt-BR para ações, controles e status; o cartão da Início é um botão acessível com rótulo “Iniciar sessão de [nome exibido da atividade]” e o ícone de lápis é anunciado como “Editar nome da atividade”.
 - Ordem de foco lógica, títulos de tela anunciados e foco visível de 2 dp em `accent`.
 
-## Bloco de diretrizes gerais (copiar literalmente no Prompt 1)
+## Bloco de diretrizes gerais (copiar literalmente no Prompt 1 — somente tema claro)
 
 ```text
 Design the Android app Retome in Brazilian Portuguese (pt-BR).
-Product: a calm personal Android app that replaces unconscious social media opening with ReadEra. Opening Retome and tapping the ReadEra card starts a reading session in at most two taps, with no confirmation.
-Visual direction "Paper and ink": warm, calm, editorial, spacious. Light theme: bg #F5F2EB, surface #FFFDF9, text #171717, muted #57524A, border #D8D1C4, outline #6B655B. Dark theme: bg #171717, surface #232220, text #F5F2EB, muted #BDB6A8, border #3D3A33, outline #8E8779.
-Accents: blue-gray #4E7385 / #9EBFCE (links, selection, info), mustard #D5AD58 / #E1BC6B (pending/warning), burnt red #B24B3C / #E58F7F (errors, destructive only) for light/dark. Primary button: #171717 bg, #FFFDF9 text (light); #F5F2EB bg, #171717 text (dark). Destructive button: #B24B3C bg, #FFFDF9 text (light); #E58F7F bg, #171717 text (dark). Minimal shadows; use borders and spacing.
-Typography: Plus Jakarta Sans, weights 400/500/600/700; hero 32sp bold, screen titles 20sp bold, section titles 16-18sp semibold, body 15-16sp, labels 12-14sp; tabular numbers for times.
-Layout: Android phone portrait 360x800dp, single column, 20dp side margins, 4dp spacing grid, vertical gaps 8/12/16/24/32dp. Cards radius 16dp with 1dp border; buttons and fields radius 12dp; dialogs radius 24dp. Touch targets 48dp+; primary buttons 52dp high. Top app bar: back arrow on secondary screens, title left, optional right text action. Use only the standard Android status bar as chrome; no browser chrome.
-Components: ink-filled primary button, outlined secondary button, text button, grouped cards, segmented control with ink-selected segment, status chips with icon and text, list rows with chevrons.
-Character Caco: white-tufted marmoset in bold hand-drawn black ink cartoon style: thick expressive outlines, varied line weight, filled ink areas, transparent negative space, no white fills, no gradients, no 3D. Use off-white ink on dark theme. Show Caco only where specified. Other icons: Material Symbols Rounded, 24dp, 2dp stroke.
-Copy: all interface text in Brazilian Portuguese with correct accents; no lorem ipsum. Do not design Android system screens, the share sheet, or the folder picker. Do not add extra features or navigation.
+Product: a calm Android app replacing unconscious social media opening with chosen activities. Tapping the Home activity card starts a session in at most two taps, with no confirmation. Each activity has a runtime app name (default title) and optional custom activity name (title when set, app name secondary). Never use real app brands/logos; use "Nome do app" for runtime app names.
+"Paper and ink": warm, calm, editorial, spacious. Light: bg #F5F2EB, surface #FFFDF9, text #171717, muted #57524A, border #D8D1C4, outline #6B655B. Accents: blue-gray #4E7385 (links, selection, info), mustard #D5AD58 (warning), burnt red #B24B3C (errors/destructive). Primary button #171717 bg, #FFFDF9 text; destructive #B24B3C bg, #FFFDF9 text. Minimal shadows; use borders.
+Font: Plus Jakarta Sans 400-700; hero 32sp bold, screen title 20sp bold, section 16-18sp semibold, body 15-16sp, labels 12-14sp; tabular numbers.
+Layout: Android portrait 360x800dp, single column, 20dp margins, 4dp grid. Cards radius 16dp + 1dp border; buttons/fields 12dp; dialogs 24dp; touch targets 48dp+; primary buttons 52dp. Standard Android status bar only; no bottom navigation.
+Components: ink primary button, outlined secondary button, text button, grouped cards, segmented control with ink-selected segment, status chips (icon + text), list rows with chevrons, text field with supporting text, centered modal dialog with scrim.
+Caco: white-tufted marmoset in bold hand-drawn black ink style: thick expressive outlines, varied line weight, filled ink areas, transparent negative space, no white fills/gradients/3D. Show only where specified. Other icons: Material Symbols Rounded 24dp.
+Copy: Brazilian Portuguese with accents. Light-theme screens only. Do not design Android system screens, share sheet or folder picker; do not add extra features or navigation.
 ```

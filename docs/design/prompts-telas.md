@@ -1,140 +1,57 @@
 # Prompts de telas — Retome
 
-Ferramenta: Google Stitch (ver `docs/design/notas-ferramenta.md`).
+Este arquivo contém prompts para gerar **7 telas de referência no tema claro** (5 + 2) no Google Stitch. O tema escuro não é gerado no Stitch: depois de gerar e exportar as telas claras em HTML, o tema escuro é derivado manualmente a partir desses HTMLs, trocando os tokens de cor e a tinta do Caco conforme `docs/design/estilo-base.md`, sem mudar layout nem componentes.
 
-- Use os prompts na ordem, na mesma sessão e no mesmo projeto do Stitch, em modo **App** (mobile), retrato 360 × 800 dp.
-- Os prompts estão em inglês para melhor aderência à ferramenta; toda a cópia da interface está definida em português do Brasil.
-- Antes do Prompt 1, anexe `docs/design/referencias/ficha.png` como referência do personagem, se a ferramenta permitir; ela é referência do Caco, não de layout ou estilo.
-- O limite confirmado é de até 5 telas por geração; por isso as 32 telas estão divididas em 7 prompts. Aguarde a geração de cada prompt antes de enviar o próximo.
-- Exporte a imagem de cada tela gerada para `docs/design/telas/` com o nome exato indicado em cada item (formato `NN-tela-estado-tamanho`, acrescido da extensão do arquivo exportado; prefira PNG).
+- **Antes do Prompt 1:** anexe `docs/design/referencias/ficha.png` ao projeto, use o modo **App**, tela Android retrato 360 × 800 dp e mantenha a mesma sessão/projeto para os dois prompts.
+- **Nomes dos arquivos claros:** `NN-tela-estado-claro-360x800.png`. Os arquivos finais escuros derivados usarão `escuro` no lugar de `claro`.
+- **Marcas de apps:** nenhuma marca real deve aparecer. Onde a interface exibe o nome do app em tempo de execução, os prompts usam literalmente o placeholder **“Nome do app”**; o ícone de app é um placeholder genérico (quadrado arredondado com glifo abstrato). **“Meu livro”** é apenas exemplo de nome de atividade digitado pelo usuário.
+- **Caco:** use a ficha apenas como referência de grafismo (traço preto grosso, áreas preenchidas, espaços transparentes, sem preenchimento branco, gradiente, 3D ou moldura). As ilustrações geradas são placeholders.
 
-## Prompt 1
+## Prompt 1 — boas-vindas, Início e Histórico vazio (5 telas, tema claro)
+
+Copie o bloco abaixo inteiro, incluindo o bloco de diretrizes gerais de `estilo-base.md` e as 5 especificações.
 
 ```text
 Design the Android app Retome in Brazilian Portuguese (pt-BR).
-Product: a calm personal Android app that replaces unconscious social media opening with ReadEra. Opening Retome and tapping the ReadEra card starts a reading session in at most two taps, with no confirmation.
-Visual direction "Paper and ink": warm, calm, editorial, spacious. Light theme: bg #F5F2EB, surface #FFFDF9, text #171717, muted #57524A, border #D8D1C4, outline #6B655B. Dark theme: bg #171717, surface #232220, text #F5F2EB, muted #BDB6A8, border #3D3A33, outline #8E8779.
-Accents: blue-gray #4E7385 / #9EBFCE (links, selection, info), mustard #D5AD58 / #E1BC6B (pending/warning), burnt red #B24B3C / #E58F7F (errors, destructive only) for light/dark. Primary button: #171717 bg, #FFFDF9 text (light); #F5F2EB bg, #171717 text (dark). Destructive button: #B24B3C bg, #FFFDF9 text (light); #E58F7F bg, #171717 text (dark). Minimal shadows; use borders and spacing.
-Typography: Plus Jakarta Sans, weights 400/500/600/700; hero 32sp bold, screen titles 20sp bold, section titles 16-18sp semibold, body 15-16sp, labels 12-14sp; tabular numbers for times.
-Layout: Android phone portrait 360x800dp, single column, 20dp side margins, 4dp spacing grid, vertical gaps 8/12/16/24/32dp. Cards radius 16dp with 1dp border; buttons and fields radius 12dp; dialogs radius 24dp. Touch targets 48dp+; primary buttons 52dp high. Top app bar: back arrow on secondary screens, title left, optional right text action. Use only the standard Android status bar as chrome; no browser chrome.
-Components: ink-filled primary button, outlined secondary button, text button, grouped cards, segmented control with ink-selected segment, status chips with icon and text, list rows with chevrons.
-Character Caco: white-tufted marmoset in bold hand-drawn black ink cartoon style: thick expressive outlines, varied line weight, filled ink areas, transparent negative space, no white fills, no gradients, no 3D. Use off-white ink on dark theme. Show Caco only where specified. Other icons: Material Symbols Rounded, 24dp, 2dp stroke.
-Copy: all interface text in Brazilian Portuguese with correct accents; no lorem ipsum. Do not design Android system screens, the share sheet, or the folder picker. Do not add extra features or navigation.
+Product: a calm Android app replacing unconscious social media opening with chosen activities. Tapping the Home activity card starts a session in at most two taps, with no confirmation. Each activity has a runtime app name (default title) and optional custom activity name (title when set, app name secondary). Never use real app brands/logos; use "Nome do app" for runtime app names.
+"Paper and ink": warm, calm, editorial, spacious. Light: bg #F5F2EB, surface #FFFDF9, text #171717, muted #57524A, border #D8D1C4, outline #6B655B. Accents: blue-gray #4E7385 (links, selection, info), mustard #D5AD58 (warning), burnt red #B24B3C (errors/destructive). Primary button #171717 bg, #FFFDF9 text; destructive #B24B3C bg, #FFFDF9 text. Minimal shadows; use borders.
+Font: Plus Jakarta Sans 400-700; hero 32sp bold, screen title 20sp bold, section 16-18sp semibold, body 15-16sp, labels 12-14sp; tabular numbers.
+Layout: Android portrait 360x800dp, single column, 20dp margins, 4dp grid. Cards radius 16dp + 1dp border; buttons/fields 12dp; dialogs 24dp; touch targets 48dp+; primary buttons 52dp. Standard Android status bar only; no bottom navigation.
+Components: ink primary button, outlined secondary button, text button, grouped cards, segmented control with ink-selected segment, status chips (icon + text), list rows with chevrons, text field with supporting text, centered modal dialog with scrim.
+Caco: white-tufted marmoset in bold hand-drawn black ink style: thick expressive outlines, varied line weight, filled ink areas, transparent negative space, no white fills/gradients/3D. Show only where specified. Other icons: Material Symbols Rounded 24dp.
+Copy: Brazilian Portuguese with accents. Light-theme screens only. Do not design Android system screens, share sheet or folder picker; do not add extra features or navigation.
 
-Create these 5 separate screens in the same project (App mode), 360x800dp portrait, in Brazilian Portuguese. The file names below are for saving the exported screenshots. Use the attached Caco reference only for the character; if exact reproduction is not possible, use a discreet single-color ink placeholder.
+Generate 5 light-theme screens, 360x800dp, consistent style. Use "Nome do app" placeholder; no real app brands.
 
-1. 01-boas-vindas-pendente-claro-360x800.png — Welcome/permissions, pending, light. No back arrow. Top-left wordmark "Retome"; centered Caco ink illustration (calm bust). Heading "Vamos preparar sua leitura"; subtitle "O Retome registra suas sessões no ReadEra e precisa de duas permissões do Android." Two stacked permission cards: (1) "Acesso ao uso", label "OBRIGATÓRIA", description "Permite perceber quando você sai do ReadEra para encerrar a sessão e registrar o tempo real.", status chip "Pendente", outlined button "Conceder acesso"; (2) "Notificações", description "Mostra o tempo decorrido, os avisos de bloco e a confirmação ao final.", status chip "Pendente", outlined button "Ativar notificações". Footnote "O Retome registra apenas atividade e duração — nunca o conteúdo dos seus livros." Bottom disabled primary button "Continuar" with helper "Conceda o Acesso ao uso para continuar." Vertical scroll if needed.
-2. 01-boas-vindas-pendente-escuro-360x800.png — Same as screen 1 in dark theme; dark tokens, off-white Caco and wordmark.
-3. 02-boas-vindas-negada-claro-360x800.png — Same welcome layout in light, after returning without permissions. "Acesso ao uso": chip "Negada" in red tone and helper "Sem o Acesso ao uso, a sessão não pode ser iniciada." "Notificações": chip "Negada" and helper "A leitura funciona, mas você não verá o tempo nem os avisos." Keep actions, footnote and disabled "Continuar".
-4. 02-boas-vindas-negada-escuro-360x800.png — Same as screen 3 in dark theme; dark tokens, off-white Caco and wordmark.
-5. 03-boas-vindas-concedida-claro-360x800.png — Same welcome layout in light, granted. Heading "Tudo pronto"; subtitle "As permissões estão concedidas. Você já pode começar a ler." Both cards show chip "Concedida" with check icon and no action button. Caco smiling; enabled primary button "Começar a ler"; keep footnote.
+1. 01-boas-vindas-permissoes-claro-360x800.png — Welcome/permissions, pending, no back arrow. Top-left wordmark "Retome"; centered Caco ink illustration (calm bust); heading "Vamos preparar suas sessões"; subtitle "O Retome registra suas sessões e precisa de duas permissões do Android." Permission cards: (1) "Acesso ao uso", label "OBRIGATÓRIA", description "Permite perceber quando você sai do passatempo para encerrar a sessão e registrar o tempo real.", chip "Pendente", outlined button "Conceder acesso"; (2) "Notificações", description "Mostra o tempo decorrido durante a sessão, os avisos de bloco e a confirmação ao final.", chip "Pendente", outlined button "Ativar notificações". Footnote "O Retome registra apenas atividade e duração — nunca o conteúdo dos apps." Bottom disabled primary button "Continuar", helper "Conceda o Acesso ao uso para continuar."
+
+2. 02-inicio-padrao-claro-360x800.png — Home default. Header: small simplified Caco head symbol + wordmark "Retome". Hero card is the tap target to start a session except the top-right pencil edit button. Card: label "PASSATEMPO"; pencil icon button top right (48dp, no text); large title "Nome do app"; body "Toque para iniciar a sessão."; chip "Blocos de 15 min" with clock icon; arrow affordance bottom right. Below, grouped card with two rows: "Histórico" (clock icon, subtitle "Sessões e totais", chevron) and "Configurações" (sliders icon, subtitle "Blocos, CSV e permissões", chevron).
+
+3. 03-inicio-bloqueado-claro-360x800.png — Home with usage access not granted. Same header and lower rows. Hero card keeps label "PASSATEMPO" and top-right pencil icon (enabled), title "Nome do app", 1.5dp mustard border and warning chip "Acesso ao uso pendente". Body "Conceda o Acesso ao uso para iniciar a sessão. O Retome usa essa permissão para encerrar a sessão automaticamente quando você sai do passatempo." Primary button "Conceder acesso"; text link "Entender as permissões". Card body not tappable; no notification banner.
+
+4. 04-inicio-editar-nome-claro-360x800.png — Home default with modal dialog open. Dim scrim over Home; centered 24dp-radius dialog. Title "Nome da atividade"; readonly row with generic app icon placeholder (rounded square, abstract glyph), label "Aplicativo", value "Nome do app"; text field labeled "Nome da atividade" with sample value "Meu livro" and supporting text "Se ficar em branco, mostramos o nome do app."; right-aligned actions "Cancelar" (text) and "Salvar" (ink primary). No keyboard.
+
+5. 05-historico-vazio-claro-360x800.png — History empty. Top app bar: back arrow, title "Histórico", disabled "Exportar". Centered Caco ink illustration (calm expression; placeholder allowed); heading "Nenhuma sessão registrada ainda"; body "Quando você iniciar um passatempo pelo Retome, suas sessões aparecem aqui."; outlined button "Ir para o Início". No segmented control or summary cards.
 ```
 
-## Prompt 2
+## Prompt 2 — Histórico com dados e Configurações (2 telas, tema claro)
+
+Use na mesma sessão/projeto, depois de conferir o Prompt 1.
 
 ```text
-Continue in the same Stitch project and session, following the general guidelines and design system already provided in Prompt 1. Do not repeat the general guidelines. Create these 5 separate screens, all 360x800dp portrait, in Brazilian Portuguese, with the exact output file names below:
+Continue the Retome Android app project in the same style, components and light theme only. Use the literal placeholder "Nome do app" for the runtime app name and generic app icons; never show real app brands. Generate 2 screens, both 360x800dp and light theme only.
 
-1. 03-boas-vindas-concedida-escuro-360x800.png — Same granted welcome screen as the light version, now in dark theme: dark tokens, off-white Caco and wordmark, both permissions "Concedida", enabled primary button "Começar a ler".
-2. 04-inicio-padrao-claro-360x800.png — Home screen, default state, light theme. Header: small simplified Caco head symbol in ink at left plus wordmark "Retome". Main hero card (whole card is the single tap target, no separate confirmation button): small label "PASSATEMPO", large title "ReadEra", body "Toque para abrir o ReadEra e iniciar a sessão.", small info chip "Blocos de 15 min" with clock icon, and a clear arrow affordance at bottom right. Below, a grouped card with two lockup rows: "Histórico" with clock icon, subtitle "Sessões e totais", chevron; "Configurações" with sliders icon, subtitle "Blocos, CSV e permissões", chevron. No bottom navigation.
-3. 04-inicio-padrao-escuro-360x800.png — Same Home default layout and copy as screen 2 in dark theme; dark tokens and off-white ink header symbol.
-4. 05-inicio-bloqueado-claro-360x800.png — Home with usage access not granted, light theme. Same header and same two secondary rows as Home default. Hero card keeps label "PASSATEMPO" and title "ReadEra", with a 1.5dp mustard border and status chip "Acesso ao uso pendente" in warning tone. Body "Conceda o Acesso ao uso para iniciar a sessão. O Retome usa essa permissão para encerrar a leitura automaticamente quando você sai do ReadEra." Primary button "Conceder acesso" and text link "Entender as permissões". The card is not tappable in this state; no notification banner.
-5. 05-inicio-bloqueado-escuro-360x800.png — Same blocked Home layout and copy as screen 4 in dark theme; dark tokens.
+1. 06-historico-dados-claro-360x800.png — History with data, Week selected, light theme only. Top app bar: back arrow, title "Histórico", enabled text action "Exportar" with share icon. Below, segmented control "Dia | Semana | Mês" with "Semana" selected (ink-filled segment). Summary: small label "Esta semana · 14–20 dez", large total "2 h 10 min" in tabular numbers, caption "8 sessões". Section "Por atividade" with one card row: generic app icon placeholder, primary text "Meu livro", secondary text "Nome do app", right-aligned total "2 h 10 min". Section "Sessões" with list grouped by day: day header "Hoje, 20 dez" with rows "09:12 · Meu livro — 32 min" and "07:40 · Meu livro — 18 min"; day header "Ontem, 19 dez" with rows "21:05 · Meu livro — 24 min" and "20:12 · Meu livro — menos de 1 min". Clean editorial list, no charts; vertical scroll.
+
+2. 07-configuracoes-padrao-claro-360x800.png — Settings screen, default state, light theme only. Top app bar: back arrow, title "Configurações". Vertical sections: "SESSÃO" card with "Intervalo dos blocos", helper "Avisos a cada bloco concluído, entre 5 e 120 minutos.", stepper with minus button, editable value "15 min", plus button; "ARMAZENAMENTO" card with "Pasta do CSV", value "Armazenamento interno do app", helper "sessoes.csv", outlined button "Escolher pasta"; "PERMISSÕES" card with "Acesso ao uso" status chip "Concedida" with check icon, helper "Encerra a sessão quando você sai do passatempo.", text action "Gerenciar", then "Notificações" status chip "Concedida", helper "Mostra o tempo decorrido durante a sessão, os avisos de bloco e a confirmação final.", text action "Gerenciar". Below the permissions card, text button "Entender as permissões". Vertical scroll, generous spacing.
 ```
 
-## Prompt 3
+## Prompts de ajuste (se necessário)
 
-```text
-Continue in the same Stitch project and session, following the general guidelines and design system already provided in Prompt 1. Do not repeat the general guidelines. Create these 5 separate screens, all 360x800dp portrait, in Brazilian Portuguese, with the exact output file names below:
-
-1. 06-inicio-aviso-notificacoes-claro-360x800.png — Home default state in light theme (same active ReadEra hero card and secondary rows as the approved default Home), plus a non-blocking inline warning banner between header and hero card: warning tone background, bell-off icon, text "Notificações desativadas. O tempo decorrido e os avisos de bloco não serão exibidos.", text action "Ativar". The ReadEra card remains fully active and tappable.
-2. 06-inicio-aviso-notificacoes-escuro-360x800.png — Same notification-warning Home state in dark theme; dark tokens.
-3. 07-historico-carregando-claro-360x800.png — History loading state, light theme. Top app bar with back arrow, title "Histórico", right text action "Exportar" with share icon shown disabled. Centered around 32dp accent spinner and text "Carregando sessões...". No segmented control, no summary cards.
-4. 07-historico-carregando-escuro-360x800.png — Same History loading state in dark theme; dark tokens.
-5. 08-historico-vazio-claro-360x800.png — History empty state, light theme. Top app bar with back arrow, title "Histórico", disabled "Exportar" action. Centered Caco ink illustration (calm expression; placeholder allowed), heading "Nenhuma leitura registrada ainda", body "Quando você abrir o ReadEra pelo Retome, suas sessões aparecem aqui.", outlined secondary button "Ir para o Início". No segmented control, no summary cards.
-```
-
-## Prompt 4
-
-```text
-Continue in the same Stitch project and session, following the general guidelines and design system already provided in Prompt 1. Do not repeat the general guidelines. Create these 5 separate screens, all 360x800dp portrait, in Brazilian Portuguese, with the exact output file names below:
-
-1. 08-historico-vazio-escuro-360x800.png — Same History empty state as the light version, now in dark theme: dark tokens and off-white ink Caco illustration.
-2. 09-historico-semana-claro-360x800.png — History with data, Week selected, light theme. Top app bar: back arrow, title "Histórico", enabled text action "Exportar" with share icon. Below, segmented control "Dia | Semana | Mês" with "Semana" selected (ink-filled segment). Summary: small label "Esta semana · 14–20 dez", large total "2 h 10 min" in tabular numbers, caption "8 sessões". Section "Por atividade" with one card row: book icon, "ReadEra", right-aligned total "2 h 10 min". Section "Sessões" with list grouped by day: day header "Hoje, 20 dez" with rows "09:12 · ReadEra — 32 min" and "07:40 · ReadEra — 18 min"; day header "Ontem, 19 dez" with rows "21:05 · ReadEra — 24 min" and "20:12 · ReadEra — menos de 1 min". Clean editorial list, no charts; vertical scroll.
-3. 09-historico-semana-escuro-360x800.png — Same History Week data screen as screen 2 in dark theme; dark tokens.
-4. 09-historico-dia-claro-360x800.png — History with data, Day selected, light theme. Same layout as the Week screen, but segmented control "Dia" selected, summary label "Hoje · 20 dez", total "50 min", caption "2 sessões"; activity row "ReadEra — 50 min"; session list with day header "Hoje, 20 dez" and rows "09:12 · ReadEra — 32 min" and "07:40 · ReadEra — 18 min"; "Exportar" enabled.
-5. 09-historico-dia-escuro-360x800.png — Same History Day data screen in dark theme; dark tokens.
-```
-
-## Prompt 5
-
-```text
-Continue in the same Stitch project and session, following the general guidelines and design system already provided in Prompt 1. Do not repeat the general guidelines. Create these 5 separate screens, all 360x800dp portrait, in Brazilian Portuguese, with the exact output file names below:
-
-1. 09-historico-mes-claro-360x800.png — History with data, Month selected, light theme. Same layout as the Week screen, but segmented control "Mês" selected, summary label "Este mês · dezembro", total "9 h 25 min", caption "34 sessões"; activity row "ReadEra — 9 h 25 min"; session list grouped by day with headers "Hoje, 20 dez", "Ontem, 19 dez" and "18 dez", each with realistic sample rows shown until the list scrolls; "Exportar" enabled.
-2. 09-historico-mes-escuro-360x800.png — Same History Month data screen in dark theme; dark tokens.
-3. 10-historico-erro-claro-360x800.png — History read error state, light theme. Top app bar with back arrow, title "Histórico", disabled "Exportar" action. Error panel: red-tone icon in tinted circle, heading "Não foi possível ler o arquivo de sessões", body "Não conseguimos abrir o sessoes.csv na pasta atual. Verifique se o arquivo existe ou escolha outra pasta.", primary button "Tentar novamente", outlined secondary button "Abrir Configurações". No segmented control.
-4. 10-historico-erro-escuro-360x800.png — Same History error state in dark theme; dark tokens.
-5. 11-configuracoes-padrao-claro-360x800.png — Settings screen, default state, light theme. Top app bar: back arrow, title "Configurações". Vertical sections: "LEITURA" card with "Intervalo dos blocos", helper "Avisos a cada bloco concluído, entre 5 e 120 minutos.", stepper with minus button, editable value "15 min", plus button; "ARMAZENAMENTO" card with "Pasta do CSV", value "Armazenamento interno do app", helper "sessoes.csv", outlined button "Escolher pasta"; "PERMISSÕES" card with "Acesso ao uso" status chip "Concedida" with check icon, helper "Encerra a sessão quando você sai do ReadEra.", text action "Gerenciar", then "Notificações" status chip "Concedida", helper "Mostra o tempo decorrido, os avisos de bloco e a confirmação final.", text action "Gerenciar". Below the permissions card, text button "Entender as permissões". Vertical scroll, generous spacing.
-```
-
-## Prompt 6
-
-```text
-Continue in the same Stitch project and session, following the general guidelines and design system already provided in Prompt 1. Do not repeat the general guidelines. Create these 5 separate screens, all 360x800dp portrait, in Brazilian Portuguese, with the exact output file names below:
-
-1. 11-configuracoes-padrao-escuro-360x800.png — Same Settings default screen in dark theme; dark tokens.
-2. 12-configuracoes-pendencias-claro-360x800.png — Settings with pending/denied permissions and chosen folder, light theme. Same layout as default Settings, but folder value "Downloads/Retome" with button "Alterar pasta"; "Acesso ao uso" status chip "Pendente" in warning tone, helper "Sem esta permissão, a sessão não pode ser iniciada.", action button "Conceder"; "Notificações" status chip "Negada" in red tone, helper "A leitura funciona, mas você não verá o tempo nem os avisos.", action button "Ativar". Keep interval "15 min" and "Entender as permissões".
-3. 12-configuracoes-pendencias-escuro-360x800.png — Same Settings pending/denied state in dark theme; dark tokens.
-4. 13-configuracoes-erro-csv-claro-360x800.png — Settings write error state, light theme. Use the chosen folder "Downloads/Retome", permissions granted and interval "15 min". Inside the storage section, directly below the folder row, add an inline error card in danger tint: error icon, heading "Não foi possível salvar o sessoes.csv", body "A pasta escolhida está indisponível ou sem permissão de escrita.", small primary button "Tentar novamente" and outlined/text button "Escolher outra pasta". Keep the rest of the screen as default Settings.
-5. 13-configuracoes-erro-csv-escuro-360x800.png — Same Settings CSV write-error screen as the light version in dark theme; dark tokens, danger tones adapted for dark, same "Tentar novamente" and "Escolher outra pasta" actions.
-```
-
-## Prompt 7
-
-```text
-Continue in the same Stitch project and session, following the general guidelines and design system already provided in Prompt 1. Do not repeat the general guidelines. Create these 2 separate screens, all 360x800dp portrait, in Brazilian Portuguese, with the exact output file names below:
-
-1. 14-configuracoes-conflito-claro-360x800.png — Settings screen in light theme with chosen folder "Downloads/Retome", permissions granted and interval "15 min", dimmed by a 32% black scrim, with a centered modal dialog: title "Já existe um sessoes.csv", body "A pasta escolhida já contém um arquivo de sessões. Substituir o arquivo existente pelo atual?", actions "Cancelar" as text button and "Substituir" as danger-filled button. Dialog radius 24dp; no merge option.
-2. 14-configuracoes-conflito-escuro-360x800.png — Same conflict dialog screen in dark theme; dark tokens.
-```
-
-## Prompts de ajuste
-
-Use apenas se a geração precisar de correção, um ajuste por vez, na mesma sessão. Eles não repetem o bloco de diretrizes gerais.
-
-### Ajuste 1 — Consistência global
-
-```text
-Apply to all generated screens: keep the same design tokens, typography, radii, borders and component styles already established. Remove any extra navigation, extra screens, bottom navigation, decorative gradients, heavy shadows or inconsistent colors. Keep every screen at 360x800dp portrait and in Brazilian Portuguese.
-```
-
-### Ajuste 2 — Caco como placeholder discreto
-
-```text
-On the welcome screens and the empty History screen, replace the Caco illustration with a discreet single-color ink placeholder illustration in the same position and size: simple hand-drawn ink silhouette, no white fills, no gradients, transparent background. Keep the layout and copy unchanged. Do not change the small Caco head symbol in the Home header.
-```
-
-### Ajuste 3 — Cópia em português e truncamento
-
-```text
-On all screens, verify all copy is in Brazilian Portuguese with correct accents and no truncated labels or ellipsis. Ensure these exact labels fit on one line where possible: "ReadEra", "Histórico", "Configurações", "Exportar", "Acesso ao uso", "Notificações", "Concedida", "Pendente", "Negada", "Tentar novamente", "Escolher outra pasta", "Substituir", "Cancelar". Preserve the layout.
-```
-
-### Ajuste 4 — Início com um toque
-
-```text
-On the Home default screen, make the whole ReadEra card the only tap target and remove any separate confirmation button or extra CTA inside it. Keep the visual affordance and the copy "Toque para abrir o ReadEra e iniciar a sessão." The card must still look clearly actionable.
-```
-
-### Ajuste 5 — Configurações acessíveis
-
-```text
-On the Settings screens, make the block interval stepper clearly show minus button, value "15 min" and plus button with at least 48dp touch targets. Ensure every permission status chip shows an icon plus the text label, never color alone, and that the actions "Conceder", "Ativar" and "Gerenciar" are clearly visible. Keep the layout and copy.
-```
-
-### Ajuste 6 — Tema escuro
-
-```text
-On the dark-theme screens, replace any remaining pure white surface, card or Caco fill with the approved dark-theme surface and off-white ink. Keep text contrast high and preserve the layout. Do not alter the light-theme screens.
-```
+1. **Caco placeholder:** “Revise all generated screens. Keep the Caco illustrations as graphic placeholders consistent with the attached reference ficha.png: thick expressive black ink outlines, filled ink areas, transparent negative space, no white fill, no gradient, no 3D, no shadows, no frame or background. Use ink #171717 on the light screens. Do not add Caco to screens where it does not appear: the Home header has only the small symbol, and Settings has none.”
+2. **Sem marca real:** “Replace any real app brand name, icon, or logo with the literal placeholder "Nome do app" and a neutral generic app icon (rounded square with an abstract glyph). Never hardcode or display any real app brand. Keep the exact placeholder wherever the runtime app name appears.”
+3. **Textos em pt-BR:** “Verify all copy is in Brazilian Portuguese with correct accents and no truncated labels or ellipsis. Ensure these exact labels fit on one line where possible: "Nome do app", "Meu livro", "Nome da atividade", "Aplicativo", "PASSATEMPO", "Histórico", "Configurações", "Exportar", "Acesso ao uso", "Notificações", "Concedida", "Pendente", "Negada", "Tentar novamente", "Escolher outra pasta", "Substituir", "Cancelar", "Salvar". Preserve the layout.”
+4. **Toque no cartão da Início:** “On Home default, the whole activity card is the tap target to start the session, except the small pencil edit icon button that opens the name dialog. Remove any separate confirmation button or extra CTA inside the card. Keep the copy "Toque para iniciar a sessão." On the blocked Home screen, the card body is not tappable and the pencil icon remains enabled.”
+5. **Diálogo de nome:** “In the name dialog, keep the app reference as a readonly row "Aplicativo / Nome do app", the field value "Meu livro", the supporting text "Se ficar em branco, mostramos o nome do app.", and the right-aligned actions "Cancelar" and "Salvar". Do not show a keyboard.”
+6. **Configurações e permissões:** “On Settings, keep the section labels SESSÃO, ARMAZENAMENTO and PERMISSÕES; remove any mention of a specific app or leitura; use the exact helper "Encerra a sessão quando você sai do passatempo." and keep the permission labels and status chips with icon plus text.”
+7. **Escopo e tema:** “Keep light theme only. Do not add bottom navigation, extra screens, charts, extra cards, dark theme variants, real app brands or logos. Preserve the single-column layout and the specified copy.”
