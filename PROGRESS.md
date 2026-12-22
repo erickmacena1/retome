@@ -2,13 +2,12 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 2 — consolidação visual concluída, aguardando aprovação
-- **Próximo passo:** após aprovação, iniciar a Fase 3 (arquitetura)
+- **Ciclo/fase/etapa atuais:** Fase 2 concluída
+- **Próximo passo:** Fase 3 — arquitetura
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Aprovação da consolidação da Fase 2 (interfaces, ajustes de especificação e ideias).
 - Decidir o destino da exportação bruta do Stitch em `docs/design/telas/stitch_retome_app_ui_design/` (não versionada).
 
 ## Decisões vigentes
@@ -26,3 +25,4 @@
 |---|---|---|---|
 | 0 | Triagem de porte e repositório inicial | Erick | 2026-12-22 |
 | 1 | Especificação inicial e ideias | Erick | 2026-12-22 |
+| 2 | Interfaces, contrato visual e marca | Erick | 2026-12-22 |
