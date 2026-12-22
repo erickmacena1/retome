@@ -2,13 +2,13 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 4 — rascunho de tecnologias, ADRs e ferramentas aguardando aprovação
-- **Próximo passo:** após aprovação, iniciar a Fase 5 (qualidade, testes e segurança)
+- **Ciclo/fase/etapa atuais:** Fase 4 concluída
+- **Próximo passo:** Fase 5 — qualidade, testes e segurança
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Instalar na Fase 7 as ferramentas aprovadas de build/SDK/emulador (ambiente atual sem JDK e Android SDK).
+- Instalar e verificar na Fase 7 as ferramentas aprovadas F-01 a F-08 (ambiente atual sem JDK e Android SDK).
 
 ## Decisões vigentes
 
@@ -18,7 +18,8 @@
 - Ferramentas de design: Google Stitch para telas e Recraft para a marca — Fase 2.
 - Contrato visual consolidado em `docs/02-interfaces.md` — Fase 2.
 - CSV com `aplicativo,atividade,inicio,fim,duracao_segundos`; nome da atividade opcional (até 40 caracteres) — Fase 2 / `docs/01-especificacao.md` v1.2.
-- Arquitetura local com CSV como fonte de verdade, checkpoint por minuto e fila de pendências sem bloqueio — Fase 3 / `docs/03-arquitetura.md`.
+- Arquitetura local com CSV como fonte de verdade, checkpoint por minuto e arquivos JSON individuais por sessão — Fase 3 / `docs/03-arquitetura.md`.
+- Stack Kotlin + Jetpack Compose (API 36), persistência CSV/DataStore/JSON por sessão, serviço em primeiro plano com UsageStats e ferramentas F-01 a F-08 aprovadas — Fase 4 / `docs/04-tecnologias.md`.
 
 ## Tabela de validações
 
@@ -28,3 +29,4 @@
 | 1 | Especificação inicial e ideias | Erick | 2026-12-22 |
 | 2 | Interfaces, contrato visual e marca | Erick | 2026-12-22 |
 | 3 | Arquitetura | Erick | 2026-12-22 |
+| 4 | Tecnologias, ADRs e ferramentas | Erick | 2026-12-22 |

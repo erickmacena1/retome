@@ -2,7 +2,7 @@
 
 Versão: 1.0 — 2026-12-22
 
-Este documento separa as tecnologias da aplicação das ferramentas de desenvolvimento e verificação dos agentes. As decisões de tecnologia estão registradas nos ADRs em `docs/adr/` (índice em `docs/adr/README.md`); as ferramentas de agentes propostas abaixo aguardam aprovação antes de serem instaladas na Fase 7.
+Este documento separa as tecnologias da aplicação das ferramentas de desenvolvimento e verificação dos agentes. As decisões de tecnologia estão registradas nos ADRs em `docs/adr/` (índice em `docs/adr/README.md`); as ferramentas de agentes abaixo foram aprovadas na Fase 4 e serão instaladas e verificadas na Fase 7.
 
 ## Tecnologias da aplicação
 
@@ -28,9 +28,9 @@ Este documento separa as tecnologias da aplicação das ferramentas de desenvolv
 
 ## Ferramentas de desenvolvimento e verificação dos agentes
 
-**Estado:** propostas aguardando aprovação item a item. Todas usam fonte confiável, versão fixada (Gradle wrapper, catálogo de versões, instalação explícita do SDK e versões de ferramentas de linha de comando) e nenhuma configuração contém segredos.
+**Estado:** aprovadas na Fase 4; instalação e verificação na Fase 7. Todas usam fonte confiável, versão fixada (Gradle wrapper, catálogo de versões, instalação explícita do SDK e versões de ferramentas de linha de comando) e nenhuma configuração contém segredos.
 
-| ID | Capacidade | Ferramenta proposta | Alternativas e trade-offs | Justificativa e formato de uso |
+| ID | Capacidade | Ferramenta aprovada | Alternativas e trade-offs | Justificativa e formato de uso |
 |---|---|---|---|---|
 | F-01 | Compilar e rodar o build Android | JDK 17 (Eclipse Temurin/Adoptium), versão fixada; Gradle via wrapper do projeto | JDK 21: compatível, mas o JDK 17 é o mínimo/padrão do AGP 9.0; JDK do sistema sem fixação: risco de divergência | O Gradle/AGP exige JDK; o wrapper fixa a versão do Gradle e o JDK 17 fixo evita variação entre sessões de agentes. Instalar na Fase 7 |
 | F-02 | SDK Android e ADB | Android SDK Command-line Tools (versão fixada), `platforms;android-36`, `build-tools;36.0.0` e `platform-tools` (`adb`) | Baixar Android Studio completo: pesado e desnecessário para CLI; SDK do sistema sem fixação: risco de versão divergente | Compilar, instalar o APK, acessar logcat e automatizar o emulador/dispositivo. Fonte: developer.android.com; instalar na Fase 7 |
