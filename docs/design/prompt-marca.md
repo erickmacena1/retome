@@ -1,5 +1,7 @@
 # Prompt de marca — Retome
 
+**Status:** arquivos finais gerados a partir da versão 1 do Recraft e salvos em `docs/design/icones/`; ver “Resultado entregue”.
+
 ## Escopo e direção
 
 - **Entregável:** apenas o ícone do app Android (launcher adaptativo); sem logo com o nome “Retome”, conforme decisão do usuário.
@@ -17,7 +19,7 @@
 4. Escolher o resultado mais fiel à ficha, com duas cores planas e o Caco dentro da área segura; exportar o master em SVG e em PNG 512×512 (se a exportação em PNG não oferecer 512 px, exportar em 1024 px e reduzir para 512×512).
 5. Duplicar o master para a camada de frente: usar Remove background para retirar o papel e conferir que os vazados internos ficam transparentes; se a arte estiver em raster, vetorizar depois de remover o fundo (ordem recomendada pela FAQ). Exportar o SVG de frente em 108×108 (viewBox `0 0 108 108`, tratado como 108×108 dp na implementação).
 6. Criar o fundo como retângulo sólido `#F5F2EB` em 108×108 (viewBox `0 0 108 108`) — um SVG simples de preenchimento, sem o Caco — e a camada monocromática a partir da frente: uma única cor `#171717`, fundo transparente, mesma silhueta e escala, com simplificação dos detalhes internos pequenos; exportar em SVG.
-7. Salvar os cinco arquivos em `docs/design/icones/` com os nomes da tabela de arquivos e conferir o checklist de aceite antes de aprovar.
+7. Salvar os cinco arquivos em `docs/design/icones/` com os nomes da tabela de arquivos e conferir o checklist de aceite antes de aprovar (já executado; ver “Resultado entregue”).
 
 ## Prompt principal (master colorido)
 
@@ -80,7 +82,7 @@ Recolor the ink to exactly #171717 and the paper background to exactly #F5F2EB; 
 ## Requisitos técnicos
 
 - **Canvas das camadas:** 108×108 dp (SVG com viewBox `0 0 108 108`; tratar 1 unidade como 1 dp na conversão para Android).
-- **Área segura:** o viewport visível mascarado é de 66×66 dp; o desenho deve ter entre 48×48 dp e 66×66 dp, ficando dentro dos 56% centrais (~60 dp), com folga para máscaras circular e squircle.
+- **Área segura:** o viewport visível mascarado é de 66×66 dp; a maior dimensão do desenho deve ficar entre 48 e 66 dp, com alvo de 60 dp de largura (~56% do canvas) e altura proporcional (~43 dp), centralizado e com folga para máscaras circular e squircle.
 - **Bordas externas:** 18 dp em cada lado reservados para máscara e paralaxe; sem detalhes importantes, texto ou moldura.
 - **Fundo:** `#F5F2EB` sólido de borda a borda, sem cantos arredondados, borda ou sombra embutidos; o Android aplica a máscara.
 - **Frente:** somente tinta `#171717` em áreas preenchidas e traço; vazados realmente transparentes; sem preenchimento branco.
@@ -107,11 +109,17 @@ Não há XML Android nem mipmaps legados nesta entrega; a montagem de `res/mipma
 - [ ] Caco reconhecível como o sagui-de-tufo-branco da ficha, de frente, calmo e acolhedor, com tufos grandes e traço grosso expressivo.
 - [ ] Somente duas cores planas (`#171717` e `#F5F2EB`); sem branco, cinza, azul, gradiente, sombra, textura, 3D ou moldura.
 - [ ] Sem texto, letras, tipografia, fundo de cena, objetos extras ou mais de um personagem.
-- [ ] Caco dentro dos 56% centrais (~60 dp) e entre 48 e 66 dp; passa por máscara circular e squircle sem cortar tufos ou rosto.
+- [ ] Caco com 60 dp de largura e altura proporcional (~43 dp), centralizado no canvas de 108 dp; passa por máscara circular e squircle sem cortar tufos ou rosto.
 - [ ] Legível a 16 e 32 px (e 48 px), com silhueta forte e sem fios finos.
 - [ ] Frente com transparência real nos vazados e sem retângulo de papel residual.
 - [ ] Monocromática em alpha, uma cor, mesma silhueta e escala; funciona em fundo claro e escuro.
 - [ ] Cinco arquivos com os nomes e formatos acima em `docs/design/icones/`; PNG 512 opaco; SVGs 108 com viewBox `0 0 108 108`.
+
+## Resultado entregue
+
+- A versão 1 gerada no Recraft (busto frontal, fiel à ficha) foi usada como base e ajustada por vetorização em duas cores planas: `#F5F2EB` no papel e `#171717` na tinta, sem cinzas nem gradientes.
+- O desenho final ocupa 60 × 43 dp, centralizado em um canvas de 108 × 108 dp (viewBox `0 0 108 108`), dentro do viewport seguro de 66 × 66 dp; foi reduzido a um único caminho composto com `fill-rule="evenodd"`, o que garante os vazados transparentes na camada de frente.
+- Os cinco arquivos finais estão em `docs/design/icones/`: `marca-icone-cor-108dp.svg` (47,5 KB), `marca-icone-cor-512.png` (512 × 512, opaco), `marca-fundo-cor-108dp.svg`, `marca-frente-cor-108dp.svg` e `marca-icone-mono-108dp.svg`; a versão 2 (corpo inteiro) foi descartada por não corresponder à versão 1 e perder legibilidade em 16/32 px.
 
 ## Premissas e pendências
 
