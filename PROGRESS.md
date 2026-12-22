@@ -2,13 +2,14 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 5 — rascunho de qualidade, testes e segurança aguardando aprovação
+- **Ciclo/fase/etapa atuais:** Fase 5 — ajustes de qualidade, testes e segurança aguardando aprovação
 - **Próximo passo:** após aprovação, iniciar a Fase 6 (plano de etapas)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
 - Instalar e verificar na Fase 7 as ferramentas aprovadas F-01 a F-08 (ambiente atual sem JDK e Android SDK).
+- Instalar e verificar na Fase 7 as skills externas do `android/skills` v1.0.28 em `skills-externas/android/`, com `.pi/settings.json`, conforme `docs/05-qualidade-e-testes.md`.
 
 ## Decisões vigentes
 
@@ -20,6 +21,7 @@
 - CSV com `aplicativo,atividade,inicio,fim,duracao_segundos`; nome da atividade opcional (até 40 caracteres) — Fase 2 / `docs/01-especificacao.md` v1.2.
 - Arquitetura local com CSV como fonte de verdade, checkpoint por minuto e arquivos JSON individuais por sessão — Fase 3 / `docs/03-arquitetura.md`.
 - Stack Kotlin + Jetpack Compose (API 36), persistência CSV/DataStore/JSON por sessão, serviço em primeiro plano com UsageStats e ferramentas F-01 a F-08 aprovadas — Fase 4 / `docs/04-tecnologias.md`.
+- Skills externas do `android/skills` fixadas em `v1.0.28`, em `skills-externas/android/` via `.pi/settings.json`, sem misturar com `.agents/` — Fase 5 / `docs/05-qualidade-e-testes.md`.
 
 ## Tabela de validações
 

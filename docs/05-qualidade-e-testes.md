@@ -1,6 +1,6 @@
 # Qualidade, testes e segurança — Retome
 
-Versão: 1.0 — 2026-12-22
+Versão: 1.1 — 2026-12-22
 
 Este documento define os gates e a estratégia de testes específicos do Retome. A política compartilhada está em `.agents/instrucoes/qualidade-testes-e-seguranca.md`; as ferramentas aprovadas e suas versões estão em `docs/04-tecnologias.md`.
 
@@ -45,6 +45,18 @@ osv-scanner scan source -r .
 - O CI deve usar `fetch-depth: 0` no checkout para o gitleaks varrer o histórico, fixar as actions por SHA e rodar o job completo em runner Linux com JDK 17, Android SDK 36, emulador API 36 e virtualização.
 - A verificação visual não é check obrigatório do CI: é feita pelo agente com modelo que vê imagens, usando capturas do emulador e comparação com as referências, e não substitui o roteiro humano de marco.
 - O formatador não deve reformatar Markdown nem quebrar linhas de prosa; `ktlint` atua apenas em arquivos Kotlin.
+
+## Skills externas para agentes
+
+O projeto usa skills externas apenas como apoio opcional aos agentes; elas não substituem workflows do toolkit, este documento nem os gates. O conteúdo de `.agents/` é exclusivo do toolkit e não deve ser editado nem misturado com skills externas.
+
+- **Fonte e versão fixadas:** repositório `android/skills` (Google LLC, Apache-2.0), release `v1.0.28`, commit `8e780adf75c24cefcd8d0f239c4b9cd0a4227724` — https://github.com/android/skills/releases/tag/v1.0.28.
+- **Skills selecionadas:** `security/android-permissions-security`, `security/android-intent-security`, `testing/testing-setup` e `system/edge-to-edge`, preservando as pastas e os nomes originais do repositório oficial.
+- **Local no repositório:** `skills-externas/android/`, com o layout relativo acima, `LICENSE.txt` e `skills-externas/README.md` registrando origem, versão, licença, data de atualização, skills instaladas e verificação de nomes.
+- **Descoberta pelo agente:** `.pi/settings.json` com `"skills": ["../skills-externas/android"]`; o caminho é relativo à pasta `.pi/` e as skills do toolkit em `.agents/skills/` continuam sendo carregadas normalmente. Tudo fica no repositório atual; não instalar em `~/.agents/`, `~/.pi/` nem em diretórios globais.
+- **Instalação e atualização:** instalar e verificar na Fase 7; atualizar somente por substituição explícita do conjunto fixado em um commit, após revisar diff, licença e nomes; não usar `android skills add --all`, atualização automática, submódulo, symlink nem cópia do `main`.
+- **Conflitos e precedência:** antes de instalar ou atualizar, conferir os nomes contra `designer`, `evolucao`, `executar-etapa`, `fechamento`, `projeto-novo` e `revisao`; em caso de colisão, não instalar a skill externa ou manter fork local renomeado e registrado no README. Em qualquer divergência, prevalecem workflows, instruções e gates do toolkit; skills externas não alteram `AGENTS.md` nem a definição de pronto.
+- **Referências oficiais:** https://developer.android.com/tools/agents/android-skills e https://developer.android.com/tools/agents/android-cli.
 
 ## Estratégia de testes
 
