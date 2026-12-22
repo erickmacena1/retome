@@ -47,4 +47,47 @@
 - Os prompts não fixam nenhuma marca de app: onde o nome do app aparece em tempo de execução, usam o placeholder literal “Nome do app” e ícone genérico.
 - As 7 telas claras foram geradas no Stitch e exportadas em imagem e HTML; as 14 imagens finais (claras e escuras) estão em `docs/design/telas/` e os HTMLs adaptados em `docs/design/telas/html/`.
 - **Adaptação dos HTMLs:** o Caco gerado pelo Stitch estava embutido como JPEG com fundo bege; foi convertido em PNG com transparência (tinta `#171717` no claro e `#F5F2EB` no escuro), removendo o quadrado e o `mix-blend-multiply`. O tema escuro aplicou os tokens de `estilo-base.md` e ajustou o scrim do diálogo e o botão desabilitado; o restante do layout e da cópia foi preservado.
-- A pesquisa da ferramenta de marca (Recraft) e as notas correspondentes serão registradas neste arquivo antes da escrita do prompt da Etapa B, quando houver marca.
+
+## Marca: Recraft
+
+- **Ferramenta:** Recraft Studio (web, `recraft.ai`) e documentação da API Recraft para modelos e limites.
+- **Data da consulta:** 22/12/2026.
+- **Fontes consultadas:**
+  - Recraft Docs — Quick start: https://www.recraft.ai/docs/recraft-studio/quick-start
+  - Recraft Docs — FAQ: https://www.recraft.ai/docs/support-and-faq/FAQ
+  - Recraft Docs — Prompt engineering guide — Logos and icons: https://www.recraft.ai/docs/prompt-engineering-guide/visual-formats/logos-and-icons
+  - Recraft Docs — About importing: https://www.recraft.ai/docs/recraft-studio/importing/about-importing
+  - Recraft Docs — Recraft V4: https://www.recraft.ai/docs/api-reference/models/recraft-v4
+  - Recraft Docs — Recraft V4.1: https://www.recraft.ai/docs/api-reference/models/recraft-v4-1
+  - Recraft Docs — Recraft V2: https://www.recraft.ai/docs/recraft-models/recraft-V2
+  - Recraft Docs — API appendix (limites, tamanhos e prompt): https://www.recraft.ai/docs/api-reference/appendix
+  - Recraft — Icons: https://www.recraft.ai/generate/icons
+  - Android Developers — Adaptive icons: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
+
+### Capacidades confirmadas
+
+- **Geração e edição:** o Recraft Studio gera imagens raster e vetoriais a partir de prompt em linguagem natural; o painel Create permite escolher modelo, estilo, proporção e quantidade de imagens. Imagens importadas podem ser anexadas como referência pelo `+` do painel de prompt, usadas para criar estilo personalizado, ter o fundo removido, serem vetorizadas (PNG para SVG), editadas por prompt/borracha e ampliadas.
+- **Vetores e exportação:** há modelos com variantes vetoriais (V4/V4.1 Vector, V4.1 Pro Vector, V2/V3 Vector) que geram SVG editável; a exportação do Studio aceita PNG, JPG, PDF e TIFF para raster e SVG, PDF e Lottie para vetor. A FAQ cita limite de 5.800 px de largura/altura, 16 MP e 48 MB para raster, e 48 MB para SVG.
+- **Transparência e preparo:** a FAQ recomenda remover o fundo antes de vetorizar, para evitar que o fundo vire formas vetoriais; o Studio tem remoção de fundo, vetorização e edição por áreas. Esse é o caminho para separar o Caco do papel e gerar a camada de frente transparente.
+- **Estilo e consistência:** o Studio aceita imagens de referência e estilos personalizados; a FAQ recomenda baixar o nível artístico (por exemplo, Clean) para composições de frente e centralizadas; o guia de logos e ícones recomenda formas simples, geometria clara, paleta contida e pouco detalhe.
+- **Prompt:** a FAQ informa que o modelo entende melhor inglês e também compreende português e outras línguas; recomenda evitar “no”/“don't” no prompt principal e usar o campo Negative prompt para o que não se quer. Pela página de limites da API, prompts aceitam até 10.000 caracteres nos modelos V4/V4.1 (incluindo variantes Pro e Vector) e 1.000 caracteres em V2/V3; a API limita a 100 imagens/min e 5 requisições/s por usuário.
+- **Créditos:** o plano Free tem créditos diários limitados e planos pagos têm mais créditos; cada geração ou edição consome créditos. O valor diário do plano Free não é documentado de forma estável.
+- **Fluxo Android:** o ícone adaptativo usa camadas de 108×108 dp (fundo, frente e, opcionalmente, monocromática), viewport visível mascarado de 66×66 dp e 18 dp externos reservados para máscara e paralaxe; o logo deve ter entre 48×48 dp e 66×66 dp. A camada `monochrome` habilita ícones temáticos no Android 13+ (API 33); a partir do Android 16 QPR 2 o sistema também tematiza ícones sem essa camada. Os arquivos finais ficam em `docs/design/icones/` no padrão `marca-tipo-variante-tamanho`.
+
+### Limites e incertezas
+
+- **Limite de prompt na interface web:** a documentação pública de limites é da API; o limite do campo de texto do Studio web não é documentado. **Contorno:** o prompt principal tem 826 caracteres, o Negative prompt 234, as variações 458 e 437 e os ajustes entre 185 e 286; todos ficam abaixo de 1.000 caracteres (seguros para V2/V3 e bem distantes do limite de 10.000 dos modelos V4/V4.1).
+- **Disponibilidade de modelos e estilos:** o Recraft atualiza modelos e a oferta varia por plano e momento; a interface pode usar nomes diferentes de V2/V3/V4/V4.1 ou de estilos. **Contorno:** o prompt é agnóstico de modelo; usar qualquer modelo/estilo vetorial plano disponível e, se só houver saída raster, remover o fundo antes de vetorizar. Como o Recraft oferece SVG, a versão vetorial é exigida.
+- **Camadas Android não são geradas nativamente:** o Recraft exporta arte/SVG, não monta `ic_launcher.xml` nem separa camadas adaptativas automaticamente. **Contorno:** gerar um master colorido, derivar a frente por remoção de fundo + vetorização, criar o fundo como retângulo sólido `#F5F2EB` e a mono como silhueta de uma cor a partir da frente; a montagem dos recursos Android fica para a implementação.
+- **Fidelidade de cor e traço:** modelos de imagem podem desviar dos hex `#171717`/`#F5F2EB`, criar textura, preenchimento branco ou detalhes finos, e não há garantia de reprodução exata da ficha V2. **Contorno:** prompt flat de duas cores + Negative prompt, conferência visual e de hex; se preciso, corrigir preenchimentos no vetor e usar o prompt de ajuste de cor; validar a 16/32 px e com máscara circular.
+- **Transparência interna:** a remoção de fundo pode deixar papel nos vazados ou sujar as bordas, e a vetorização de raster pode gerar muitos pontos. **Contorno:** preferir saída vetorial direta; remover fundo antes de vetorizar; conferir transparência real dos vazados; simplificar a silhueta mono e validar a legibilidade.
+- **Consistência entre gerações:** novas gerações não garantem a mesma silhueta nem o mesmo enquadramento. **Contorno:** usar um único master aprovado como referência e derivar as camadas dele; só gerar variação isolada se a remoção de fundo falhar.
+- **Créditos:** o plano Free pode esgotar durante iterações. **Contorno:** gerar poucas opções por rodada e reaproveitar o master; se os créditos acabarem, concluir no ciclo diário seguinte.
+- **Ícones legados e XML:** o briefing fixa Android 16 (RNF-01), compatível com ícone adaptativo; não foram pedidos mipmaps legados nem código Android nesta etapa. **Contorno:** entregar o master 512 PNG e as camadas 108dp em SVG; se a implementação adotar minSdk anterior à API 26, gerar mipmaps a partir do master.
+
+### Contorno adotado para o ícone
+
+- A pesquisa confirma que o Recraft gera vetor SVG, aceita referência e permite remover fundo e vetorizar; portanto a entrega usa um único prompt principal em inglês (com Negative prompt separado), variações curtas para frente e mono e prompts de ajuste.
+- A direção A (Caco em tinta sobre papel) será gerada como um master colorido em 1:1, com o Caco dentro dos 56% centrais do canvas, e derivada nas cinco peças: master vetorial 108dp, PNG 512, fundo 108dp, frente transparente 108dp e monocromática 108dp.
+- O logo com o nome “Retome” fica fora por decisão do usuário; formatos para outras plataformas (iOS, PWA, desktop) não se aplicam ao briefing Android pessoal.
+- Os arquivos finais e o checklist de aceite estão descritos em `prompt-marca.md`; os arquivos gerados devem ser salvos em `docs/design/icones/`.
