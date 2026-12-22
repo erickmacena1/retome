@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 4 concluída
-- **Próximo passo:** Fase 5 — qualidade, testes e segurança
+- **Ciclo/fase/etapa atuais:** Fase 5 — rascunho de qualidade, testes e segurança aguardando aprovação
+- **Próximo passo:** após aprovação, iniciar a Fase 6 (plano de etapas)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
