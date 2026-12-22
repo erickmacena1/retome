@@ -1,6 +1,6 @@
 # Qualidade, testes e segurança — Retome
 
-Versão: 1.1 — 2026-12-22
+Versão: 1.2 — 2026-12-22
 
 Este documento define os gates e a estratégia de testes específicos do Retome. A política compartilhada está em `.agents/instrucoes/qualidade-testes-e-seguranca.md`; as ferramentas aprovadas e suas versões estão em `docs/04-tecnologias.md`.
 
@@ -50,13 +50,13 @@ osv-scanner scan source -r .
 
 O projeto usa skills externas apenas como apoio opcional aos agentes; elas não substituem workflows do toolkit, este documento nem os gates. O conteúdo de `.agents/` é exclusivo do toolkit e não deve ser editado nem misturado com skills externas.
 
-- **Fonte e versão fixadas:** repositório `android/skills` (Google LLC, Apache-2.0), release `v1.0.28`, commit `8e780adf75c24cefcd8d0f239c4b9cd0a4227724` — https://github.com/android/skills/releases/tag/v1.0.28.
-- **Skills selecionadas:** `security/android-permissions-security`, `security/android-intent-security`, `testing/testing-setup` e `system/edge-to-edge`, preservando as pastas e os nomes originais do repositório oficial.
-- **Local no repositório:** `skills-externas/android/`, com o layout relativo acima, `LICENSE.txt` e `skills-externas/README.md` registrando origem, versão, licença, data de atualização, skills instaladas e verificação de nomes.
-- **Descoberta pelo agente:** `.pi/settings.json` com `"skills": ["../skills-externas/android"]`; o caminho é relativo à pasta `.pi/` e as skills do toolkit em `.agents/skills/` continuam sendo carregadas normalmente. Tudo fica no repositório atual; não instalar em `~/.agents/`, `~/.pi/` nem em diretórios globais.
-- **Instalação e atualização:** instalar e verificar na Fase 7; atualizar somente por substituição explícita do conjunto fixado em um commit, após revisar diff, licença e nomes; não usar `android skills add --all`, atualização automática, submódulo, symlink nem cópia do `main`.
+- **Fontes e versões fixadas:** `android/skills` (Google LLC, Apache-2.0), release `v1.0.28`, commit `8e780adf75c24cefcd8d0f239c4b9cd0a4227724` — https://github.com/android/skills/releases/tag/v1.0.28; e `gradle/gradle-skills` (Gradle, Apache-2.0), release `1.1.0`, commit `00b7790139dff32063976f98334b2a2301b50a9d` — https://github.com/gradle/gradle-skills/releases/tag/1.1.0.
+- **Skills selecionadas (mínimo aprovado):** `security/android-permissions-security`, `security/android-intent-security`, `testing/testing-setup` e `system/edge-to-edge` (do `android/skills`), mais `gradle-best-practices` (do `gradle/gradle-skills`, versão `1.0.1`), preservando os nomes originais. Não instalar as demais skills desses repositórios sem nova aprovação.
+- **Local no repositório:** `skills-externas/android/` com o layout relativo das skills Android, `skills-externas/gradle/gradle-best-practices/`, os respectivos `LICENSE.txt` e `skills-externas/README.md` registrando origem, versão, licença, data de atualização, skills instaladas e verificação de nomes.
+- **Descoberta pelo agente:** `.pi/settings.json` com `"skills": ["../skills-externas/android", "../skills-externas/gradle"]`; os caminhos são relativos à pasta `.pi/` e as skills do toolkit em `.agents/skills/` continuam sendo carregadas normalmente. Tudo fica no repositório atual; não instalar em `~/.agents/`, `~/.pi/` nem em diretórios globais.
+- **Instalação e atualização:** instalar e verificar na Fase 7; atualizar somente por substituição explícita do conjunto fixado em um commit, após revisar diff, licença e nomes; não usar `android skills add --all`, `npx skills add`, plugins globais, atualização automática, submódulo, symlink nem cópia do `main`.
 - **Conflitos e precedência:** antes de instalar ou atualizar, conferir os nomes contra `designer`, `evolucao`, `executar-etapa`, `fechamento`, `projeto-novo` e `revisao`; em caso de colisão, não instalar a skill externa ou manter fork local renomeado e registrado no README. Em qualquer divergência, prevalecem workflows, instruções e gates do toolkit; skills externas não alteram `AGENTS.md` nem a definição de pronto.
-- **Referências oficiais:** https://developer.android.com/tools/agents/android-skills e https://developer.android.com/tools/agents/android-cli.
+- **Referências oficiais:** https://developer.android.com/tools/agents/android-skills, https://developer.android.com/tools/agents/android-cli, https://github.com/gradle/gradle-skills e https://blog.gradle.org/introducing-gradle-skills.
 
 ## Estratégia de testes
 
