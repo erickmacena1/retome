@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 5 — ajustes de qualidade, testes e segurança aguardando aprovação
-- **Próximo passo:** após aprovação, iniciar a Fase 6 (plano de etapas)
+- **Ciclo/fase/etapa atuais:** Fase 5 concluída
+- **Próximo passo:** Fase 6 — plano de etapas
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -32,3 +32,4 @@
 | 2 | Interfaces, contrato visual e marca | Erick | 2026-12-22 |
 | 3 | Arquitetura | Erick | 2026-12-22 |
 | 4 | Tecnologias, ADRs e ferramentas | Erick | 2026-12-22 |
+| 5 | Qualidade, testes e segurança | Erick | 2026-12-22 |
