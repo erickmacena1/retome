@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico com dados — Retome</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#F5F2EB',
+        'surface': '#FFFDF9',
+        'surface-subtle': '#EFEAE0',
+        'text': '#171717',
+        'muted': '#57524A',
+        'border': '#D8D1C4',
+        'outline': '#6B655B',
+        'primary': '#171717',
+        'on-primary': '#FFFDF9',
+        'destructive': '#B24B3C',
+        'on-destructive': '#FFFDF9',
+        'info': '#4E7385',
+        'info-surface': '#EAF0F3',
+        'warning': '#8C723A',
+        'warning-surface': '#FBF3DF',
+        'on-warning-surface': '#4A370F',
+        'error': '#B24B3C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'page': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+      },
+      fontFamily: {
+        'hero': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'section': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'screen-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'section': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'dialog-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'dialog-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'dialog-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-text font-body">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-bg flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Standard Android status bar -->
+    <div class="h-7 px-page flex items-center justify-between text-text shrink-0" aria-hidden="true">
+      <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">09:41</span>
+      <div class="flex items-center gap-xs">
+        <span class="material-symbols-rounded text-[15px]">signal_cellular_alt</span>
+        <span class="material-symbols-rounded text-[15px]">wifi</span>
+        <span class="material-symbols-rounded text-[15px]">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Top app bar: back arrow, title Histórico, enabled text action Exportar with share icon -->
+    <header class="px-sm py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-xs">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Voltar" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-text transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+          <span class="material-symbols-rounded text-[24px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 class="font-title text-screen-title text-text" data-design-text-token="screen-title">Histórico</h1>
+      </div>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md rounded-md text-text transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+        <span class="material-symbols-rounded text-[20px]" aria-hidden="true">share</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Exportar</span>
+      </button>
+    </header>
+
+    <main class="flex-1 flex flex-col px-page pt-sm pb-2xl gap-xl">
+      <!-- Segmented control: Dia | Semana (selected) | Mês -->
+      <div role="tablist" aria-label="Período do histórico" class="bg-surface-subtle border border-border rounded-md p-xs grid grid-cols-3 gap-xs">
+        <button type="button" role="tab" aria-selected="false" class="min-h-[40px] rounded-sm text-muted transition-colors duration-state-change ease-state-change hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dia</span>
+        </button>
+        <button type="button" role="tab" aria-selected="true" class="min-h-[40px] rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Semana</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="min-h-[40px] rounded-sm text-muted transition-colors duration-state-change ease-state-change hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Mês</span>
+        </button>
+      </div>
+
+      <!-- Summary card -->
+      <section aria-label="Resumo da semana" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-lg p-page flex flex-col gap-xs">
+        <span class="font-label text-label-md text-muted tabular-nums" data-design-text-token="label-md">Esta semana · 14–20 dez</span>
+        <p class="font-hero text-hero text-text tabular-nums" data-design-text-token="hero">2 h 10 min</p>
+        <span class="font-label text-label-md text-muted tabular-nums" data-design-text-token="label-md">8 sessões</span>
+      </section>
+
+      <!-- Section: Por atividade -->
+      <section class="flex flex-col gap-md" aria-labelledby="por-atividade-heading">
+        <h2 id="por-atividade-heading" class="font-section text-section text-text" data-design-text-token="section">Por atividade</h2>
+        <div data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-lg p-lg flex items-center gap-md">
+          <div class="w-10 h-10 rounded-sm bg-surface-subtle border border-border flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-rounded text-[20px] text-muted">widgets</span>
+          </div>
+          <div class="flex-1 flex flex-col min-w-0">
+            <span class="font-section text-section text-text" data-design-text-token="section">Meu livro</span>
+            <span class="font-label text-label-md text-muted" data-design-text-token="label-md">Nome do app</span>
+          </div>
+          <span class="font-section text-section text-text tabular-nums shrink-0" data-design-text-token="section">2 h 10 min</span>
+        </div>
+      </section>
+
+      <!-- Section: Sessões grouped by day -->
+      <section class="flex flex-col gap-lg" aria-labelledby="sessoes-heading">
+        <h2 id="sessoes-heading" class="font-section text-section text-text" data-design-text-token="section">Sessões</h2>
+
+        <!-- Hoje, 20 dez -->
+        <div class="flex flex-col gap-sm">
+          <h3 class="font-label text-label-md text-muted" data-design-text-token="label-md">Hoje, 20 dez</h3>
+          <ul data-component-id="list-single" data-component-type="list" data-component-variant="single-line" class="bg-surface border border-border rounded-lg divide-y divide-border overflow-hidden">
+            <li class="px-lg py-lg flex items-center justify-between gap-md">
+              <span class="font-body text-body text-text tabular-nums" data-design-text-token="body">09:12 · Meu livro — 32 min</span>
+            </li>
+            <li class="px-lg py-lg flex items-center justify-between gap-md">
+              <span class="font-body text-body text-text tabular-nums" data-design-text-token="body">07:40 · Meu livro — 18 min</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Ontem, 19 dez -->
+        <div class="flex flex-col gap-sm">
+          <h3 class="font-label text-label-md text-muted" data-design-text-token="label-md">Ontem, 19 dez</h3>
+          <ul data-component-id="list-single" data-component-type="list" data-component-variant="single-line" class="bg-surface border border-border rounded-lg divide-y divide-border overflow-hidden">
+            <li class="px-lg py-lg flex items-center justify-between gap-md">
+              <span class="font-body text-body text-text tabular-nums" data-design-text-token="body">21:05 · Meu livro — 24 min</span>
+            </li>
+            <li class="px-lg py-lg flex items-center justify-between gap-md">
+              <span class="font-body text-body text-text tabular-nums" data-design-text-token="body">20:12 · Meu livro — menos de 1 min</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

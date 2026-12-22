@@ -1,6 +1,6 @@
 # Descrição das telas — Retome
 
-Contrato visual das telas de referência de `docs/design/prompts-telas.md`, seguindo os fundamentos de `docs/design/estilo-base.md`. São 4 áreas funcionais e 7 telas de referência no tema claro (`01`–`07`), na base de 360 × 800 dp, fluídas de 360 a 430 dp, em português do Brasil. O tema escuro será derivado dessas mesmas telas pela troca dos tokens de `estilo-base.md`, sem mudar estrutura nem layout; os estados não gerados como imagem estão especificados abaixo e usam os componentes recorrentes.
+Contrato visual das telas de referência de `docs/design/prompts-telas.md`, seguindo os fundamentos de `docs/design/estilo-base.md`. São 4 áreas funcionais e 7 telas de referência no tema claro (`01`–`07`), na base de 360 × 800 dp, fluídas de 360 a 430 dp, em português do Brasil. As 14 imagens finais (7 claras + 7 escuras derivadas pela troca dos tokens de `estilo-base.md`, sem mudar estrutura nem layout) estão em `docs/design/telas/` e os HTMLs adaptados em `docs/design/telas/html/`; os estados não gerados como imagem estão especificados abaixo e usam os componentes recorrentes.
 
 ## Modelo de passatempo, nome exibido e CSV
 
@@ -107,7 +107,7 @@ Contrato visual das telas de referência de `docs/design/prompts-telas.md`, segu
 
 ## Premissas de design
 
-- Foram geradas 7 telas de referência no tema claro; as versões escuras serão derivadas dos HTMLs exportados do Stitch pela troca dos tokens de `estilo-base.md`, sem novo prompt de geração e sem mudar layout ou componentes.
+- Foram geradas 7 telas de referência no tema claro no Stitch; as versões escuras foram derivadas dos HTMLs exportados pela troca dos tokens de `estilo-base.md`, sem novo prompt de geração e sem mudar layout ou componentes. As imagens finais estão em `docs/design/telas/`.
 - O nome exibido do passatempo é o nome da atividade quando preenchido e o nome do app quando vazio; o nome do app nunca é fixado no app e os mockups usam o placeholder “Nome do app”.
 - O diálogo de edição de nome fica na Início, aberto pelo lápis do cartão de destaque. O nome do app associado é somente leitura nesta versão; a escolha/gestão de apps fica fora do escopo atual.
 - Alterar o nome da atividade atualiza a exibição atual e as sessões seguintes; sessões já gravadas mantêm o nome registrado no CSV. A coluna de aplicativo recebe sempre o nome do app e a coluna de atividade recebe o nome personalizado quando existir (ver “Lacunas nos requisitos” para o schema).
@@ -118,7 +118,7 @@ Contrato visual das telas de referência de `docs/design/prompts-telas.md`, segu
 - O intervalo dos blocos aceita qualquer inteiro entre 5 e 120; −/+ passam de 5 em 5 e o valor pode ser digitado diretamente; a alteração é aplicada ao confirmar, sem botão “Salvar”.
 - Na primeira execução, a tela de boas-vindas não tem seta de voltar; aberta por Configurações, tem seta de voltar e o botão principal vira “Concluir”.
 - O aviso de notificações na Início não é dispensável e aparece sempre que a permissão de notificações não estiver concedida e a sessão puder iniciar.
-- As ilustrações do Caco nas telas são referências/placeholders gerados na ferramenta; a arte final deve usar a ficha V2 tratada e pode substituir o placeholder sem mudar o layout.
+- As ilustrações do Caco nas telas são referências/placeholders gerados na ferramenta; o fundo bege gerado pelo Stitch foi removido e substituído por transparência (tinta `#171717` no claro e `#F5F2EB` no escuro), sem moldura. A arte final deve usar a ficha V2 tratada e pode substituir o placeholder sem mudar o layout.
 - Nenhuma tela inclui login, internet, telemetria ou leitura de conteúdo; as únicas informações tratadas são atividade, duração e o caminho do CSV (RNF-02).
 
 ## Lacunas nos requisitos

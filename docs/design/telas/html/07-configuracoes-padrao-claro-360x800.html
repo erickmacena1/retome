@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações — Retome</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#F5F2EB',
+        'surface': '#FFFDF9',
+        'surface-subtle': '#EFEAE0',
+        'text': '#171717',
+        'muted': '#57524A',
+        'border': '#D8D1C4',
+        'outline': '#6B655B',
+        'primary': '#171717',
+        'on-primary': '#FFFDF9',
+        'destructive': '#B24B3C',
+        'on-destructive': '#FFFDF9',
+        'info': '#4E7385',
+        'info-surface': '#EAF0F3',
+        'warning': '#8C723A',
+        'warning-surface': '#FBF3DF',
+        'on-warning-surface': '#4A370F',
+        'error': '#B24B3C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'page': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+      },
+      fontFamily: {
+        'hero': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'section': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'screen-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'section': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'dialog-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'dialog-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'dialog-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-text font-body">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-bg flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Standard Android status bar -->
+    <div class="h-7 px-page flex items-center justify-between text-text shrink-0" aria-hidden="true">
+      <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">09:41</span>
+      <div class="flex items-center gap-xs">
+        <span class="material-symbols-rounded text-[15px]">signal_cellular_alt</span>
+        <span class="material-symbols-rounded text-[15px]">wifi</span>
+        <span class="material-symbols-rounded text-[15px]">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Top app bar: back arrow, title Configurações -->
+    <header class="px-sm py-sm flex items-center gap-xs">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Voltar" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-text transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+        <span class="material-symbols-rounded text-[24px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 class="font-title text-screen-title text-text" data-design-text-token="screen-title">Configurações</h1>
+    </header>
+
+    <main class="flex-1 flex flex-col px-page pt-sm pb-2xl gap-xl">
+      <!-- Section: SESSÃO -->
+      <section class="flex flex-col gap-sm" aria-labelledby="sessao-section">
+        <h2 id="sessao-section" class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">SESSÃO</h2>
+        <div data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-lg p-page flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-section text-section text-text" data-design-text-token="section">Intervalo dos blocos</h3>
+            <p class="font-body text-body text-muted text-pretty" data-design-text-token="body">Avisos a cada bloco concluído, entre 5 e 120 minutos.</p>
+          </div>
+
+          <!-- Stepper with minus button, editable value 15 min, plus button -->
+          <div class="flex items-center gap-sm pt-xs">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Diminuir intervalo" class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-surface border border-outline text-text shrink-0 transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+              <span class="material-symbols-rounded text-[24px]" aria-hidden="true">remove</span>
+            </button>
+
+            <input type="text" value="15 min" aria-label="Intervalo dos blocos em minutos" class="flex-1 min-w-0 min-h-[48px] px-md rounded-md bg-surface border border-outline text-center font-section text-section text-text tabular-nums focus:border-info focus:ring-1 focus:ring-info focus:outline-none">
+
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Aumentar intervalo" class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-surface border border-outline text-text shrink-0 transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+              <span class="material-symbols-rounded text-[24px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: ARMAZENAMENTO -->
+      <section class="flex flex-col gap-sm" aria-labelledby="armazenamento-section">
+        <h2 id="armazenamento-section" class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">ARMAZENAMENTO</h2>
+        <div data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-lg p-page flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-section text-section text-text" data-design-text-token="section">Pasta do CSV</h3>
+            <p class="font-body text-body text-text" data-design-text-token="body">Armazenamento interno do app</p>
+            <span class="font-label text-label-md text-muted" data-design-text-token="label-md">sessoes.csv</span>
+          </div>
+
+          <div class="pt-xs">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-lg rounded-md bg-surface border border-outline text-text transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Escolher pasta</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: PERMISSÕES -->
+      <section class="flex flex-col gap-sm" aria-labelledby="permissoes-section">
+        <h2 id="permissoes-section" class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">PERMISSÕES</h2>
+        <div data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-lg divide-y divide-border overflow-hidden">
+          <!-- Acesso ao uso -->
+          <div class="p-page flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-section text-section text-text" data-design-text-token="section">Acesso ao uso</h3>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-info-surface border border-border text-text shrink-0">
+                <span class="material-symbols-rounded text-[16px] text-info" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Concedida</span>
+              </span>
+            </div>
+            <p class="font-body text-body text-muted text-pretty" data-design-text-token="body">Encerra a sessão quando você sai do passatempo.</p>
+            <div class="flex justify-start">
+              <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-start min-h-[48px] px-sm -ml-sm rounded-md text-info transition-colors duration-state-change ease-state-change hover:bg-info-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Gerenciar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Notificações -->
+          <div class="p-page flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-section text-section text-text" data-design-text-token="section">Notificações</h3>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-info-surface border border-border text-text shrink-0">
+                <span class="material-symbols-rounded text-[16px] text-info" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Concedida</span>
+              </span>
+            </div>
+            <p class="font-body text-body text-muted text-pretty" data-design-text-token="body">Mostra o tempo decorrido durante a sessão, os avisos de bloco e a confirmação final.</p>
+            <div class="flex justify-start">
+              <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-start min-h-[48px] px-sm -ml-sm rounded-md text-info transition-colors duration-state-change ease-state-change hover:bg-info-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Gerenciar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center pt-xs">
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-md rounded-md text-info transition-colors duration-state-change ease-state-change hover:bg-info-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Entender as permissões</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
