@@ -58,8 +58,8 @@ Usuário único: Erick, no seu celular Samsung com Android 16, em uso pessoal e 
 
 ## Preferências e referências (opcional)
 
-- `referencias de design/Guia de referência.md` — identidade visual compartilhada e personagem Caco (sagui-de-tufo-branco), com direção de ilustração “Grafismo expressivo”, versão principal monocromática com preenchimentos e traços pretos e áreas internas/externas transparentes, paleta de referência flexível e orientações de adaptação por projeto. O guia não é um manual rígido e pode ser adaptado ao Retome.
-- `referencias de design/ficha.png` — ficha visual V2 do Caco, referência principal para o personagem. Pode precisar de tratamento de transparência nas áreas brancas internas antes de ser usada.
+- `docs/design/referencias/Guia de referência.md` — identidade visual compartilhada e personagem Caco (sagui-de-tufo-branco), com direção de ilustração “Grafismo expressivo”, versão principal monocromática com preenchimentos e traços pretos e áreas internas/externas transparentes, paleta de referência flexível e orientações de adaptação por projeto. O guia não é um manual rígido e pode ser adaptado ao Retome.
+- `docs/design/referencias/ficha.png` — ficha visual V2 do Caco, referência principal para o personagem. Pode precisar de tratamento de transparência nas áreas brancas internas antes de ser usada.
 - Essas referências são ponto de partida e podem ser adaptadas para a aplicação; o personagem pode aparecer onde fizer sentido para a experiência, conforme julgamento do designer.
 
 ## Já decidido e que não deve mudar (se houver)
