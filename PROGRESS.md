@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 2 concluída
-- **Próximo passo:** Fase 3 — arquitetura
+- **Ciclo/fase/etapa atuais:** Fase 3 — rascunho da arquitetura aguardando aprovação
+- **Próximo passo:** após aprovação, iniciar a Fase 4 (tecnologias e ferramentas de desenvolvimento)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
