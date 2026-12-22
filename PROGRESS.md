@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 5 concluída
-- **Próximo passo:** Fase 6 — plano de etapas
+- **Ciclo/fase/etapa atuais:** Fase 6 — rascunho do plano de etapas aguardando aprovação
+- **Próximo passo:** após aprovação, iniciar a Fase 7 (setup inicial)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
