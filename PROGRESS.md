@@ -2,13 +2,13 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 3 concluída
-- **Próximo passo:** Fase 4 — tecnologias, ADRs e ferramentas de desenvolvimento
+- **Ciclo/fase/etapa atuais:** Fase 4 — rascunho de tecnologias, ADRs e ferramentas aguardando aprovação
+- **Próximo passo:** após aprovação, iniciar a Fase 5 (qualidade, testes e segurança)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Nenhuma pendência aberta.
+- Instalar na Fase 7 as ferramentas aprovadas de build/SDK/emulador (ambiente atual sem JDK e Android SDK).
 
 ## Decisões vigentes
 
