@@ -2,13 +2,13 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 3 — rascunho da arquitetura aguardando aprovação
-- **Próximo passo:** após aprovação, iniciar a Fase 4 (tecnologias e ferramentas de desenvolvimento)
+- **Ciclo/fase/etapa atuais:** Fase 3 concluída
+- **Próximo passo:** Fase 4 — tecnologias, ADRs e ferramentas de desenvolvimento
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Decidir o destino da exportação bruta do Stitch em `docs/design/telas/stitch_retome_app_ui_design/` (não versionada).
+- Nenhuma pendência aberta.
 
 ## Decisões vigentes
 
@@ -17,7 +17,8 @@
 - Apenas metadados de atividade, sem dados sensíveis; registros de uso não vão para o repositório — Fase 1.
 - Ferramentas de design: Google Stitch para telas e Recraft para a marca — Fase 2.
 - Contrato visual consolidado em `docs/02-interfaces.md` — Fase 2.
-- CSV com `aplicativo,atividade,inicio,fim,duracao_segundos`; nome da atividade opcional (até 40 caracteres) — Fase 2 / `docs/01-especificacao.md` v1.1.
+- CSV com `aplicativo,atividade,inicio,fim,duracao_segundos`; nome da atividade opcional (até 40 caracteres) — Fase 2 / `docs/01-especificacao.md` v1.2.
+- Arquitetura local com CSV como fonte de verdade, checkpoint por minuto e fila de pendências sem bloqueio — Fase 3 / `docs/03-arquitetura.md`.
 
 ## Tabela de validações
 
@@ -26,3 +27,4 @@
 | 0 | Triagem de porte e repositório inicial | Erick | 2026-12-22 |
 | 1 | Especificação inicial e ideias | Erick | 2026-12-22 |
 | 2 | Interfaces, contrato visual e marca | Erick | 2026-12-22 |
+| 3 | Arquitetura | Erick | 2026-12-22 |
