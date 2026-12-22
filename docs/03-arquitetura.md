@@ -1,10 +1,10 @@
 # Arquitetura — Retome
 
-Versão: 1.1 — 2026-12-22
+Versão: 1.2 — 2026-12-22
 
 ## Visão geral
 
-Aplicativo Android nativo, pessoal e offline, com um único módulo de app. A arquitetura é organizada em apresentação, domínio, dados e integração com o sistema Android, sem backend, banco de dados relacional ou sincronização. O CSV `sessoes.csv` é a fonte de verdade das sessões; preferências pequenas ficam em armazenamento local de chaves e valores, um checkpoint interno guarda o progresso da sessão ativa minuto a minuto e uma fila interna guarda sessões completas que não puderam ser gravadas.
+Aplicativo Android nativo, pessoal e offline, com um único módulo de app. A arquitetura é organizada em apresentação, domínio, dados e integração com o sistema Android, sem backend, banco de dados relacional ou sincronização. O CSV `sessoes.csv` é a fonte de verdade das sessões; preferências pequenas ficam em armazenamento local de chaves e valores; arquivos JSON individuais por sessão guardam o checkpoint da sessão ativa e as sessões completas que não puderam ser gravadas, sem um arquivo único com lista de registros.
 
 ```
 Interface (Boas-vindas, Início, Histórico, Configurações)
@@ -14,7 +14,7 @@ Interface (Boas-vindas, Início, Histórico, Configurações)
         ├── Serviço de sessão em primeiro plano (tempo, checkpoint, avisos, monitoramento e notificações)
         │
         ├── Repositório de sessões em CSV  ──►  pasta escolhida via SAF ou armazenamento interno
-        │        └── fila interna de sessões pendentes em caso de falha de escrita
+        │        └── arquivos JSON individuais por sessão (checkpoint ativo e pendências)
         │
         └── Integrações Android: PackageManager (abrir app e obter nome), UsageStatsManager/AppOps,
             NotificationManager, armazenamento via SAF, FileProvider e folha de compartilhamento
@@ -35,17 +35,17 @@ A apresentação conversa com casos de uso e observa o estado do serviço de ses
 ### 2. Casos de uso e domínio
 
 - **Iniciar sessão:** valida a permissão de Acesso ao uso, captura a configuração vigente (pacote-alvo, nome do app, nome da atividade, intervalo), registra o início, cria o checkpoint inicial, inicia o serviço de sessão e solicita a abertura normal do app-alvo. Nunca é bloqueado por sessões pendentes anteriores.
-- **Encerrar sessão:** recebe o evento de saída ou bloqueio de tela, calcula fim e duração em segundos, encerra o serviço e remove o checkpoint. Se a duração for menor que 60 segundos, descarta a sessão sem CSV e sem notificação final; se for 60 segundos ou mais, grava no CSV (ou enfileira em pendências) e publica a notificação final ou de falha.
+- **Encerrar sessão:** recebe o evento de saída ou bloqueio de tela, calcula fim e duração em segundos, encerra o serviço. Se a duração for menor que 60 segundos, descarta a sessão, remove seu arquivo de checkpoint sem CSV e sem notificação final; se for 60 segundos ou mais, atualiza o arquivo da sessão para pendente com `fim` e duração completos, tenta gravar no CSV (ou mantém o arquivo pendente) e publica a notificação final ou de falha.
 - **Editar nome da atividade:** valida texto de linha única (até 40 caracteres após `trim`, vazio permitido), salva a preferência e atualiza a exibição; sessões já gravadas não mudam.
 - **Ler histórico:** carrega e interpreta o CSV, ignora linhas com menos de 60 segundos, filtra o período corrente no fuso local (convertendo os timestamps UTC) e agrega totais.
 - **Exportar:** disponibiliza o CSV atual para a folha de compartilhamento do Android.
 - **Configurar:** valida o intervalo (5–120, passos de 5 e entrada direta), salva preferências e coordena a troca de pasta com cópia e confirmação de conflito.
-- **Repetir pendências:** tenta regravar sessões pendentes ao abrir o app, ao tocar em “Tentar novamente” nas Configurações e ao iniciar a próxima sessão. A tentativa é silenciosa quando falha e nunca impede o uso.
+- **Repetir pendências:** tenta regravar os arquivos de sessão pendentes ao abrir o app, ao tocar em “Tentar novamente” nas Configurações e ao iniciar a próxima sessão. Cada arquivo é lido e removido individualmente após sucesso; falha em um arquivo não impede os demais válidos e a tentativa é silenciosa para o uso.
 
 ### 3. Serviço de sessão em primeiro plano
 
-- **Ciclo de vida:** inicia em primeiro plano antes de abrir o app-alvo; mantém o monitoramento enquanto a sessão está ativa e para ao encerrar. Persiste um checkpoint da sessão ativa em armazenamento interno (início, pacote-alvo, nomes, intervalo, último minuto completo e duração acumulada) para sobreviver à recriação do processo e a desligamentos. Ao retomar o serviço ou abrir o app, se existir um checkpoint sem sessão ativa, encerra a sessão usando o último checkpoint como `fim`: se a duração acumulada for 60 segundos ou mais, registra em múltiplos de 60 segundos; se for menor, descarta. O checkpoint é removido após o encerramento normal ou recuperação.
-- **Tempo, checkpoint e notificações:** a cada minuto completo, na mesma rotina, atualiza a notificação persistente “Sessão ativa · X min” (minutos inteiros arredondados para baixo) e grava o checkpoint com o tempo acumulado, sem tocar no CSV. Dispara a notificação inicial com vibração leve e som padrão; agenda os avisos “Bloco de N min concluído” nos múltiplos do intervalo; ao encerrar com 1 minuto ou mais, remove a persistente e mostra “Sessão registrada: X min”; abaixo de 1 minuto, remove a persistente sem notificação final.
+- **Ciclo de vida:** inicia em primeiro plano antes de abrir o app-alvo; mantém o monitoramento enquanto a sessão está ativa e para ao encerrar. Persiste um arquivo JSON individual da sessão ativa em `filesDir/session-store/<inicio>.json` (início, pacote-alvo, nomes, intervalo, último minuto completo e duração acumulada), atualizado atomicamente, para sobreviver à recriação do processo e a desligamentos. Pode existir no máximo um arquivo com `estado=ativa` (sessão única). Ao retomar o serviço ou abrir o app, se existir um arquivo ativo sem serviço em execução, encerra a sessão usando o último checkpoint como `fim`: se a duração acumulada for 60 segundos ou mais, converte o arquivo em pendente e registra em múltiplos de 60 segundos; se for menor, remove o arquivo e descarta. O arquivo é removido após a gravação confirmada no CSV.
+- **Tempo, checkpoint e notificações:** a cada minuto completo, na mesma rotina, atualiza a notificação persistente “Sessão ativa · X min” (minutos inteiros arredondados para baixo) e o arquivo JSON da sessão ativa com `ultimoCheckpointEm` e o tempo acumulado, sem tocar no CSV. Dispara a notificação inicial com vibração leve e som padrão; agenda os avisos “Bloco de N min concluído” nos múltiplos do intervalo; ao encerrar com 1 minuto ou mais, remove a persistente e mostra “Sessão registrada: X min”; abaixo de 1 minuto, remove a persistente sem notificação final.
 - **Monitoramento do app-alvo:** consulta eventos de uso (`UsageStatsManager`) em intervalos curtos para saber qual pacote está em primeiro plano. Quando o pacote-alvo deixa de estar em primeiro plano — tela inicial, outro app ou bloqueio de tela (também observado por evento de tela desligada) — encerra a sessão. A permissão é verificada no início e a cada ciclo; revogação durante a sessão encerra a sessão com o último instante válido, aplicando a mesma regra de descarte abaixo de 1 minuto.
 - **Canais de notificação:** canal silencioso de baixa importância para a notificação persistente; canal de eventos com som padrão do sistema e vibração leve configurada para a notificação inicial. O app não cria sons próprios.
 - **Abertura do app-alvo:** usa a intent de lançamento normal do pacote configurado (`ReadEra` no MVP), sem forçar nova tarefa/instância; o nome exibido do app é obtido do `PackageManager` em tempo de execução. Se o app-alvo não estiver instalado ou não abrir, a sessão é cancelada sem registro e o usuário é avisado.
@@ -54,17 +54,30 @@ A apresentação conversa com casos de uso e observa o estado do serviço de ses
 
 - **Fonte de verdade:** um único arquivo `sessoes.csv` na pasta escolhida pelo seletor do Android (URI de árvore com permissão persistente) ou no armazenamento interno do app quando não houver pasta escolhida.
 - **Formato internacional:** cabeçalho `aplicativo,atividade,inicio,fim,duracao_segundos`; UTF-8; separador vírgula; timestamps ISO 8601 em UTC com milissegundos (`YYYY-MM-DDTHH:MM:SS.sssZ`); duração inteira em segundos; escape RFC 4180 para vírgula, aspas e quebra de linha. `aplicativo` guarda sempre o nome do app; `atividade` guarda o nome personalizado ou fica vazia. O campo `inicio` é o identificador natural e imutável do registro (único pela sessão única), sem coluna `id` adicional; em futura mesclagem, registros com o mesmo `inicio` serão tratados como o mesmo registro.
-- **Escrita:** cada sessão com 60 segundos ou mais é acrescentada como uma nova linha; a escrita é serializada para evitar concorrência entre encerramento de sessão e retentativa de pendências. O cabeçalho é criado ao criar o arquivo. Antes de gravar a sessão atual, o repositório tenta gravar as pendências em ordem de `inicio`; se alguma pendência não puder ser gravada, a sessão atual também é enfileirada, preservando a ordem cronológica.
+- **Escrita append-only:** cada sessão com 60 segundos ou mais é acrescentada como uma nova linha ao final; o CSV nunca é reordenado. A escrita é serializada para evitar concorrência entre encerramento de sessão e retentativa de pendências. O cabeçalho é criado ao criar o arquivo. Antes de gravar a sessão atual, o repositório lê os arquivos pendentes válidos em ordem crescente de `inicio` e tenta gravá-los; se algum pendente válido anterior não puder ser gravado, a sessão atual também permanece como arquivo pendente. Assim, sessões mais novas nunca são anexadas antes de pendências válidas mais antigas e nunca é necessário reordenar o CSV.
 - **Leitura:** o histórico carrega o arquivo atual ao entrar/retomar a tela, tolera arquivo vazio com cabeçalho, ignora linhas inválidas ou com `duracao_segundos` menor que 60 e sinaliza erro de leitura com as ações “Tentar novamente” e “Abrir Configurações”. Linhas inválidas são ignoradas com aviso não bloqueante, sem derrubar a tela.
 - **Troca de pasta:** ao escolher uma pasta, se já existir `sessoes.csv` no destino, mostra diálogo com “Cancelar” (mantém a pasta atual) e “Substituir” (copia o arquivo atual sobre o existente, sem mesclar). A cópia lê o arquivo atual, grava no destino e só então atualiza a URI persistida; falha mantém a configuração anterior e aparece como erro inline.
-- **Falha de escrita:** a sessão completa (início, fim e duração maior ou igual a 60 segundos) é gravada primeiro em uma fila interna de pendências (arquivo no armazenamento interno do app), o usuário recebe a notificação não bloqueante “Não foi possível registrar a sessão” e as Configurações exibem o cartão inline com a quantidade pendente, “Tentar novamente” e “Escolher outra pasta”. Não há popup e novas sessões nunca são bloqueadas. Cada pendência é removida da fila somente após a gravação confirmada no CSV; pendências ainda não gravadas não aparecem no Histórico nem na exportação.
+- **Falha de escrita:** a sessão completa (início, fim e duração maior ou igual a 60 segundos) permanece em seu próprio arquivo JSON em `filesDir/session-store/`, com `estado=pendente`; o usuário recebe a notificação não bloqueante “Não foi possível registrar a sessão” e as Configurações exibem o cartão inline com a quantidade pendente, “Tentar novamente” e “Escolher outra pasta”. Não há popup e novas sessões nunca são bloqueadas: cada nova sessão pode criar seu próprio arquivo independentemente das pendências. Cada arquivo é removido somente após a gravação confirmada no CSV; pendências ainda não gravadas não aparecem no Histórico nem na exportação. Um arquivo JSON inválido/corrompido é movido para `filesDir/session-store/quarentena/` e ignorado no processamento, sem corromper nem bloquear os demais arquivos válidos.
 - **Exportação:** copia o CSV atual para um arquivo temporário no cache do app e o compartilha via `FileProvider` com permissão temporária de leitura, garantindo que a folha de compartilhamento funcione tanto para o arquivo interno quanto para a pasta SAF.
 
 ### 5. Preferências e estado local
 
 - **Preferências:** pacote-alvo (ReadEra no MVP, sem UI de gerenciamento), nome da atividade (opcional), intervalo dos blocos (padrão 15), URI da pasta do CSV (opcional) e status de boas-vindas.
-- **Checkpoint da sessão ativa:** pacote-alvo, nome do app, nome da atividade, início, intervalo, último minuto completo e duração acumulada em segundos, atualizado a cada minuto completo para recuperação após desligamento ou encerramento do processo.
-- **Fila de pendências:** sessões completas com pelo menos 60 segundos ainda não gravadas no CSV, ordenadas por `inicio`, cada uma com `aplicativo`, `atividade`, `inicio`, `fim` e `duracao_segundos`.
+- **Arquivos de sessão:** `filesDir/session-store/<inicio>.json`, um objeto JSON por arquivo, com nome derivado do `inicio` sanitizado (por exemplo, `2026-12-22T15-04-05.123Z.json`) e `inicio` também dentro do objeto como identificador autoritativo. O objeto contém `schemaVersao`, `inicio`, `aplicativo`, `atividade`, `estado` (`ativa` ou `pendente`), `ultimoCheckpointEm` (quando ativo), `fim` (quando pendente) e `duracao_segundos`. Pode haver no máximo um arquivo `estado=ativa` e vários `estado=pendente`.
+- **Exemplo de arquivo de sessão (pendente):**
+
+```json
+{
+  "schemaVersao": 1,
+  "inicio": "2026-12-22T15:04:05.123Z",
+  "aplicativo": "ReadEra",
+  "atividade": "Meu livro",
+  "estado": "pendente",
+  "fim": "2026-12-22T15:19:05.123Z",
+  "duracao_segundos": 900
+}
+```
+
 - **Privacidade:** não são armazenados conteúdo de leitura, páginas, títulos de livros, contatos ou identificadores de dispositivo. Nomes de app e de atividade são os únicos textos livres; logs de diagnóstico não devem imprimir linhas do CSV nem nomes de atividade em produção.
 
 ### 6. Integrações Android
@@ -98,19 +111,19 @@ O nome exibido é `atividade` quando não vazio; caso contrário, `aplicativo`. 
 | Nome da atividade | chaves e valores local | Texto opcional, linha única, até 40 caracteres |
 | Pasta do CSV | chaves e valores local | URI SAF persistida ou nulo para armazenamento interno |
 | Pacote-alvo | configuração do app | ReadEra no MVP; nome do app vem do sistema |
-| Sessão ativa | checkpoint local | Início, último minuto completo e duração acumulada; recuperação pelo serviço em primeiro plano |
-| Pendências de gravação | arquivo interno | Sessões com pelo menos 60 segundos que falharam ao escrever no CSV, ordenadas por `inicio` |
+| Sessão ativa | `filesDir/session-store/<inicio>.json` com `estado=ativa` | Um objeto por arquivo; `inicio`, `ultimoCheckpointEm` e duração acumulada; escrita atômica a cada minuto |
+| Pendências de gravação | arquivos `filesDir/session-store/<inicio>.json` com `estado=pendente` | Um arquivo por sessão com pelo menos 60 segundos ainda não gravada; ordenação por `inicio` na retentativa; arquivos inválidos vão para `quarentena/` |
 
 ## Fluxos de dados
 
 1. **Primeira abertura:** o app verifica permissões; a tela de boas-vindas encaminha para Acesso ao uso e notificações; com Acesso ao uso concedido, “Começar” leva à Início; aberta por Configurações, “Concluir” volta para Configurações.
 2. **Iniciar sessão:** toque no cartão → valida Acesso ao uso → captura configuração e cria o checkpoint inicial → inicia serviço em primeiro plano e exibe notificação inicial e persistente → abre o app-alvo normalmente. A sessão começa no instante do toque/registro do início, antes da abertura do app-alvo. Pendências anteriores não impedem este fluxo.
 3. **Durante a sessão:** a cada minuto completo, o serviço atualiza “Sessão ativa · X min” e grava o checkpoint no armazenamento interno; agenda avisos nos múltiplos do intervalo e monitora o pacote em primeiro plano e a tela; o Retome não tem tela própria durante a sessão.
-4. **Encerramento:** ao sair do app-alvo ou bloquear a tela, o serviço calcula fim e duração, remove o checkpoint e a notificação persistente. Com duração menor que 60 segundos, descarta sem CSV e sem notificação final. Com 60 segundos ou mais, tenta gravar pendências primeiro e depois a sessão atual no CSV; em sucesso, publica “Sessão registrada: X min”; se a escrita falhar, enfileira a sessão, publica a notificação não bloqueante de falha e registra o erro em Configurações.
-5. **Recuperação após desligamento ou processo encerrado:** ao abrir o Retome ou recuperar o serviço, se houver checkpoint sem sessão ativa, usa o último checkpoint como fim e a duração acumulada em múltiplos de 60 segundos; se for menor que 60 segundos, descarta; se for maior ou igual, segue o fluxo de encerramento (CSV ou fila de pendências).
+4. **Encerramento:** ao sair do app-alvo ou bloquear a tela, o serviço calcula fim e duração e remove a notificação persistente. Com duração menor que 60 segundos, remove o arquivo da sessão e descarta sem CSV e sem notificação final. Com 60 segundos ou mais, atualiza o arquivo da sessão para `estado=pendente` com `fim`/duração completos e pede ao repositório que grave primeiro os pendentes válidos em ordem de `inicio` e depois a sessão atual; em sucesso, remove o arquivo e publica “Sessão registrada: X min”; se a escrita falhar, mantém o arquivo, publica a notificação não bloqueante de falha e registra o erro em Configurações. Arquivo corrompido é isolado em quarentena e não bloqueia os demais.
+5. **Recuperação após desligamento ou processo encerrado:** ao abrir o Retome ou recuperar o serviço, se houver arquivo `estado=ativa` sem sessão em execução, usa `ultimoCheckpointEm` como fim e a duração acumulada em múltiplos de 60 segundos; se for menor que 60 segundos, remove o arquivo e descarta; se for maior ou igual, converte o arquivo em pendente e segue o fluxo de encerramento (CSV ou manutenção do arquivo pendente).
 6. **Histórico:** ao abrir/retomar, lê o CSV atual, mostra carregando e então vazio/dados/erro; o filtro Dia/Semana/Mês ocorre em memória sobre os dados lidos e os horários UTC são exibidos no fuso local; “Exportar” copia o CSV para o cache e abre o compartilhamento.
 7. **Configurações:** alterações de intervalo são validadas e salvas ao sair do campo; troca de pasta usa seletor do sistema, trata conflito e cópia; permissões são relidas ao retomar o app; “Entender as permissões” abre a tela de boas-vindas; o cartão de erro de escrita mostra pendências e ações de retentativa.
-8. **Pendências:** ao abrir o app, ao tocar “Tentar novamente” ou ao iniciar nova sessão, o repositório tenta gravar as sessões pendentes em ordem de `inicio` e remove cada uma após sucesso. A falha é silenciosa para o uso e nunca bloqueia novas sessões.
+8. **Pendências:** ao abrir o app, ao tocar “Tentar novamente” ou ao iniciar nova sessão, o repositório lista os arquivos pendentes válidos, ordena por `inicio`, tenta gravar cada um e remove o arquivo após sucesso; se um pendente válido antigo falhar, os próximos não são anexados e permanecem como arquivos pendentes. Arquivos inválidos vão para quarentena. A falha é silenciosa para o uso e nunca bloqueia novas sessões.
 
 ## Tratamento de dados sensíveis e privacidade
 
@@ -123,13 +136,14 @@ O nome exibido é `atividade` quando não vazio; caso contrário, `aplicativo`. 
 
 ## Decisões de simplicidade e riscos
 
-- **Simplicidade:** um único módulo, CSV como banco de dados, preferências simples, checkpoint em arquivo interno e fila de pendências em arquivo interno, sem injeção de dependências pesada, banco relacional ou camadas cerimoniais.
-- **Invariante de ordem:** com sessão única, cada nova sessão começa depois do fim da anterior; pendências guardam `inicio` e `fim` completos e são gravadas em ordem de `inicio`, mantendo `inicio` da nova sessão maior que o `fim` da pendência anterior.
+- **Simplicidade:** um único módulo, CSV como banco de dados, preferências simples e arquivos JSON individuais por sessão para checkpoint/pendências, sem injeção de dependências pesada, banco relacional ou camadas cerimoniais.
+- **Invariante de ordem:** o CSV é append-only e nunca reordenado; com sessão única, cada nova sessão começa depois do fim da anterior; pendências válidas guardam `inicio` e `fim` completos e são gravadas em ordem de `inicio` antes de qualquer sessão mais nova; se uma pendência válida antiga falhar, a sessão atual também fica pendente. Arquivos corrompidos são isolados em quarentena.
 - **Riscos e mitigações:**
   - Otimizações de bateria do Samsung podem atrasar o serviço ou notificações; usar serviço em primeiro plano, testar no aparelho real e validar atrasos/doze.
   - A detecção de primeiro plano via `UsageEvents` pode variar por fabricante; validar no aparelho e ajustar a consulta mantendo o requisito de encerrar ao sair/bloquear tela.
   - A permissão de Acesso ao uso pode ser revogada durante a sessão; verificar a cada ciclo e encerrar/informar.
-  - O arquivo CSV pode ser editado externamente ou a pasta pode perder permissão; tratar leitura/escrita com erro inline e fila de pendências, sem bloquear novas sessões.
+  - O arquivo CSV pode ser editado externamente ou a pasta pode perder permissão; tratar leitura/escrita com erro inline e arquivos de sessão pendentes independentes, sem bloquear novas sessões.
+  - Um arquivo JSON de sessão pode corromper; cada sessão fica em arquivo próprio e escrita atômica, e arquivos inválidos são isolados em quarentena sem afetar os demais.
   - Processo do app/serviço ou aparelho pode desligar; usar checkpoint por minuto, recuperar até o último minuto completo e validar no aparelho.
   - Mudanças manuais no relógio do aparelho podem afetar a ordem de `inicio` e `fim` e a unicidade de `inicio`; usar relógio do sistema, validar durações e tratar o caso como limite conhecido.
   - `POST_NOTIFICATIONS` negada não impede a sessão, mas pode ocultar notificações; o serviço em primeiro plano continua e o app orienta a ativação.
