@@ -2,14 +2,14 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 2 — aguardando design (telas)
-- **Próximo passo:** abrir uma sessão nova com a skill `designer` e o briefing `docs/design/briefing.md`; depois gerar as telas na ferramenta e voltar
+- **Ciclo/fase/etapa atuais:** Fase 2 — consolidação visual concluída, aguardando aprovação
+- **Próximo passo:** após aprovação, iniciar a Fase 3 (arquitetura)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Design: aguardando entrega das telas pelo designer e geração das imagens pelo usuário.
-- Marca/ícone: aguardando design (marca) após as telas.
+- Aprovação da consolidação da Fase 2 (interfaces, ajustes de especificação e ideias).
+- Decidir o destino da exportação bruta do Stitch em `docs/design/telas/stitch_retome_app_ui_design/` (não versionada).
 
 ## Decisões vigentes
 
@@ -17,6 +17,8 @@
 - Nome definitivo: Retome — Fase 1.
 - Apenas metadados de atividade, sem dados sensíveis; registros de uso não vão para o repositório — Fase 1.
 - Ferramentas de design: Google Stitch para telas e Recraft para a marca — Fase 2.
+- Contrato visual consolidado em `docs/02-interfaces.md` — Fase 2.
+- CSV com `aplicativo,atividade,inicio,fim,duracao_segundos`; nome da atividade opcional (até 40 caracteres) — Fase 2 / `docs/01-especificacao.md` v1.1.
 
 ## Tabela de validações
 
