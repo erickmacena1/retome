@@ -3,5 +3,6 @@
   "skills": [
     "../skills-externas/android",
     "../skills-externas/gradle"
-  ]
+  ],
+  "shellCommandPrefix": "if [ -r \"$HOME/.config/retome/gh-token\" ]; then export GH_TOKEN=\"$(cat \"$HOME/.config/retome/gh-token\")\"; fi"
 }
