@@ -6,6 +6,16 @@
 # Dados de atividade (não versionar)
 sessoes.csv
 
+# Gradle e Android
+.gradle/
+.kotlin/
+**/build/
+local.properties
+capturas/
+*.apk
+*.aab
+*.iml
+
 # Sistema e editores
 .DS_Store
 Thumbs.db

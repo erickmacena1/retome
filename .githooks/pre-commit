@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+./scripts/gate-rapido.sh
+gitleaks git --staged --redact --no-banner
