@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -13,8 +14,6 @@ concurrency:
 
 env:
   ANDROID_CMDLINE_TOOLS_VERSION: "17093898"
-  ANDROID_HOME: ${{ runner.temp }}/android-sdk
-  ANDROID_SDK_ROOT: ${{ runner.temp }}/android-sdk
 
 jobs:
   gate-rapido:
@@ -34,13 +33,16 @@ jobs:
 
       - name: Instalar Android SDK 36
         run: |
-          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          SDK_ROOT="$HOME/Android/Sdk"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
           curl -fsSL -o /tmp/cmdline-tools.zip \
             "https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_CMDLINE_TOOLS_VERSION}_latest.zip"
           python3 -m zipfile -e /tmp/cmdline-tools.zip /tmp/cmdline-tools
-          mv /tmp/cmdline-tools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
-          chmod +x "$ANDROID_HOME/cmdline-tools/latest/bin/"*
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+          mv /tmp/cmdline-tools/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+          chmod +x "$SDK_ROOT/cmdline-tools/latest/bin/"*
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" \
             "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Gate rápido
@@ -63,13 +65,16 @@ jobs:
 
       - name: Instalar Android SDK 36
         run: |
-          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          SDK_ROOT="$HOME/Android/Sdk"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
           curl -fsSL -o /tmp/cmdline-tools.zip \
             "https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_CMDLINE_TOOLS_VERSION}_latest.zip"
           python3 -m zipfile -e /tmp/cmdline-tools.zip /tmp/cmdline-tools
-          mv /tmp/cmdline-tools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
-          chmod +x "$ANDROID_HOME/cmdline-tools/latest/bin/"*
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+          mv /tmp/cmdline-tools/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+          chmod +x "$SDK_ROOT/cmdline-tools/latest/bin/"*
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" \
             "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Instalar gitleaks e OSV-Scanner fixados
