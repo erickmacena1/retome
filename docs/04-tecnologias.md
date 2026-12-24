@@ -2,7 +2,7 @@
 
 Versão: 1.1 — 2026-12-24
 
-Este documento separa as tecnologias da aplicação das ferramentas de desenvolvimento e verificação dos agentes. As decisões de tecnologia estão registradas nos ADRs em `docs/adr/` (índice em `docs/adr/README.md`); as ferramentas de agentes abaixo foram aprovadas na Fase 4 e instaladas e verificadas na Fase 7, com as versões fixadas registradas nesta atualização.
+Este documento separa as tecnologias da aplicação das ferramentas de desenvolvimento e verificação dos agentes. As decisões de tecnologia estão registradas nos ADRs em `docs/adr/` (índice em `docs/adr/README.md`); as ferramentas de agentes abaixo foram aprovadas na Fase 4 e instaladas na Fase 7, com as versões fixadas registradas nesta atualização; a execução do emulador e o gate completo aguardam a liberação de KVM.
 
 ## Tecnologias da aplicação
 
@@ -28,7 +28,7 @@ Este documento separa as tecnologias da aplicação das ferramentas de desenvolv
 
 ## Ferramentas de desenvolvimento e verificação dos agentes
 
-**Estado:** aprovadas na Fase 4; instaladas e verificadas na Fase 7, com as versões fixadas abaixo. Todas usam fonte confiável, versão fixada (Gradle wrapper, catálogo de versões, instalação explícita do SDK e versões de ferramentas de linha de comando) e nenhuma configuração contém segredos.
+**Estado:** aprovadas na Fase 4; instaladas na Fase 7, com as versões fixadas abaixo e verificação do emulador e do gate completo pendente de KVM. Todas usam fonte confiável, versão fixada (Gradle wrapper, catálogo de versões, instalação explícita do SDK e versões de ferramentas de linha de comando) e nenhuma configuração contém segredos.
 
 | ID | Capacidade | Ferramenta aprovada | Alternativas e trade-offs | Justificativa e formato de uso |
 |---|---|---|---|---|
