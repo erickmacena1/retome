@@ -1,8 +1,8 @@
 # Tecnologias e ferramentas — Retome
 
-Versão: 1.0 — 2026-12-22
+Versão: 1.1 — 2026-12-24
 
-Este documento separa as tecnologias da aplicação das ferramentas de desenvolvimento e verificação dos agentes. As decisões de tecnologia estão registradas nos ADRs em `docs/adr/` (índice em `docs/adr/README.md`); as ferramentas de agentes abaixo foram aprovadas na Fase 4 e serão instaladas e verificadas na Fase 7.
+Este documento separa as tecnologias da aplicação das ferramentas de desenvolvimento e verificação dos agentes. As decisões de tecnologia estão registradas nos ADRs em `docs/adr/` (índice em `docs/adr/README.md`); as ferramentas de agentes abaixo foram aprovadas na Fase 4 e instaladas e verificadas na Fase 7, com as versões fixadas registradas nesta atualização.
 
 ## Tecnologias da aplicação
 
@@ -28,7 +28,7 @@ Este documento separa as tecnologias da aplicação das ferramentas de desenvolv
 
 ## Ferramentas de desenvolvimento e verificação dos agentes
 
-**Estado:** aprovadas na Fase 4; instalação e verificação na Fase 7. Todas usam fonte confiável, versão fixada (Gradle wrapper, catálogo de versões, instalação explícita do SDK e versões de ferramentas de linha de comando) e nenhuma configuração contém segredos.
+**Estado:** aprovadas na Fase 4; instaladas e verificadas na Fase 7, com as versões fixadas abaixo. Todas usam fonte confiável, versão fixada (Gradle wrapper, catálogo de versões, instalação explícita do SDK e versões de ferramentas de linha de comando) e nenhuma configuração contém segredos.
 
 | ID | Capacidade | Ferramenta aprovada | Alternativas e trade-offs | Justificativa e formato de uso |
 |---|---|---|---|---|
@@ -41,9 +41,20 @@ Este documento separa as tecnologias da aplicação das ferramentas de desenvolv
 | F-07 | Varredura de vulnerabilidades em dependências | OSV-Scanner (versão fixada) sobre `gradle.lockfile` gerado pelo Gradle dependency locking | OWASP Dependency-Check: mais pesado, depende de base NVD/API e é mais lento; Dependabot: só no GitHub, não dá gate local ao agente | Lê o lockfile real do Gradle, é leve e roda localmente e no CI; o build precisa manter os lockfiles atualizados |
 | F-08 | Fluxo GitHub, PRs e checks | GitHub CLI `gh` (já autenticado como `erickmacena1`, escopos `repo` e `workflow`) | Tokens manuais em arquivos: risco de segredo; curl/API: mais verboso | Apoia abertura/acompanhamento de PRs e configuração do fluxo de PR na Fase 7; nenhuma credencial é gravada no repositório |
 
+### Versões fixadas no setup (Fase 7)
+
+- **F-01:** JDK Temurin `17.0.21.1+2` (SHA-256 do arquivo baixado conferido), Gradle `9.1.0` via wrapper com `distributionSha256Sum`, AGP `9.0.1` e Kotlin `2.2.10` (built-in Kotlin do AGP). Verificado com `./gradlew :app:assembleDebug :app:testDebugUnitTest` e com o gate rápido.
+- **F-02:** Command-line Tools `17093898`, `platform-tools` `37.0.3`, `platforms;android-36` (r02) e `build-tools;36.0.0`, em `~/Android/Sdk`. Verificado pela compilação, pelo Android Lint e pela geração do APK de debug.
+- **F-03:** Android Emulator `37.3.10`, `system-images;android-36;google_apis;x86_64` (r07) e AVD `retome_api36` (`medium_phone`, 1080×2400, 420 dpi). Emulador, imagem de sistema e AVD instalados; a verificação de execução, instalação do APK, captura de tela e testes instrumentados está pendente porque o usuário `erick` não pertence ao grupo `kvm`; a tentativa sem KVM (TCG) não conclui o boot (o `system_server` reinicia por lentidão). Para destravar: `sudo usermod -aG kvm erick`, abrir nova sessão WSL, conferir `id -nG` e `emulator -accel-check`, depois executar `./scripts/android/emulator-iniciar.sh` e o gate completo.
+- **F-04:** scripts `adb` versionados em `scripts/android/` e app de fixture `fixture-alvo` (`com.erickmacena.retome.fixture`, tela “App de teste”). Scripts revisados com `bash -n`; a execução real (instalar fixture, capturar tela e usar `uiautomator dump`) fica pendente junto com a verificação do emulador (F-03).
+- **F-05:** Android Lint (AGP 9.0.1), ktlint-gradle `15.0.1` e detekt `2.0.0-alpha.8`; `./gradlew ktlintCheck detekt lintDebug` sem achados. O ktlint formata só Kotlin; não há formatador de Markdown nos gates.
+- **F-06:** gitleaks `8.30.1`, com SHA-256 do pacote Linux x64 fixado no workflow de CI; `gitleaks git . --redact --no-banner` sem achados.
+- **F-07:** OSV-Scanner `2.8.1`, com SHA-256 do binário Linux amd64 fixado no workflow de CI; `osv-scanner scan source -r .` leu `app/gradle.lockfile` (129 pacotes) e `fixture-alvo/gradle.lockfile` (2 pacotes), sem achados.
+- **F-08:** GitHub CLI `2.46.0`, autenticado como `erickmacena1`; workflow `.github/workflows/ci.yml` com os jobs obrigatórios `gate-rapido` e `gate-completo` (actions fixadas por SHA) e `.github/CODEOWNERS` protegendo CI, gates, hooks e build. Publicação da `main` e ruleset aguardam ação e confirmação do dono; a credencial atual é de administrador e deve ser trocada por token fine-grained sem administração para o agente (passos em `README.md`).
+
 ### Requisitos de ambiente e instalação
 
-- O ambiente atual não possui JDK, Android SDK nem emulador; possui `gh` autenticado e `gitleaks` 8.30.1. A Fase 7 instalará as ferramentas aprovadas com versões fixadas ou entregará os comandos exatos de instalação e verificação.
-- Capacidades necessárias para instalar/rodar o emulador: espaço em disco (imagem de sistema e SDK), virtualização habilitada e conexão com a internet para baixar os pacotes oficiais.
-- Verificação mínima de cada ferramenta após instalar: compilar um projeto vazio/app, gerar e instalar o APK no emulador, capturar uma tela e descrever o que foi visto, além de executar os gates rápidos.
+- O ambiente local (WSL2 Ubuntu) foi preparado na Fase 7 com JDK 17, Android SDK 36, emulador/AVD, gitleaks e OSV-Scanner; caminhos, versões e comandos de instalação/verificação estão em `README.md`.
+- Capacidades necessárias para instalar/rodar o emulador: espaço em disco (imagem de sistema e SDK), virtualização habilitada (`/dev/kvm` e usuário no grupo `kvm`) e conexão com a internet para baixar os pacotes oficiais.
+- Verificação mínima de cada ferramenta: compilar um projeto vazio/app, gerar e instalar o APK no emulador, capturar uma tela e descrever o que foi visto, além de executar os gates rápidos. Sem KVM, o emulador só roda por emulação de software (muito lenta); registrar a pendência e não declarar etapa pronta.
 - **Pré-requisito de execução:** como o projeto tem interface, o agente que executar as etapas deve usar um modelo com capacidade de ver imagens.

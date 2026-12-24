@@ -2,14 +2,14 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 6 concluída
-- **Próximo passo:** Fase 7 — setup inicial
+- **Ciclo/fase/etapa atuais:** Fase 7 — rascunho do setup inicial aguardando aprovação
+- **Próximo passo:** após aprovação (e conclusão das pendências de KVM e do GitHub), Fase 8 — geração dos prompts de execução
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Instalar e verificar na Fase 7 as ferramentas aprovadas F-01 a F-08 (ambiente atual sem JDK e Android SDK).
-- Instalar e verificar na Fase 7 as 5 skills externas aprovadas (`android/skills` v1.0.28 e `gradle/gradle-skills` 1.1.0) em `skills-externas/`, com `.pi/settings.json`, conforme `docs/05-qualidade-e-testes.md`.
+- **Emulador/KVM (F-03/F-04/Gate completo):** instalar o APK, capturar tela, executar `connectedDebugAndroidTest` e o gate completo estão pendentes porque o usuário `erick` não está no grupo `kvm`; a emulação por software (TCG) não conclui o boot do Android 16. Destravar com `sudo usermod -aG kvm erick`, nova sessão WSL, `id -nG` contendo `kvm` e `emulator -accel-check` acessível; depois rodar `./scripts/android/emulator-iniciar.sh` e `./scripts/gate-completo.sh` (passos também em `README.md`). Não declarar etapa pronta com essa verificação pendente.
+- **GitHub (F-08):** publicar a `main` local (o remoto está em `81538ff`, rascunho da Fase 6; o local tem a Fase 6 aprovada e o setup) e aplicar o ruleset `main-protegida` (PR obrigatório, checks `gate-rapido` e `gate-completo`, force-push e remoção bloqueados, bypass só para administrador; revisão de Code Owners apenas para CI/gates/build). Trocar a credencial do agente por token fine-grained sem administração (conteúdo/PR com leitura/escrita, metadata com leitura). Passos em `README.md`; aguardando confirmação do dono sobre o que foi aplicado.
 
 ## Decisões vigentes
 
@@ -23,6 +23,9 @@
 - Stack Kotlin + Jetpack Compose (API 36), persistência CSV/DataStore/JSON por sessão, serviço em primeiro plano com UsageStats e ferramentas F-01 a F-08 aprovadas — Fase 4 / `docs/04-tecnologias.md`.
 - Skills externas mínimas fixadas em `android/skills` v1.0.28 e `gradle/gradle-skills` 1.1.0, em `skills-externas/` via `.pi/settings.json`, sem misturar com `.agents/` — Fase 5 / `docs/05-qualidade-e-testes.md`.
 - Marcos do MVP confirmados: Marco 01 na Etapa 04 e Marco 02 na Etapa 06 — Fase 6 / `docs/06-plano-de-etapas.md`.
+- Setup Android: AGP 9.0.1 + Gradle 9.1.0 + Kotlin 2.2.10 com `compileSdk`/`targetSdk` 36; Compose BOM 2026.06.01, Core KTX 1.18.0 e Activity Compose 1.13.1 (versões mais novas exigem `compileSdk 37`/AGP 9.1+); dependências travadas com dependency locking — Fase 7.
+- Gates oficiais em `scripts/gate-rapido.sh` e `scripts/gate-completo.sh`; pre-commit local em `.githooks/pre-commit` (`git config core.hooksPath .githooks`); CI GitHub Actions com jobs obrigatórios `gate-rapido` e `gate-completo` e actions fixadas por SHA; ktlint não formata Markdown (quebra de prosa preservada) — Fase 7.
+- Ferramentas F-01 a F-08 instaladas com versões fixadas (JDK 17 Temurin, Android SDK/Emulator API 36, scripts `adb`, ktlint/detekt/lint, gitleaks 8.30.1, OSV-Scanner 2.8.1, `gh`); 5 skills externas instaladas em `skills-externas/`; emulador pendente de KVM — Fase 7 / `docs/04-tecnologias.md` v1.1.
 
 ## Tabela de validações
 
