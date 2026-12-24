@@ -1,0 +1,9 @@
+# Donos obrigatórios de CI, gates e configuração de build
+/.github/ @erickmacena1
+/.githooks/ @erickmacena1
+/scripts/ @erickmacena1
+/gradle/ @erickmacena1
+/build.gradle.kts @erickmacena1
+/settings.gradle.kts @erickmacena1
+/app/build.gradle.kts @erickmacena1
+/fixture-alvo/build.gradle.kts @erickmacena1
