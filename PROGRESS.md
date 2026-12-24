@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 6 — rascunho do plano de etapas aguardando aprovação
-- **Próximo passo:** após aprovação, iniciar a Fase 7 (setup inicial)
+- **Ciclo/fase/etapa atuais:** Fase 6 concluída
+- **Próximo passo:** Fase 7 — setup inicial
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -22,6 +22,7 @@
 - Arquitetura local com CSV como fonte de verdade, checkpoint por minuto e arquivos JSON individuais por sessão — Fase 3 / `docs/03-arquitetura.md`.
 - Stack Kotlin + Jetpack Compose (API 36), persistência CSV/DataStore/JSON por sessão, serviço em primeiro plano com UsageStats e ferramentas F-01 a F-08 aprovadas — Fase 4 / `docs/04-tecnologias.md`.
 - Skills externas mínimas fixadas em `android/skills` v1.0.28 e `gradle/gradle-skills` 1.1.0, em `skills-externas/` via `.pi/settings.json`, sem misturar com `.agents/` — Fase 5 / `docs/05-qualidade-e-testes.md`.
+- Marcos do MVP confirmados: Marco 01 na Etapa 04 e Marco 02 na Etapa 06 — Fase 6 / `docs/06-plano-de-etapas.md`.
 
 ## Tabela de validações
 
@@ -33,3 +34,4 @@
 | 3 | Arquitetura | Erick | 2026-12-22 |
 | 4 | Tecnologias, ADRs e ferramentas | Erick | 2026-12-22 |
 | 5 | Qualidade, testes e segurança | Erick | 2026-12-22 |
+| 6 | Plano de etapas e roteiros de marco | Erick | 2026-12-22 |
