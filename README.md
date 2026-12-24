@@ -35,7 +35,7 @@ O `local.properties` aponta `sdk.dir=/home/erick/Android/Sdk` e não é versiona
 ### Requisitos do emulador no WSL2
 
 - O emulador precisa de KVM e de bibliotecas de áudio do sistema. Nesta máquina, as bibliotecas ausentes (`libpulse0`, `libsndfile1`, `libmpg123`, entre outras) foram extraídas em `~/.local/share/android-libs`, e `~/.local/bin/emulator` é um wrapper que inclui esse diretório em `LD_LIBRARY_PATH` antes de chamar o emulador do SDK.
-- O usuário precisa pertencer ao grupo `kvm`; sem isso o emulador não inicia com aceleração e `connectedDebugAndroidTest` fica bloqueado. Emulação por software (TCG) foi tentada e não conclui o boot do Android 16 nesta máquina. Para destravar, rode em um terminal com senha de administrador e abra uma nova sessão WSL depois:
+- O usuário precisa pertencer ao grupo `kvm`; sem isso o emulador não inicia com aceleração e `connectedDebugAndroidTest` fica bloqueado. Emulação por software (TCG) não conclui o boot do Android 16 nesta máquina. Setup em WSL2:
 
 ```bash
 sudo usermod -aG kvm "$USER"
@@ -78,18 +78,11 @@ O ktlint formata apenas arquivos Kotlin; não há formatador de Markdown nos gat
 
 As 5 skills externas aprovadas (4 de `android/skills` `v1.0.28` e `gradle-best-practices` de `gradle/gradle-skills` `1.1.0`) ficam em `skills-externas/` e são carregadas por `.pi/settings.json`; detalhes de origem, licença e atualização em `skills-externas/README.md`. Elas são auxiliares: prevalecem os workflows, instruções e gates do toolkit em `.agents/`.
 
-## GitHub e proteção da `main` (ação manual do dono)
+## GitHub e proteção da `main`
 
-O fluxo de PR e os checks obrigatórios só ficam ativos depois que a `main` estiver publicada e o ruleset for aplicado; o agente não faz push direto na branch protegida nem presume a configuração aplicada. Passos:
+O fluxo de PR está ativo desde 2026-12-24: `main` publicada e protegida pelo ruleset `main-protegida`, com PR obrigatório, checks obrigatórios `gate-rapido` e `gate-completo`, branches atualizadas antes do merge, force-push e remoção bloqueados, bypass apenas de administrador e revisão de Code Owners para CI/gates/build. O agente não faz push direto na `main`: cada etapa roda em `etapa-NN` e entra por PR.
 
-1. Depois de aprovada a Fase 7, publique a `main`: `git push -u origin main`.
-2. No GitHub, abra **Settings → Rules → Rulesets → New ruleset → New branch ruleset**;
-3. Nomeie como `main-protegida`, aponte para `refs/heads/main`, ative o enforcement e deixe o bypass somente para **Repository admin**.
-4. Marque **Restrict deletions** e **Block force pushes**.
-5. Em **Require a pull request before merging**, deixe aprovações obrigatórias em `0` (para permitir auto-merge das etapas não-marco) e marque **Require review from Code Owners** apenas para os arquivos protegidos pelo `CODEOWNERS` (CI, gates e build); em PRs de aplicação que não tocam esses arquivos, não há aprovação humana obrigatória.
-6. Em **Require status checks to pass**, adicione os checks `gate-rapido` e `gate-completo` do workflow `CI`; marque também **Require branches to be up to date before merging**.
-7. Crie e use para o agente um token fine-grained sem permissão de administração (conteúdo e pull requests com leitura/escrita; metadata com leitura; actions/checks com leitura para acompanhar o CI), para que o bypass de administrador não seja usado pelo agente; a conta `erickmacena1` continua sendo a única administradora. Salve o token fora do repositório (por exemplo, `~/.config/retome/gh-token` com permissão `600`) e exponha-o como `GH_TOKEN` somente nas sessões do Pi neste projeto: `.pi/settings.json` define `shellCommandPrefix` condicional que lê esse arquivo antes de cada comando do tool `bash` (o valor do token não fica versionado). O manual do `gh` recomenda `GH_TOKEN` para tokens fine-grained em vez de `gh auth login --with-token`; nunca coloque o token em `.env`, no `settings.json` ou em `AGENTS.md`.
-8. Rode `gh api repos/erickmacena1/retome/rulesets` para conferir o ruleset e registre a confirmação no `PROGRESS.md` (enquanto não estiver aplicado, a pendência permanece aberta).
+O agente usa um token fine-grained sem administração (conteúdo e pull requests com leitura/escrita; metadata, actions e checks com leitura), salvo fora do repositório em `~/.config/retome/gh-token` com permissão `600`. `.pi/settings.json` define `shellCommandPrefix` que exporta `GH_TOKEN` somente nos comandos executados pelo Pi neste projeto; nunca coloque o token em `.env`, no `settings.json` ou em `AGENTS.md`. O manual do `gh` recomenda `GH_TOKEN` para tokens fine-grained em vez de `gh auth login --with-token`. A credencial administrativa do dono permanece em `~/.config/gh/hosts.yml`; para operações administrativas no `gh`, o dono pode usar `env -u GH_TOKEN gh ...`.
 
 ## Privacidade
 
