@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 7 concluída
-- **Próximo passo:** Fase 8 — geração dos prompts de execução
+- **Ciclo/fase/etapa atuais:** Fase 8 — rascunho dos prompts de execução aguardando aprovação
+- **Próximo passo:** após aprovação, Fase 9 — execução da Etapa 01 em sessão nova (branch `etapa-01`)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -26,6 +26,7 @@
 - Gates oficiais em `scripts/gate-rapido.sh` e `scripts/gate-completo.sh`; pre-commit local em `.githooks/pre-commit` (`git config core.hooksPath .githooks`); CI GitHub Actions com jobs obrigatórios `gate-rapido` e `gate-completo` e actions fixadas por SHA; ktlint não formata Markdown (quebra de prosa preservada) — Fase 7.
 - GitHub: `main` protegida pelo ruleset `main-protegida` (PR obrigatório, checks `gate-rapido`/`gate-completo`, branches atualizadas, force-push e remoção bloqueados, bypass de administrador e revisão de Code Owners para CI/gates/build); agente usa token fine-grained sem administração via `shellCommandPrefix` em `.pi/settings.json`, lendo o token fora do repositório — Fase 7 / `README.md`.
 - Ferramentas F-01 a F-08 instaladas e verificadas com versões fixadas (JDK 17 Temurin, Android SDK/Emulator API 36 com KVM, scripts `adb`, ktlint/detekt/lint, gitleaks 8.30.1, OSV-Scanner 2.8.1, `gh`); 5 skills externas instaladas em `skills-externas/`; gate rápido e gate completo verdes — Fase 7 / `docs/04-tecnologias.md` v1.2.
+- Prompts de execução das 6 etapas e de revisão em `docs/prompts/`, com índice em `docs/prompts/README.md`; cada etapa roda em sessão nova — Fase 8 / `docs/06-plano-de-etapas.md`.
 
 ## Tabela de validações
 
