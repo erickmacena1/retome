@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 8 — rascunho dos prompts de execução aguardando aprovação
-- **Próximo passo:** após aprovação, Fase 9 — execução da Etapa 01 em sessão nova (branch `etapa-01`)
+- **Ciclo/fase/etapa atuais:** Fase 8 concluída
+- **Próximo passo:** Fase 9 — execução da Etapa 01 em sessão nova com `docs/prompts/etapa-01.md` (branch `etapa-01`)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -40,3 +40,4 @@
 | 5 | Qualidade, testes e segurança | Erick | 2026-12-22 |
 | 6 | Plano de etapas e roteiros de marco | Erick | 2026-12-22 |
 | 7 | Setup inicial, ferramentas, CI, ruleset e skills externas | Erick | 2026-12-24 |
+| 8 | Prompts de execução e revisão | Erick | 2026-12-24 |
