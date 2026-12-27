@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 5 (qualidade, testes e segurança)
-- **Próximo passo:** consolidar os deltas de qualidade, testes e segurança e apresentar para aprovação
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 5 aguardando aprovação (qualidade, testes e segurança)
+- **Próximo passo:** aguardar “aprovado” e seguir para a Fase 6 (plano de etapas e roteiros de marco)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
