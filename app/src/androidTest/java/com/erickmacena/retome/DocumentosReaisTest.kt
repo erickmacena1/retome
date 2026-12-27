@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.graphics.Rect
+import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
@@ -40,6 +41,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 
 @RunWith(AndroidJUnit4::class)
@@ -95,6 +98,13 @@ class DocumentosReaisTest {
 
     private fun abrirSeletorDeArquivo(): Uri {
         executarShell("mkdir -p /sdcard/Download && printf 'conteudo sintetico' > '$caminhoArquivoSintetico'")
+        val indexado = CountDownLatch(1)
+        MediaScannerConnection.scanFile(
+            contexto,
+            arrayOf(caminhoArquivoSintetico),
+            arrayOf("application/epub+zip"),
+        ) { _, _ -> indexado.countDown() }
+        indexado.await(10, TimeUnit.SECONDS)
         val uriInicial =
             DocumentsContract.buildDocumentUri(
                 "com.android.externalstorage.documents",
@@ -132,7 +142,24 @@ class DocumentosReaisTest {
             }
             Thread.sleep(200)
         }
-        throw AssertionError("Arquivo sintetico nao apareceu no seletor de documentos")
+        val raiz = instrumentacao.uiAutomation.rootInActiveWindow
+        val rotulos = mutableListOf<String>()
+        if (raiz != null) coletarRotulos(raiz, rotulos)
+        throw AssertionError("Arquivo sintetico nao apareceu no seletor de documentos: $rotulos")
+    }
+
+    private fun coletarRotulos(
+        node: AccessibilityNodeInfo,
+        destinos: MutableList<String>,
+    ) {
+        val texto = node.text?.toString()
+        val descricao = node.contentDescription?.toString()
+        if (!texto.isNullOrBlank()) destinos.add(texto)
+        if (!descricao.isNullOrBlank() && descricao != texto) destinos.add(descricao)
+        for (indice in 0 until node.childCount) {
+            val filho = node.getChild(indice) ?: continue
+            coletarRotulos(filho, destinos)
+        }
     }
 
     private fun procurarTexto(
