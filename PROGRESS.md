@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 3 aguardando aprovação (contrato visual consolidado)
-- **Próximo passo:** aguardar o “aprovado” da Fase 3 e seguir para a Fase 4 (ADR 006 de passatempos configurados e deltas de arquitetura, tecnologias e qualidade/testes)
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 4 (arquitetura, tecnologias e qualidade)
+- **Próximo passo:** concluir os deltas da Fase 4, registrar o ADR 006 e apresentar para aprovação
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -47,3 +47,4 @@
 | 0 (ciclo 01) | Leitura, linha de base e triagem | Erick | 2026-12-27 |
 | 1 (ciclo 01) | Especificação da mudança e linguagem ubíqua | Erick | 2026-12-27 |
 | 2 (ciclo 01) | Análise de impacto | Erick | 2026-12-27 |
+| 3 (ciclo 01) | Interfaces, contrato visual e marca | Erick | 2026-12-27 |
