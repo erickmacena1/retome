@@ -2,14 +2,12 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 3 aguardando design (telas)
-- **Próximo passo:** abrir sessão nova com a skill `designer` lendo `docs/design/briefing.md` e usar o prompt de ajustes no projeto existente do Google Stitch
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 3 aguardando aprovação (contrato visual consolidado)
+- **Próximo passo:** aguardar o “aprovado” da Fase 3 e seguir para a Fase 4 (ADR 006 de passatempos configurados e deltas de arquitetura, tecnologias e qualidade/testes)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Baseline do gate rápido vermelho com a alteração não commitada de `navigation-compose 2.10.2` (exige `compileSdk 37`/AGP `9.1.0`); corrigir na primeira etapa da execução, preservando o trabalho atual.
-- Design das telas alteradas aguardando sessão com a skill `designer` a partir de `docs/design/briefing.md` (Fase 3), gerando prompt de ajustes para o projeto existente no Google Stitch.
 - Divergência entre documentação v1 e código: os documentos descrevem o app completo, mas o código tem só a fundação visual da Etapa 01; considerar o código atual como base real e `plan.md`/`docs/ddd.md` como guia da mudança.
 - Remover `plan.md` quando todos os seus itens estiverem incorporados aos documentos definitivos do projeto (até a Fase 8).
 
@@ -17,10 +15,10 @@
 
 - Porte Médio — triagem da Fase 0.
 - Nome definitivo: Retome — Fase 1.
-- Apenas metadados de atividade, sem dados sensíveis; registros de uso não vão para o repositório — Fase 1.
+- Apenas metadados de sessão, sem dados sensíveis; registros de uso não vão para o repositório — Fase 1.
 - Ferramentas de design: Google Stitch para telas e Recraft para a marca — Fase 2.
-- Contrato visual consolidado em `docs/02-interfaces.md` — Fase 2.
-- CSV com `aplicativo,atividade,inicio,fim,duracao_segundos`; nome da atividade opcional (até 40 caracteres) — Fase 2 / `docs/01-especificacao.md` v1.2.
+- Contrato visual consolidado em `docs/02-interfaces.md` v1.2 com lista de passatempos, gerenciamento, arquivo vinculado e campo “Nome” — Fase 3.
+- CSV com `aplicativo,atividade,inicio,fim,duracao_segundos`; nome personalizado opcional (até 40 caracteres; campo “Nome”) — Fase 1 / `docs/01-especificacao.md` v1.3.
 - Arquitetura local com CSV como fonte de verdade, checkpoint por minuto e arquivos JSON individuais por sessão — Fase 3 / `docs/03-arquitetura.md`.
 - Stack Kotlin + Jetpack Compose (API 36), persistência CSV/DataStore/JSON por sessão, serviço em primeiro plano com UsageStats e ferramentas F-01 a F-08 aprovadas — Fase 4 / `docs/04-tecnologias.md`.
 - Skills externas mínimas fixadas em `android/skills` v1.0.28 e `gradle/gradle-skills` 1.1.0, em `skills-externas/` via `.pi/settings.json`, sem misturar com `.agents/` — Fase 5 / `docs/05-qualidade-e-testes.md`.

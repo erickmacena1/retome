@@ -22,7 +22,7 @@
 - **Cartão de arquivo vinculado:** `surface`, raio 12 dp, borda 1 dp `border`, padding 16 dp; sem arquivo: ícone de clipe, “Nenhum arquivo vinculado” e ação “Escolher arquivo”; selecionado: ícone de arquivo, nome em 16/22 sp peso 600 (até duas linhas) e ações “Trocar” e “Desvincular” em `accent` (48 dp, 8 dp entre elas).
 - **Ações inferiores do formulário:** barra fixa acima da área segura com “Cancelar” (secundário) e “Salvar” (primário), lado a lado, 52 dp, 12 dp entre eles; “Salvar” desabilitado sem app ou com erro bloqueante de arquivo.
 - **Dialog:** ação destrutiva preenchida em `danger`/`onDanger` (ex.: “Remover”, “Descartar”).
-- **Removidos:** cartão de destaque da Início, diálogo de nome da atividade e lápis correspondente.
+- **Removidos:** cartão de destaque da Início, diálogo de edição de nome (tela 04) e lápis correspondente.
 
 ## Tipografia, conteúdo e acessibilidade
 

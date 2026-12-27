@@ -8,7 +8,7 @@
 - **Direção escolhida:** A — “Caco em tinta sobre papel”.
 - **Conceito:** busto frontal do Caco (sagui-de-tufo-branco) em grafismo expressivo, com tufos grandes e arredondados, rosto calmo e acolhedor, ombros pequenos, traço grosso de espessura variável, massas de tinta preenchidas e vazados que mostram o papel; leitura forte em tamanho pequeno.
 - **Cores:** papel `#F5F2EB` e tinta `#171717`, somente duas cores planas; sem branco puro, cinza, azul acinzentado, gradiente, sombra, textura, 3D ou moldura.
-- **Referências:** `referencias/ficha.png` é a referência principal do personagem; `estilo-base.md` traz paleta, grafismo do Caco e acessibilidade; `telas/05-historico-vazio-claro-360x800.png` e `telas/02-inicio-padrao-claro-360x800.png` servem só como contexto de estilo e não devem ser anexadas ao prompt para não induzir uma maquete de tela.
+- **Referências:** `referencias/ficha.png` é a referência principal do personagem; `estilo-base.md` traz paleta, grafismo do Caco e acessibilidade; `telas/05-historico-vazio-claro-360x800.png` e `telas/08-inicio-lista-claro-360x800.png` servem só como contexto de estilo e não devem ser anexadas ao prompt para não induzir uma maquete de tela.
 - **Premissa de plataforma:** alvo Android 16 (RNF-01), que usa ícone adaptativo; não serão pedidos mipmaps legados para versões anteriores à API 26. O ícone adaptativo usa camadas de 108×108 dp, viewport seguro de 66×66 dp e 18 dp externos reservados a máscara e paralaxe.
 
 ## Como usar no Recraft
