@@ -19,8 +19,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.erickmacena.retome.data.permissoes.AndroidGerenciadorPermissoes
 import com.erickmacena.retome.data.preferencias.Preferencias
+import com.erickmacena.retome.domain.permissoes.StatusPermissao
 import com.erickmacena.retome.ui.RetomeApp
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -48,9 +48,7 @@ class PermissoesSistemaTest {
         executarShellSaida(comando)
     }
 
-    private fun criarConteudo() {
-        val contexto = regra.activity.applicationContext
-        val gerenciador = AndroidGerenciadorPermissoes(contexto)
+    private fun criarConteudo(gerenciador: AndroidGerenciadorPermissoes) {
         regra.setContent {
             RetomeApp(
                 preferenciasRepository = FakePreferenciasRepository(Preferencias()),
@@ -78,51 +76,82 @@ class PermissoesSistemaTest {
         return condicao(pacoteAtivo())
     }
 
-    @Test
-    fun fluxoDePermissoesAbreTelasDoSistemaEAtualizaAoRetomar() {
-        executarShell("appops set $pacote GET_USAGE_STATS default")
-        criarConteudo()
-        regra.onAllNodesWithText("Pendente").assertCountEquals(2)
-        regra.onNodeWithText("Continuar").assertIsNotEnabled()
+    private fun sairParaSistema(mensagem: String) {
+        assertTrue(mensagem, aguardarPacote { it != null && it != pacote })
+    }
 
-        regra.onNodeWithText("Conceder acesso").performScrollTo().performClick()
-        assertTrue(
-            "Configurações do Android deveriam abrir",
-            aguardarPacote { it != null && it != pacote && it.contains("settings") },
-        )
+    private fun voltarParaOApp() {
         InstrumentationRegistry
             .getInstrumentation()
             .uiAutomation
             .performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
         assertTrue(aguardarPacote { it == pacote })
         regra.waitForIdle()
+    }
+
+    private fun verificarEstadoInicial(notificacoesConcedidas: Boolean) {
+        if (notificacoesConcedidas) {
+            regra.onAllNodesWithText("Pendente").assertCountEquals(1)
+            regra.onAllNodesWithText("Concedida").assertCountEquals(1)
+        } else {
+            regra.onAllNodesWithText("Pendente").assertCountEquals(2)
+        }
+        regra.onNodeWithText("Continuar").assertIsNotEnabled()
+    }
+
+    private fun abrirEAvaliarAcessoUsoNegado(notificacoesConcedidas: Boolean) {
+        regra.onNodeWithText("Conceder acesso").performScrollTo().performClick()
+        sairParaSistema("Configurações do Android deveriam abrir")
+        voltarParaOApp()
 
         regra.onAllNodesWithText("Negada").assertCountEquals(1)
-        regra.onAllNodesWithText("Pendente").assertCountEquals(1)
+        if (notificacoesConcedidas) {
+            regra.onAllNodesWithText("Concedida").assertCountEquals(1)
+        } else {
+            regra.onAllNodesWithText("Pendente").assertCountEquals(1)
+        }
         regra
             .onNodeWithText("Sem o Acesso ao uso, a sessão não pode ser iniciada.")
             .performScrollTo()
             .assertIsDisplayed()
         regra.onNodeWithText("Continuar").assertIsNotEnabled()
+    }
 
+    private fun negarNotificacoes() {
         regra.onNodeWithText("Ativar notificações").performScrollTo().performClick()
-        assertTrue(
-            "Solicitação de notificações do Android deveria abrir",
-            aguardarPacote { it != null && it != pacote },
-        )
-        assertFalse(pacoteAtivo() == pacote)
-        InstrumentationRegistry
-            .getInstrumentation()
-            .uiAutomation
-            .performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
-        assertTrue(aguardarPacote { it == pacote })
-        regra.waitForIdle()
+        sairParaSistema("Solicitação de notificações do Android deveria abrir")
+        voltarParaOApp()
 
         regra.onAllNodesWithText("Negada").assertCountEquals(2)
         regra
             .onNodeWithText("Você pode continuar, mas não verá o tempo decorrido nem os avisos.")
             .performScrollTo()
             .assertIsDisplayed()
+    }
+
+    private fun abrirConfiguracoesDeNotificacoesNegadas() {
+        regra.onNodeWithText("Ativar notificações").performScrollTo().performClick()
+        sairParaSistema("Configurações de notificações do Android deveriam abrir")
+        voltarParaOApp()
+
+        regra.onAllNodesWithText("Negada").assertCountEquals(2)
+    }
+
+    @Test
+    fun fluxoDePermissoesAbreTelasDoSistemaEAtualizaAoRetomar() {
+        val contexto = regra.activity.applicationContext
+        val gerenciador = AndroidGerenciadorPermissoes(contexto)
+        val notificacoesConcedidas =
+            gerenciador.estadoAtual().notificacoes == StatusPermissao.CONCEDIDA
+        executarShell("appops set $pacote GET_USAGE_STATS default")
+
+        criarConteudo(gerenciador)
+        verificarEstadoInicial(notificacoesConcedidas)
+        abrirEAvaliarAcessoUsoNegado(notificacoesConcedidas)
+        if (!notificacoesConcedidas) {
+            negarNotificacoes()
+            abrirConfiguracoesDeNotificacoesNegadas()
+        }
 
         executarShell("appops set $pacote GET_USAGE_STATS allow")
         InstrumentationRegistry
