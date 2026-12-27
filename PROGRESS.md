@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 7 aguardando aprovação (preparação do ciclo)
-- **Próximo passo:** aguardar “aprovado” e seguir para a Fase 8 (prompts de execução)
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 8 (geração dos prompts de execução)
+- **Próximo passo:** gerar prompts das Etapas 02–08, atualizar índice/revisão e apresentar para aprovação
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -38,3 +38,4 @@
 | 4 (ciclo 01) | Arquitetura, tecnologias, ADR 006 e ferramentas | Erick | 2026-12-27 |
 | 5 (ciclo 01) | Qualidade, testes e segurança | Erick | 2026-12-27 |
 | 6 (ciclo 01) | Plano de etapas e roteiros de marco | Erick | 2026-12-27 |
+| 7 (ciclo 01) | Preparação do ciclo (histórico, AGENTS, fluxo GitHub) | Erick | 2026-12-27 |
