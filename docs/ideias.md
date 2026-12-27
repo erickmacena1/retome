@@ -8,6 +8,7 @@ Ideias podadas, adiadas ou fora de escopo. Cada item é uma linha: a ideia nas m
 
 ## Futuro
 
+- Ícones predefinidos e imagem personalizada por atividade, além do ícone do app de destino — origem: evolução ciclo 01 (pedido do usuário), 2026-12-27 — motivo: a V1 usa apenas o ícone do próprio app.
 - Adicionar outros aplicativos como passatempos, como o leitor de mangás — origem: conceito e Fase 1, 2026-12-22 — motivo: fora do MVP, que terá apenas o ReadEra.
 - Abrir páginas da internet no navegador e retomar de onde parou — origem: conceito e Fase 1, 2026-12-22 — motivo: evolução futura que depende de integração com o navegador.
 - Gerenciamento de múltiplos passatempos: adicionar/remover itens, escolher o app associado, definir nomes por item, seletor de apps e estado de app indisponível/não instalado — origem: Fase 2 (design), 2026-12-22 — motivo: nesta versão há um único passatempo preconfigurado e o gerenciamento fica fora das telas.
