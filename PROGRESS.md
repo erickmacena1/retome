@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 4 (arquitetura, tecnologias e qualidade)
-- **Próximo passo:** concluir os deltas da Fase 4, registrar o ADR 006 e apresentar para aprovação
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 4 aguardando aprovação (ADR 006 e deltas de arquitetura/tecnologias)
+- **Próximo passo:** aguardar “aprovado” e seguir para a Fase 5 (qualidade, testes e segurança)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
