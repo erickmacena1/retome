@@ -256,3 +256,13 @@ Emulador API 36, `adb`, `FileProvider`/folha de compartilhamento do sistema, mod
 | RNF-06 | 02, 04 |
 | RNF-07 | 01, 02, 06 |
 | RNF-08 | 01 a 06 (gates em todas as etapas) |
+
+## Ciclo 01 — Lista de passatempos e arquivo vinculado
+
+### Análise de impacto (Fase 2)
+
+- **Requisitos afetados:** alteração de RF-01, RF-02 e RF-14; novos RF-17 a RF-20; ajustes em RF-10 (rótulo “Por passatempo”), RF-12 (bloqueio por Acesso ao uso na lista), RNF-02, RNF-04 e RNF-06. RF-03 a RF-09, RF-13, RF-15 e RF-16 permanecem em comportamento, com o pacote do passatempo capturado no início da sessão.
+- **Módulos e arquivos:** manifesto (`<queries>`), catálogo Gradle e lockfiles (correção da versão compatível de `navigation-compose`), navegação e Início/edição em `ui/navigation` e `ui/screens`, domínio `domain/pastime` e `domain/session`, dados `data/preferences`, integrações `platform/package`, `platform/files` e `platform/launch`, `fixture-alvo` para testes de abertura e `docs/02`, `docs/03`, `docs/04`, `docs/05`, `docs/06` e prompts.
+- **Conflitos e decisões:** sem conflito com os ADRs 001–005. A premissa v1 de passatempo único/ReadEra foi substituída pela especificação v1.3 aprovada. A extensão do DataStore para a lista de passatempos e a manutenção do CSV serão registradas em ADR 006 na Fase 4. A dependência `navigation-compose 2.10.2` é incompatível com `compileSdk 36`/AGP `9.0.1` e deve ser corrigida antes da execução, sem novo ADR.
+- **Compatibilidade:** CSV e sessões já gravadas permanecem inalterados; preferências existentes (intervalo, pasta do CSV e boas-vindas) são preservadas; havendo sinal de uso/configuração antiga, a migração cria um passatempo do app antigo sem arquivo e instalação nova começa vazia. Permissões persistentes da pasta do CSV não podem ser liberadas pela reconciliação de arquivos.
+- **Riscos de regressão:** início em dois toques e bloqueio por Acesso ao uso, notificações e encerramento de sessão, leitura/escrita do CSV e Histórico, Configurações (intervalo, pasta e permissões), navegação entre telas, permissões persistentes de arquivos, acessibilidade e temas claro/escuro.
