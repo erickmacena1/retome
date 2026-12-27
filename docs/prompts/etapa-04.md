@@ -1,45 +1,51 @@
-# Etapa 04 — Sessão ativa, notificações e registro em CSV (Marco 01)
+# Etapa 04 — Telas de Início, Passatempos, formulário e escolher app
 
-Esta é a Etapa 04. Execute somente esta etapa, em sessão nova. Leia, nesta ordem: `AGENTS.md`, `PROGRESS.md`, as instruções compartilhadas referenciadas no `AGENTS.md`, a seção "Etapa 04 — Sessão ativa, notificações e registro em CSV (Marco 01)" de `docs/06-plano-de-etapas.md`, as seções "Modelo de passatempo, nome exibido e CSV", "2. Início", "5. Notificações e telas do sistema (não desenhadas)" e "Premissas de design" de `docs/02-interfaces.md`, os componentes 2, 3, 4 e 6, o modelo de dados e os fluxos 2 a 4 de `docs/03-arquitetura.md`, `docs/05-qualidade-e-testes.md` e o roteiro `docs/testes/marco-01.md`. Consulte só se precisar: `docs/01-especificacao.md` e `docs/04-tecnologias.md`.
+Esta é a Etapa 04 do Ciclo 01. Execute somente esta etapa, em sessão nova. Leia, nesta ordem: `AGENTS.md`, `PROGRESS.md`, as instruções compartilhadas referenciadas no `AGENTS.md`, a seção "Etapa 04 — Telas de Início, Passatempos, formulário e escolher app" de `docs/06-plano-de-etapas.md`, as seções "Modelo de passatempo, nome exibido e CSV", "2. Início", "3. Passatempos", "4. Adicionar e editar passatempo", "5. Escolher app", "8. Diálogos e estados sem imagem", "Premissas de design", "Componentes recorrentes", "Iconografia e personagem" e "Acessibilidade e contraste" de `docs/02-interfaces.md`, os componentes 1 e 2, o modelo de dados e os fluxos 1–3 de `docs/03-arquitetura.md`, `docs/05-qualidade-e-testes.md` e `docs/adr/006-passatempos-configurados.md`. Consulte só se precisar: `docs/01-especificacao.md`, `docs/04-tecnologias.md` e `docs/ddd.md`.
 
-Imagens de referência em `docs/design/telas/`: `02-inicio-padrao-claro-360x800.png`, `02-inicio-padrao-escuro-360x800.png`, `03-inicio-bloqueado-claro-360x800.png` e `03-inicio-bloqueado-escuro-360x800.png`.
+Imagens de referência em `docs/design/telas/`: `08-inicio-lista-claro-360x800.png`, `08-inicio-lista-escuro-360x800.png`, `09-inicio-vazio-claro-360x800.png`, `09-inicio-vazio-escuro-360x800.png`, `10-inicio-bloqueado-claro-360x800.png`, `10-inicio-bloqueado-escuro-360x800.png`, `11-passatempos-lista-claro-360x800.png`, `11-passatempos-lista-escuro-360x800.png`, `12-adicionar-passatempo-preenchido-claro-360x800.png` e `12-adicionar-passatempo-preenchido-escuro-360x800.png`. Estados sem imagem seguem o contrato textual.
 
 ## Capacidades necessárias e pré-checagem
 
-- Emulador Android API 36 com KVM, app-alvo de fixture instalado (`./scripts/android/instalar-fixture.sh`), scripts `adb` em `scripts/android/` (`appops-set.sh`, `pm-grant.sh`, `input.sh`, `screencap.sh`, `logcat.sh`) e modelo com capacidade de ver imagens.
-- O roteiro humano do Marco 01 será validado por Erick em aparelho Samsung real com ReadEra; o agente não substitui essa validação.
+- Emulador Android API 36 com KVM, DocumentsUI e fixture(s) instalados (`./scripts/android/instalar-fixture.sh`), scripts `adb` em `scripts/android/` (`pm-grant.sh`, `appops-set.sh`, `input.sh`, `screencap.sh`, `uiautomator-dump.sh`, `logcat.sh`) e modelo com capacidade de ver imagens.
 - Execute a pré-checagem de capacidades de `.agents/instrucoes/execucao-e-verificacao.md` antes de qualquer alteração.
 
 ## Objetivo
 
-Conectar o cartão ativo ao fluxo principal de sessão: validar Acesso ao uso, iniciar o serviço em primeiro plano antes de abrir o app-alvo, monitorar o primeiro plano, notificar início/blocos/fim, encerrar ao sair ou bloquear a tela e registrar sessões com 60 segundos ou mais no CSV atual.
+Entregar a interface completa de lista e gerenciamento de passatempos sobre o domínio e as integrações da Etapa 03: Início nos estados lista, vazio, bloqueado por Acesso ao uso, carregando, erro de leitura das configurações e aviso de notificações; tela de Passatempos com lista/gerenciamento e estados; formulário de adicionar/editar com campo “Nome”, arquivo vinculado e validações; tela “Escolher app” e diálogos; seletor real de arquivo com permissão persistente de leitura. O toque em passatempo disponível e a abertura do app ficam para a Etapa 06; o Histórico fica como rota estrutural até a Etapa 05.
 
 ## Requisitos cobertos
 
-- RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-07, RF-13, RNF-04, RNF-06 e escrita conforme RF-08.
+- RF-01 (UI da lista, estados e navegação), RF-02 (catálogo/identidade), RF-12 (bloqueio e aviso), RF-14, RF-17, RF-18, RF-19 (UI/vínculo), RF-20 (exibição de migrado), RNF-01, RNF-02, RNF-07 e RNF-08.
 
 ## Escopo
 
-- No toque do cartão ativo: validar Acesso ao uso (sem ele nenhuma sessão inicia), capturar pacote-alvo, nome do app, nome da atividade vigente e intervalo, registrar o início antes da abertura e iniciar o serviço em primeiro plano; abrir o app-alvo normalmente via `PackageManager`, sem forçar nova tarefa/instância, usando `BuildConfig.TARGET_PACKAGE` (fixture no emulador, ReadEra no aparelho real).
-- Notificação inicial “Sessão iniciada” com som padrão e vibração leve; notificação persistente “Sessão ativa · X min” sem botões, com minutos arredondados para baixo (0 min no primeiro minuto) e atualizada ao menos a cada minuto; avisos “Bloco de N min concluído” nos múltiplos do intervalo; notificação final “Sessão registrada: X min” para sessões com 60 s ou mais; notificações negadas não impedem a sessão.
-- Monitorar o pacote em primeiro plano com `UsageStatsManager`/`UsageEvents` e `AppOpsManager`, e bloquear a tela com evento de tela desligada; encerrar ao voltar à tela inicial, abrir outro app ou bloquear a tela; garantir sessão única.
-- Calcular a duração real: sessões menores que 60 segundos são descartadas sem CSV e sem notificação final; sessões com 60 segundos ou mais acrescentam uma linha ao CSV atual via repositório da Etapa 03, com `aplicativo` (nome do app) e `atividade` (nome personalizado vigente ou vazio), respeitando escapes RFC 4180.
-- Tratar app-alvo ausente ou falha ao abrir: cancelar sem registro e avisar o usuário.
-- Testes unitários da máquina de estados, duração, arredondamento, blocos, descarte e captura de configuração/nome; testes instrumentados do serviço em primeiro plano no API 36 (notificações, atualização por minuto, bloco, tela desligada e encerramento por troca de app/tela inicial); testes de ponta a ponta com a fixture e CSV; testes Compose dos estados da Início; medição de abertura no emulador (RNF-04).
+- Início: cabeçalho com Caco + “Retome” e ação “Editar” (rótulo “Editar passatempos”) visível apenas com passatempos e leitura concluída; painel bloqueante de Acesso ao uso (pendente/negado) com “Conceder acesso” e “Entender as permissões”; aviso inline não dispensável de notificações com “Ativar”; rótulo “PASSATEMPOS”; cartões com ícone do app/fallback, nome exibido, nome do app secundário quando há nome personalizado, seta/chevron e chip de motivo; estados vazio (Caco, texto, “Adicionar passatempo”), carregando, erro de leitura com “Tentar novamente” e cartão agrupado “Histórico”/“Configurações”.
+- Passatempos: top app bar com voltar e título “Passatempos”; cartões com “Editar”/“Remover”, estados vazio/carregando/erro e botão inferior “Adicionar passatempo”; remoção com confirmação “Remover passatempo?” preservando arquivo do usuário, CSV e histórico e liberando permissão de URI quando não houver outra referência.
+- Formulário “Adicionar passatempo”/“Editar passatempo”: seções “Aplicativo” (obrigatório), “Nome” (opcional, apenas esse rótulo; contador N/40; trim; limite de 40 caracteres Unicode; vazio exibindo `appLabel`; duplicados permitidos), “Arquivo vinculado” (opcional; escolher/trocar/desvincular; nome em até duas linhas); ações “Cancelar”/“Salvar” na barra inferior; no modo editar, “Remover passatempo”; erros bloqueantes/avisos de arquivo conforme contrato; nome preenchido pelo arquivo sem sobrescrever digitação manual do formulário atual; reabrir/trocar atualizando o nome; desvincular limpando o nome personalizado; falha de gravação inline mantendo dados; diálogo “Descartar alterações?” ao voltar/cancelar com alterações; `Salvar` desabilitado sem app ou com erro bloqueante.
+- “Escolher app”: lista de apps lançáveis instalados com rótulo/ícone, check no selecionado, estados carregando/vazio/erro e retorno imediato ao selecionar; voltar mantém o app atual.
+- Diálogos e estados sem imagem de `docs/02-interfaces.md`: “Passatempo indisponível” (abre edição), “Remover passatempo?”, “Descartar alterações?” e demais validações/estados; acessibilidade, semântica, rótulos de ação e alvos de toque.
+- Integrar `ACTION_OPEN_DOCUMENT` via Activity Result API, ler metadados e solicitar permissão persistente de leitura somente após arquivo válido; cancelar o seletor não altera o formulário; não copiar, ler nem apagar o arquivo.
+- Não iniciar sessão nesta etapa: o toque em cartão disponível pode ficar sem efeito funcional ou indicar estado, mas não abre app de destino, não cria CSV e não cria sessão.
 
 ## Fora de escopo
 
-- Checkpoint por minuto, recuperação após processo encerrado/desligamento, pendências de gravação, fila por `inicio`, quarentena e cartão de erro (Etapa 05).
-- Tela de Histórico com dados, exportação (Etapa 06), múltiplos passatempos, botões na notificação persistente e leitura de conteúdo de qualquer app.
+- Serviço de sessão, abertura do app de destino, notificações reais, CSV de sessões, checkpoint, pendências e recuperação (Etapas 05/06/07).
+- Dados reais no Histórico, pasta do CSV e exportação (Etapa 05); edição de app/arquivo fora do formulário; busca/filtro/ordenação/reordenação/duplicação/edição em massa; ações de editar/remover ou indicador de arquivo no cartão da Início; ícones predefinidos ou imagem personalizada.
+- Alterar o schema do CSV ou gravar configuração de passatempo no CSV/JSON de sessão; perfis, internet, telemetria ou permissões amplas.
+
+## Compatibilidade (evolução)
+
+- Consuma o domínio, repositório, migração e integrações da Etapa 03 sem duplicar regras de nome/MIME/permissões na UI; preserve as preferências e a migração de dados v1 existentes.
+- Mantenha rotas e temas da Etapa 02, o título “Retome”, a suíte existente e o comportamento de Boas-vindas/Configurações; o cartão agrupado “Histórico” navega para a rota estrutural até a Etapa 05.
+- O CSV e os arquivos de sessão não devem ser alterados por esta etapa; remover um passatempo não apaga arquivo, CSV nem histórico.
 
 ## Critérios de aceite e definição de pronto
 
-- Toque no cartão ativo abre o app-alvo e registra o início antes da abertura, em até dois toques a partir da tela inicial do Android; sem Acesso ao uso nenhuma sessão inicia; só existe uma sessão por vez.
-- Notificações inicial, persistente, de bloco e final seguem textos, sons, vibração, minutos arredondados para baixo, atualização mínima por minuto e ausência de botões; notificações negadas não impedem a sessão.
-- Sair para a tela inicial, abrir outro app ou bloquear a tela encerra a sessão; duração < 60 s é descartada sem CSV e sem notificação final; duração ≥ 60 s gera uma linha válida no CSV e a notificação final.
-- O intervalo configurado vale para sessões iniciadas depois de salvo; o nome da atividade registrado é o vigente no início; app ausente/falha de abertura não gera registro e informa o usuário.
-- Testes previstos na seção "Testes automatizados esperados" de `docs/06-plano-de-etapas.md` implementados e verdes.
-- Gate rápido e gate completo verdes; verificação visual da Início ativa e das notificações aplicável; roteiro `docs/testes/marco-01.md` conferido e atualizado para o build da etapa; validação humana aguardada antes da integração.
+- Início exibe lista, vazio, bloqueado, carregando, erro de leitura e aviso de notificações conforme contrato; “Editar” só aparece com lista não vazia e leitura concluída; sem Acesso ao uso os cartões não têm setas e não iniciam; cartão com problema mostra chip e abre “Passatempo indisponível” com “Editar”; cartões agrupados navegam para Histórico e Configurações; cartão disponível não inicia sessão nesta etapa.
+- Passatempos lista cartões com “Editar”/“Remover” e estados; adição/edição preservam ordem e identidade; remoção exige confirmação e preserva arquivo/CSV/histórico.
+- Formulário cobre app obrigatório, campo “Nome” com contador e limite após trim, fallback `appLabel`, arquivo com nome/“Trocar”/“Desvincular”, preenchimento pelo arquivo sem sobrescrever nome manual, reabertura/troca atualizando o nome, desvínculo limpando o nome, erros bloqueantes/avisos, falha de gravação inline mantendo dados, descarte e remoção no modo editar.
+- “Escolher app” lista lançáveis com check, estados e ações acessíveis; seleção atualiza o formulário; nenhum arquivo do usuário é copiado, lido ou apagado; permissão persistente solicitada apenas para arquivo válido e liberação respeita referências e pasta do CSV.
+- Testes de ViewModel com fakes, Compose dos estados/diálogos/semântica e instrumentados com fixture/DocumentsUI previstos na etapa passam; capturas em claro/escuro e 360–430 dp comparadas com `08`–`12` e o contrato textual; gates rápido e completo verdes.
 
 ## Método
 
@@ -47,16 +53,16 @@ Apresente um plano curto e aguarde meu OK. Escreva testes, implemente em commits
 
 ## Regras
 
-- A fixture existe só no emulador; o APK de produção não deve incluí-la nem fixar o nome do app no código.
-- Não use serviço de acessibilidade, permissão de internet, telemetria nem leia conteúdo de outros apps; logs e relatórios não devem conter nomes reais de atividade nem linhas reais do CSV.
-- O serviço em primeiro plano deve ser iniciado antes de abrir o app-alvo e usar apenas os canais e sons padrão do sistema.
-- Se for marco, o PR pode ficar verde, mas a integração aguarda minha validação do roteiro; não altere `docs/testes/marco-01.md` para remover ou enfraquecer verificações.
+- Use apenas o rótulo “Nome” no campo opcional do formulário e a seção “Por passatempo” onde ela existir; não use “atividade” como termo de interface.
+- O texto de `docs/02-interfaces.md` é o contrato e as imagens são referência visual; se divergirem, pergunte antes de decidir.
+- Use dados 100% sintéticos em testes, capturas e relatórios; nunca registre URI, nome de arquivo, `customName` ou nomes reais de apps em logs.
+- Mantenha acessibilidade, alvos de toque, contraste, foco e semântica conforme `docs/02-interfaces.md`; não altere `.agents/` nem os gates.
+- Gates, proibições, política de Git e relatório seguem as instruções compartilhadas referenciadas pelo `AGENTS.md`.
 
 ## Git e entrega
 
 - **Branch:** `etapa-04` conforme o fluxo.
-- Siga `.agents/instrucoes/git-e-entrega.md` e o `AGENTS.md` para branch, PR, checks obrigatórios, integração, tags e issues; se eu indicar uma issue, leia-a e referencie-a em commits/PR/relatório (`Closes #N` ou `Refs #N`).
-- Se for marco: confira e atualize `docs/testes/marco-01.md` (sem remover verificações, registrando o commit a testar), informe no relatório o que mudou e pare para minha validação; o PR pode ficar verde, mas a integração aguarda meu "aprovado".
+- Siga `.agents/instrucoes/git-e-entrega.md` e o `AGENTS.md` para branch, PR (para `ciclo-01` quando o fluxo de PR estiver ativo), checks obrigatórios, integração, tags e issues; se eu indicar uma issue, leia-a e referencie-a em commits/PR/relatório (`Closes #N` ou `Refs #N`).
 
 ## Entrega
 

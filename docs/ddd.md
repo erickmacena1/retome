@@ -2,7 +2,7 @@
 
 Versão: 0.5 — 2026-12-27
 
-Glossário dos termos do domínio e seus nomes no código. Regras, estados, persistência e critérios ficam em `docs/01-especificacao.md`, `docs/02-interfaces.md` e `docs/03-arquitetura.md`; o `plan.md` é temporário e será removido após a incorporação dos itens.
+Glossário dos termos do domínio e seus nomes no código. Regras, estados, persistência e critérios ficam em `docs/01-especificacao.md`, `docs/02-interfaces.md` e `docs/03-arquitetura.md`.
 
 | Termo | Nome no código | Significado |
 |---|---|---|

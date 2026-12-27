@@ -1,5 +1,7 @@
 # Etapa 01 — Fundação visual, tema, ícone e navegação
 
+> Nota: esta etapa já foi executada na fundação visual atual (base de código do Ciclo 01). O prompt é mantido como registro; as referências visuais vigentes são as de `docs/02-interfaces.md`.
+
 Esta é a Etapa 01. Execute somente esta etapa, em sessão nova. Leia, nesta ordem: `AGENTS.md`, `PROGRESS.md`, as instruções compartilhadas referenciadas no `AGENTS.md`, a seção "Etapa 01 — Fundação visual, tema, ícone e navegação" de `docs/06-plano-de-etapas.md`, as seções "Estilo base e tokens visuais", "Componentes recorrentes", "Iconografia e personagem", "Acessibilidade e contraste", "Índice de imagens de telas" e "Índice de ícones e marca" de `docs/02-interfaces.md`, e `docs/04-tecnologias.md`. Consulte só se precisar: `docs/01-especificacao.md`, `docs/03-arquitetura.md` e `docs/05-qualidade-e-testes.md`.
 
 ## Capacidades necessárias e pré-checagem

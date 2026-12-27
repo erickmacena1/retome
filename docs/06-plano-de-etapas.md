@@ -4,7 +4,7 @@ Versão: 1.1 — 2026-12-27
 
 Este plano divide o MVP em etapas verticais. A Fase 7 (setup inicial, ferramentas F-01 a F-08, skills externas, CI, pre-commit e scripts de gate) é pré-requisito de todas as etapas. Cada etapa roda em sessão limpa, na branch `etapa-NN`, e só é declarada pronta com o gate rápido e o gate completo passando e a verificação visual aplicável concluída.
 
-> **Plano vigente do Ciclo 01:** a base de código atual é a Etapa 01 e as Etapas 02–06 da v1 ainda não foram executadas. O plano vigente de execução é o do Ciclo 01 (Etapas 02–08 e Marcos 01–02), na seção “Ciclo 01 — Lista de passatempos e arquivo vinculado”; as Etapas 02–06 e a cobertura da v1 ficam como histórico e são substituídas. Os prompts de execução serão atualizados na Fase 8.
+> **Plano vigente do Ciclo 01:** a base de código atual é a Etapa 01 e as Etapas 02–06 da v1 ainda não foram executadas. O plano vigente de execução é o do Ciclo 01 (Etapas 02–08 e Marcos 01–02), na seção “Ciclo 01 — Lista de passatempos e arquivo vinculado”; as Etapas 02–06 e a cobertura da v1 ficam como histórico e são substituídas. Os prompts de execução foram atualizados na Fase 8 em `docs/prompts/`.
 
 ## Resumo das etapas (v1)
 

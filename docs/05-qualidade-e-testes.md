@@ -108,7 +108,7 @@ Não há meta arbitrária de cobertura percentual: a exigência é cobrir os com
 
 ### Testes por etapa do ciclo 01
 
-As fatias abaixo seguem o plano de evolução (`plan.md`); a numeração oficial das etapas e os marcos serão definidos na Fase 6. Cada etapa deve entregar os testes indicados, manter a suíte existente passando e incluir a regressão dos fluxos críticos aplicável.
+Os testes abaixo correspondem às Etapas 02–08 e aos marcos do Ciclo 01 definidos em `docs/06-plano-de-etapas.md`. Cada etapa deve entregar os testes indicados, manter a suíte existente passando e incluir a regressão dos fluxos críticos aplicável.
 
 - **Fundação e linha de base:** suíte atual passando sem alteração; build com `navigation-compose 2.9.8` e lockfiles regenerados; teste/lint do manifesto com `<queries>`; verificação de que o app instala, abre e mantém o título “Retome”.
 - **Domínio, persistência e migração:** testes unitários de `PastimeRules`, `Pastime`, repositório versionado (`observePastimes`/`create`/`update`/`delete`/`get`), round-trip JSON, corrupção/versão desconhecida, ordem, mesmo pacote/duplicados, `PastimeMigration` com e sem sinais v1 e idempotência; confirmar que CSV e JSON de sessão não recebem configuração de passatempo.
@@ -128,7 +128,7 @@ As fatias abaixo seguem o plano de evolução (`plan.md`); a numeração oficial
 ### Roteiros humanos e rastreabilidade
 
 - Cada marco terá roteiro em `docs/testes/marco-NN.md` (criado na Fase 6) com passos, dados sintéticos, resultado esperado, checklist de segurança, checklist visual, checklist de regressão e tabela de resultado por execução.
-- Os roteiros existentes `docs/testes/marco-01.md` e `docs/testes/marco-02.md` permanecem como referência dos fluxos críticos de regressão (permissões/boas-vindas, intervalo/pasta do CSV, sessão/notificações, recuperação/pendências, Histórico/exportação). Eles contêm instruções da v1 que mudaram de requisito (cartão único, diálogo de nome, seção “Por atividade”); a Fase 6 proporá os roteiros atualizados do ciclo com justificativa, sem remover ou enfraquecer verificações.
+- Os roteiros `docs/testes/marco-01.md` e `docs/testes/marco-02.md` foram atualizados na Fase 6 do Ciclo 01 para a nova Início, o gerenciamento de passatempos, o campo “Nome”, o arquivo vinculado, a seção “Por passatempo” e a regressão, sem remover ou enfraquecer verificações. Eles permanecem como referência dos fluxos críticos de regressão (permissões/boas-vindas, intervalo/pasta do CSV, sessão/notificações, recuperação/pendências, Histórico/exportação).
 - `docs/testes/regressao.md` ainda não existe (é criado após o primeiro fechamento); quando existir, deve ser lido e mantido como referência dos fluxos críticos.
 - A verificação final em aparelho Samsung real com Android 16 valida o que o emulador não garante: detecção de primeiro plano via UsageStats, notificações e canais, otimizações de bateria do fabricante, tela desligada, abertura do ReadEra com EPUB/MOBI/PDF e comportamento de sons/vibração.
 - A validação manual do ciclo também deve cobrir: adicionar ReadEra com e sem nome; dois passatempos do ReadEra com arquivos sintéticos diferentes; nome preenchido pelo arquivo e nome manual preservado no formulário; reabrir e trocar arquivo; desvincular limpando o nome e liberando a permissão; comportamento de importação/duplicação do ReadEra; app desinstalado/desativado; arquivo movido/apagado/permissão revogada; limite de permissões persistentes com vários passatempos; e regressão de CSV/Histórico/Configurações/sessão atual.
