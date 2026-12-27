@@ -1,0 +1,181 @@
+package com.erickmacena.retome
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextInput
+import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
+import com.erickmacena.retome.domain.permissoes.StatusPermissao
+import com.erickmacena.retome.ui.configuracoes.ConfiguracoesTela
+import com.erickmacena.retome.ui.theme.RetomeTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+class ConfiguracoesTelaTest {
+    @get:Rule
+    val regra = createComposeRule()
+
+    private fun definirTela(
+        intervaloInicial: Int = 15,
+        permissoes: EstadoPermissoes = EstadoPermissoes(),
+        salvos: MutableList<Int> = mutableListOf(),
+        onAcaoAcesso: () -> Unit = {},
+        onAcaoNotificacoes: () -> Unit = {},
+        onEntenderPermissoes: () -> Unit = {},
+        onVoltar: () -> Unit = {},
+    ) {
+        regra.setContent {
+            RetomeTheme {
+                var intervalo by remember { mutableStateOf(intervaloInicial) }
+                ConfiguracoesTela(
+                    intervaloMinutos = intervalo,
+                    permissoes = permissoes,
+                    onSalvarIntervalo = { valor ->
+                        intervalo = valor
+                        salvos += valor
+                    },
+                    onAcaoAcessoUso = onAcaoAcesso,
+                    onAcaoNotificacoes = onAcaoNotificacoes,
+                    onEntenderPermissoes = onEntenderPermissoes,
+                    onVoltar = onVoltar,
+                )
+            }
+        }
+    }
+
+    @Test
+    fun exibeSessoesPermissoesPendentesEAcoes() {
+        var acessos = 0
+        var notificacoes = 0
+        var entendimentos = 0
+        definirTela(
+            onAcaoAcesso = { acessos++ },
+            onAcaoNotificacoes = { notificacoes++ },
+            onEntenderPermissoes = { entendimentos++ },
+        )
+
+        regra.onNodeWithText("Configurações").assertIsDisplayed()
+        regra.onNodeWithText("SESSÃO").assertIsDisplayed()
+        regra.onNodeWithText("PERMISSÕES").assertIsDisplayed()
+        regra.onNodeWithText("Intervalo dos blocos").assertIsDisplayed()
+        regra
+            .onNodeWithContentDescription("Intervalo dos blocos em minutos")
+            .assertTextContains("15")
+        regra.onNodeWithText("min").assertIsDisplayed()
+        regra.onAllNodesWithText("Pendente").assertCountEquals(2)
+        regra
+            .onNodeWithText("Sem esta permissão, a sessão não pode ser iniciada.")
+            .assertIsDisplayed()
+        regra.onNodeWithText("Conceder").assertIsDisplayed().performClick()
+        regra.onNodeWithText("Ativar").assertIsDisplayed().performClick()
+        regra.onNodeWithText("Entender as permissões").performClick()
+        assertEquals(1, acessos)
+        assertEquals(1, notificacoes)
+        assertEquals(1, entendimentos)
+        regra.onNodeWithContentDescription("Diminuir intervalo").assertIsDisplayed()
+        regra.onNodeWithContentDescription("Aumentar intervalo").assertIsDisplayed()
+        regra
+            .onNodeWithText("SESSÃO")
+            .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+    }
+
+    @Test
+    fun permissoesNegadasEConcedidasSeguemOsEstados() {
+        definirTela(
+            permissoes =
+                EstadoPermissoes(
+                    acessoUso = StatusPermissao.PENDENTE,
+                    notificacoes = StatusPermissao.NEGADA,
+                ),
+        )
+
+        regra.onAllNodesWithText("Pendente").assertCountEquals(1)
+        regra.onAllNodesWithText("Negada").assertCountEquals(1)
+        regra
+            .onNodeWithText("Você pode continuar, mas não verá o tempo decorrido nem os avisos.")
+            .assertIsDisplayed()
+        regra.onNodeWithText("Conceder").assertIsDisplayed()
+        regra.onNodeWithText("Ativar").assertIsDisplayed()
+    }
+
+    @Test
+    fun permissoesConcedidasMostramGerenciar() {
+        definirTela(
+            permissoes =
+                EstadoPermissoes(
+                    acessoUso = StatusPermissao.CONCEDIDA,
+                    notificacoes = StatusPermissao.CONCEDIDA,
+                ),
+        )
+
+        regra.onAllNodesWithText("Concedida").assertCountEquals(2)
+        regra.onAllNodesWithText("Gerenciar").assertCountEquals(2)
+        regra.onNodeWithText("Conceder").assertDoesNotExist()
+        regra.onNodeWithText("Ativar").assertDoesNotExist()
+        regra
+            .onNodeWithText("Sem esta permissão, a sessão não pode ser iniciada.")
+            .assertDoesNotExist()
+    }
+
+    @Test
+    fun validaIntervaloInlineESalvaAoSairDoCampo() {
+        val salvos = mutableListOf<Int>()
+        definirTela(salvos = salvos)
+        val campo = regra.onNodeWithContentDescription("Intervalo dos blocos em minutos")
+
+        campo.performTextClearance()
+        campo.performTextInput("4")
+        campo.performImeAction()
+        regra.onNodeWithText("Use um valor entre 5 e 120 minutos.").assertIsDisplayed()
+        assertTrue(salvos.isEmpty())
+
+        campo.performTextClearance()
+        campo.performTextInput("30")
+        campo.performImeAction()
+        regra.onNodeWithText("Use um valor entre 5 e 120 minutos.").assertDoesNotExist()
+        assertEquals(listOf(30), salvos)
+        campo.assertTextContains("30")
+    }
+
+    @Test
+    fun botoesAlteramEmPassosDeCincoERespeitamLimites() {
+        val salvos = mutableListOf<Int>()
+        definirTela(salvos = salvos)
+
+        regra.onNodeWithContentDescription("Aumentar intervalo").performClick()
+        regra.onNodeWithContentDescription("Diminuir intervalo").performClick()
+        assertEquals(listOf(20, 15), salvos)
+    }
+
+    @Test
+    fun botaoDeMenosDesabilitaNoLimiteInferior() {
+        definirTela(intervaloInicial = 5)
+        regra.onNodeWithContentDescription("Diminuir intervalo").assertIsNotEnabled()
+        regra.onNodeWithContentDescription("Aumentar intervalo").assertIsEnabled()
+    }
+
+    @Test
+    fun botaoDeMaisDesabilitaNoLimiteSuperior() {
+        definirTela(intervaloInicial = 120)
+        regra.onNodeWithContentDescription("Diminuir intervalo").assertIsEnabled()
+        regra.onNodeWithContentDescription("Aumentar intervalo").assertIsNotEnabled()
+    }
+}

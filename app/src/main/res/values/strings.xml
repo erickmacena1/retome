@@ -1,3 +1,58 @@
 <resources>
     <string name="app_name">Retome</string>
+
+    <string name="acao_voltar">Voltar</string>
+    <string name="status_concedida">Concedida</string>
+    <string name="status_pendente">Pendente</string>
+    <string name="status_negada">Negada</string>
+
+    <string name="boas_vindas_titulo">Vamos preparar suas sessões</string>
+    <string name="boas_vindas_subtitulo">O Retome registra suas sessões e precisa de duas permissões do Android.</string>
+    <string name="boas_vindas_tudo_pronto_titulo">Tudo pronto</string>
+    <string name="boas_vindas_tudo_pronto_subtitulo">As permissões estão concedidas. Você já pode começar.</string>
+    <string name="boas_vindas_obrigatoria">OBRIGATÓRIA</string>
+    <string name="boas_vindas_acesso_titulo">Acesso ao uso</string>
+    <string name="boas_vindas_acesso_descricao">Permite perceber quando você sai do passatempo para encerrar a sessão e registrar o tempo real.</string>
+    <string name="boas_vindas_acesso_acao">Conceder acesso</string>
+    <string name="boas_vindas_notificacoes_titulo">Notificações</string>
+    <string name="boas_vindas_notificacoes_descricao">Mostra o tempo decorrido durante a sessão, os avisos de bloco e a confirmação ao final.</string>
+    <string name="boas_vindas_notificacoes_acao">Ativar notificações</string>
+    <string name="boas_vindas_acesso_negado_apoio">Sem o Acesso ao uso, a sessão não pode ser iniciada.</string>
+    <string name="boas_vindas_notificacoes_negadas_apoio">Você pode continuar, mas não verá o tempo decorrido nem os avisos.</string>
+    <string name="boas_vindas_rodape">O Retome registra apenas atividade e duração — nunca o conteúdo dos apps.</string>
+    <string name="boas_vindas_continuar">Continuar</string>
+    <string name="boas_vindas_comecar">Começar</string>
+    <string name="boas_vindas_concluir">Concluir</string>
+    <string name="boas_vindas_ajuda_continuar">Conceda o Acesso ao uso para continuar.</string>
+
+    <string name="configuracoes_titulo">Configurações</string>
+    <string name="configuracoes_secao_sessao">SESSÃO</string>
+    <string name="configuracoes_secao_permissoes">PERMISSÕES</string>
+    <string name="configuracoes_intervalo_titulo">Intervalo dos blocos</string>
+    <string name="configuracoes_intervalo_descricao">Avisos a cada bloco concluído, entre 5 e 120 minutos.</string>
+    <string name="configuracoes_intervalo_campo">Intervalo dos blocos em minutos</string>
+    <string name="configuracoes_intervalo_sufixo">min</string>
+    <string name="configuracoes_intervalo_erro">Use um valor entre 5 e 120 minutos.</string>
+    <string name="configuracoes_intervalo_diminuir">Diminuir intervalo</string>
+    <string name="configuracoes_intervalo_aumentar">Aumentar intervalo</string>
+    <string name="configuracoes_acesso_titulo">Acesso ao uso</string>
+    <string name="configuracoes_acesso_descricao">Encerra a sessão quando você sai do passatempo.</string>
+    <string name="configuracoes_acesso_apoio">Sem esta permissão, a sessão não pode ser iniciada.</string>
+    <string name="configuracoes_notificacoes_titulo">Notificações</string>
+    <string name="configuracoes_notificacoes_descricao">Mostra o tempo decorrido durante a sessão, os avisos de bloco e a confirmação final.</string>
+    <string name="configuracoes_notificacoes_apoio">Você pode continuar, mas não verá o tempo decorrido nem os avisos.</string>
+    <string name="configuracoes_acao_gerenciar">Gerenciar</string>
+    <string name="configuracoes_acao_conceder">Conceder</string>
+    <string name="configuracoes_acao_ativar">Ativar</string>
+    <string name="configuracoes_entender_permissoes">Entender as permissões</string>
+
+    <string name="inicio_historico_titulo">Histórico</string>
+    <string name="inicio_historico_subtitulo">Sessões e totais</string>
+    <string name="inicio_configuracoes_titulo">Configurações</string>
+    <string name="inicio_configuracoes_subtitulo">Blocos, CSV e permissões</string>
+    <string name="historico_titulo">Histórico</string>
+    <string name="passatempos_titulo">Passatempos</string>
+    <string name="adicionar_passatempo_titulo">Adicionar passatempo</string>
+    <string name="editar_passatempo_titulo">Editar passatempo</string>
+    <string name="escolher_app_titulo">Escolher app</string>
 </resources>
