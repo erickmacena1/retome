@@ -1,6 +1,6 @@
 # Descrição das telas — Retome (ciclo 01)
 
-Contrato visual do ciclo 01 em modo evolução. Segue `docs/design/estilo-base.md` e `docs/design/estilo-base-ciclo01.md` para identidade, tokens, tipografia, grade, temas, componentes e acessibilidade; abaixo fica só o que é específico das telas. As 10 imagens (5 claras e 5 escuras derivadas dos HTMLs claros pela troca dos tokens e da tinta do Caco, sem mudar layout) estão em `docs/design/telas/` e os HTMLs adaptados em `docs/design/telas/html/`; as telas `01`, `05`, `06` e `07` não mudam e `04-inicio-editar-nome` fica obsoleto. Nos mockups, “Nome do app” e o ícone genérico substituem apps reais; “Meu livro”, “Meus exercícios” e “Meu livro.epub” são dados sintéticos.
+Contrato visual do ciclo 01 em modo evolução. Segue `docs/design/estilo-base.md` e `docs/design/estilo-base-ciclo01.md` para identidade, tokens, tipografia, grade, temas, componentes e acessibilidade; abaixo fica só o que é específico das telas. As 10 imagens (5 claras e 5 escuras derivadas dos HTMLs claros pela troca dos tokens e da tinta do Caco, sem mudar layout) estão em `docs/design/telas/` e os HTMLs adaptados em `docs/design/telas/html/`; as telas `01`, `05`, `06` e `07` não mudam e as imagens antigas das telas que deixam de existir (`02`, `03` e `04`) foram removidas. Nos mockups, “Nome do app” e o ícone genérico substituem apps reais; “Meu livro”, “Meus exercícios” e “Meu livro.epub” são dados sintéticos.
 
 ## Modelo de passatempo e lista
 
@@ -13,7 +13,7 @@ Contrato visual do ciclo 01 em modo evolução. Segue `docs/design/estilo-base.m
 
 ## 1. Início (alterada)
 
-**Referências:** `08-inicio-lista-claro/escuro-360x800` (substitui `02-inicio-padrao`), `09-inicio-vazio-claro/escuro-360x800` (novo) e `10-inicio-bloqueado-claro/escuro-360x800` (substitui `03-inicio-bloqueado`). Sem imagem própria: aviso de notificações, carregando, erro de leitura das configurações e diálogos (seção 5).
+**Referências:** `08-inicio-lista-claro/escuro-360x800` (substitui a antiga tela de Início padrão, removida), `09-inicio-vazio-claro/escuro-360x800` (novo) e `10-inicio-bloqueado-claro/escuro-360x800` (substitui a antiga tela de Início bloqueado, removida). Sem imagem própria: aviso de notificações, carregando, erro de leitura das configurações e diálogos (seção 5).
 
 **Estrutura e layout:** cabeçalho com símbolo pequeno do Caco + wordmark “Retome” e ação textual “Editar” à direita (rótulo “Editar passatempos”), visível quando há passatempos e a leitura terminou. Conteúdo rolável em coluna única: painel de alerta bloqueante de Acesso ao uso (se faltar a permissão); aviso inline de notificações (se Acesso ao uso concedido, notificações pendentes e houver ao menos um passatempo); rótulo “PASSATEMPOS”; lista de cartões de passatempo; cartão agrupado com “Histórico” (subtítulo “Sessões e totais”) e “Configurações” (subtítulo “Blocos, CSV e permissões”), como no estilo base. Saem o cartão de destaque, o rótulo “PASSATEMPO”, o chip “Blocos de N min” e o lápis de editar nome. Sem barra inferior de navegação.
 
@@ -88,13 +88,13 @@ Diálogos seguem o componente Dialog do estilo base; a ação destrutiva é pree
 
 | Tela/estado | Arquivos claro e escuro (em `docs/design/telas/`) | Relação com o ciclo anterior | Requisitos atendidos |
 |---|---|---|---|
-| Início — lista | `08-inicio-lista-claro-360x800.png` e `08-inicio-lista-escuro-360x800.png` | substituem `02-inicio-padrao-claro/escuro-360x800.png` | RF-01, RF-02, RF-14, RF-17, RF-18, RF-19, RNF-01, RNF-07 |
+| Início — lista | `08-inicio-lista-claro-360x800.png` e `08-inicio-lista-escuro-360x800.png` | substituem a antiga tela de Início padrão (removida) | RF-01, RF-02, RF-14, RF-17, RF-18, RF-19, RNF-01, RNF-07 |
 | Início — vazio | `09-inicio-vazio-claro-360x800.png` e `09-inicio-vazio-escuro-360x800.png` | novos | RF-01, RF-17, RNF-01, RNF-07 |
-| Início — bloqueado | `10-inicio-bloqueado-claro-360x800.png` e `10-inicio-bloqueado-escuro-360x800.png` | substituem `03-inicio-bloqueado-claro/escuro-360x800.png` | RF-01, RF-12, RF-17, RF-18, RNF-01, RNF-07 |
+| Início — bloqueado | `10-inicio-bloqueado-claro-360x800.png` e `10-inicio-bloqueado-escuro-360x800.png` | substituem a antiga tela de Início bloqueado (removida) | RF-01, RF-12, RF-17, RF-18, RNF-01, RNF-07 |
 | Passatempos — lista | `11-passatempos-lista-claro-360x800.png` e `11-passatempos-lista-escuro-360x800.png` | novos | RF-01, RF-17, RF-18, RF-19, RNF-01, RNF-07 |
 | Adicionar passatempo — preenchido | `12-adicionar-passatempo-preenchido-claro-360x800.png` e `12-adicionar-passatempo-preenchido-escuro-360x800.png` | novos | RF-01, RF-14, RF-17, RF-18, RF-19, RNF-01, RNF-07 |
 
-`04-inicio-editar-nome-claro/escuro-360x800.png` fica obsoleto. As versões escuras são derivadas dos HTMLs claros; os estados sem imagem própria (vazio/carregando/erro de Passatempos, “Editar passatempo”, “Escolher app”, diálogos, aviso de notificações, carregando/erro da Início e validações de arquivo) são definidos só em texto e por tokens.
+As antigas imagens de Início padrão, Início bloqueado e Início — editar nome foram removidas de `docs/design/telas/` e `docs/design/telas/html/`. As versões escuras são derivadas dos HTMLs claros; os estados sem imagem própria (vazio/carregando/erro de Passatempos, “Editar passatempo”, “Escolher app”, diálogos, aviso de notificações, carregando/erro da Início e validações de arquivo) são definidos só em texto e por tokens.
 
 ## Lacunas nos requisitos
 
