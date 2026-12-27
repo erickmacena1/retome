@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 5 aguardando aprovação (qualidade, testes e segurança)
-- **Próximo passo:** aguardar “aprovado” e seguir para a Fase 6 (plano de etapas e roteiros de marco)
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 6 aguardando aprovação (plano de etapas e roteiros de marco)
+- **Próximo passo:** aguardar “aprovado” e confirmação dos marcos, depois seguir para a Fase 7 (preparação do ciclo)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
