@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 6 aguardando aprovação (plano de etapas e roteiros de marco)
-- **Próximo passo:** aguardar “aprovado” e confirmação dos marcos, depois seguir para a Fase 7 (preparação do ciclo)
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 7 (preparação do ciclo)
+- **Próximo passo:** arquivar resumo anterior, verificar fluxo GitHub/AGENTS e preparar o ciclo
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -51,3 +51,4 @@
 | 3 (ciclo 01) | Interfaces, contrato visual e marca | Erick | 2026-12-27 |
 | 4 (ciclo 01) | Arquitetura, tecnologias, ADR 006 e ferramentas | Erick | 2026-12-27 |
 | 5 (ciclo 01) | Qualidade, testes e segurança | Erick | 2026-12-27 |
+| 6 (ciclo 01) | Plano de etapas e roteiros de marco | Erick | 2026-12-27 |
