@@ -34,4 +34,4 @@ Este arquivo é só um glossário do domínio para evitar ambiguidades no pedido
 - **Desvincular arquivo:** remove o vínculo e a permissão do arquivo, limpa o `customName` e o nome exibido volta a ser o do app.
 - **V1 e ícones:** o ícone é sempre o do app de destino; ícones predefinidos e imagem personalizada ficam para o futuro.
 - **CSV inalterado:** sessões continuam gravando apenas `aplicativo` (rótulo do app) e `atividade` (nome personalizado); não entram `ActivityId`, URI nem nome do arquivo. Por isso, duas atividades do mesmo app com o mesmo nome aparecem agrupadas no Histórico.
-- **Dados antigos:** a versão anterior pode ter um único passatempo salvo; a migração converte esse dado em uma `ConfiguredActivity` sem arquivo. Instalação nova começa com a lista vazia.
+- **Dados antigos:** a versão anterior pode ter um único passatempo salvo; havendo qualquer sinal de uso/configuração antiga (boas-vindas concluídas, CSV ou pasta escolhida, ou nome salvo), a migração cria uma `ConfiguredActivity` do app antigo sem arquivo. Instalação nova começa com a lista vazia. O ReadEra era apenas o app de teste/padrão de build da v1, não o aplicativo padrão do produto.

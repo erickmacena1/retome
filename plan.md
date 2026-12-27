@@ -13,7 +13,7 @@
 
 ### O que a documentação v1 já previa
 
-- Um único passatempo preconfigurado, o ReadEra (`org.readera` no MVP), com nome do app obtido em tempo de execução e nome personalizado opcional de até 40 caracteres (`RF-01`, `RF-02`, `RF-14`).
+- Um único passatempo preconfigurado, o ReadEra (`org.readera` no MVP), com nome do app obtido em tempo de execução e nome personalizado opcional de até 40 caracteres (`RF-01`, `RF-02`, `RF-14`). O ReadEra era apenas o app de teste/padrão de build da v1, não um aplicativo padrão do produto; na nova versão não deve haver ReadEra fixo como padrão.
 - Nome exibido = nome personalizado quando preenchido; caso contrário, nome do app. No Histórico, o nome do app aparece como secundário quando há nome personalizado (`docs/02-interfaces.md`).
 - Abertura normal do app associado com `getLaunchIntentForPackage`, sem forçar nova tarefa, e falha com app ausente/falha de abertura cancelando a sessão sem registro (`RF-02`, Etapa 04 do plano v1).
 - Armazenamento das sessões em `sessoes.csv` com pasta configurável via SAF (`ACTION_OPEN_DOCUMENT_TREE`), preferências em DataStore Preferences e checkpoints/pendências em arquivos JSON individuais por sessão (`ADR-002`, `docs/03-arquitetura.md`, `docs/04-tecnologias.md`).
@@ -90,7 +90,7 @@ Os IDs de requisito da mudança são propostas a consolidar na especificação: 
 - `app/src/main/java/com/erickmacena/retome/domain/activity/ActivityRules.kt` (novo): validação de nome (trim, 40 caracteres Unicode), cálculo de `displayName`, preenchimento do nome a partir de `fileName`, limpeza do nome ao desvincular e normalização de `customName`.
 - `app/src/main/java/com/erickmacena/retome/domain/availability/ActivityAvailability.kt` (novo): estados derivados de app/arquivo/tipo e prioridade de erro.
 - `app/src/main/java/com/erickmacena/retome/data/preferences/RetomePreferences.kt` e `ActivityRepository.kt` (novos): chave versionada de atividades no DataStore Preferences, serialização JSON com `kotlinx.serialization`, operações `observeActivities`, `create`, `update`, `delete`, `get`.
-- `app/src/main/java/com/erickmacena/retome/data/preferences/ActivityMigration.kt` (novo): migração idempotente de `targetPackage`/`customName` da v1 para uma `ConfiguredActivity` sem arquivo, preservando o nome; lista vazia quando não há configuração salva.
+- `app/src/main/java/com/erickmacena/retome/data/preferences/ActivityMigration.kt` (novo): migração idempotente de `targetPackage`/`customName` da v1 para uma `ConfiguredActivity` sem arquivo, preservando o nome; se houver qualquer sinal de uso/configuração antiga (boas-vindas concluídas, CSV ou pasta escolhida, ou nome salvo), cria uma atividade do app antigo; instalação nova começa com a lista vazia. O ReadEra não é padrão do produto, apenas o app de teste/padrão de build da v1.
 - `app/src/test/java/com/erickmacena/retome/domain/activity/` e `data/preferences/` (novos): testes de regras de nome, troca de arquivo, desvínculo, limite de 40 caracteres, round-trip JSON, corrupção/versão desconhecida e migração (com e sem dados antigos).
 - `docs/adr/006-atividades-configuradas.md` (novo, se a decisão de persistência/modelo for aprovada): registrar a extensão do DataStore e a não alteração do CSV; atualizar `docs/adr/README.md`.
 
@@ -178,11 +178,9 @@ Os IDs de requisito da mudança são propostas a consolidar na especificação: 
 | Privacidade do nome do arquivo | Nome de livro pode aparecer em logs/testes | Armazenar apenas localmente; nunca logar URI/nome; fixtures e testes usam nomes sintéticos; CSV não recebe arquivo. |
 | Dependência excessiva do design/visual | Retrabalho de UI | Briefing da seção 5 e reaproveitamento dos tokens/componentes; design novo apenas nas telas afetadas. |
 
-### Decisões confirmadas e dúvida pendente
+### Decisões confirmadas
 
-Confirmado: manter o CSV sem `ActivityId`/arquivo; não persistir origem do nome — trocar o arquivo atualiza o nome pelo novo arquivo, preservando apenas nome digitado manualmente no formulário atual; desvincular o arquivo limpa o nome e volta ao nome do app; permitir salvar vínculo com MIME desconhecido mediante aviso; não impor limite próprio de atividades; validar manualmente o comportamento do ReadEra com EPUB/MOBI/PDF. A persistência recomendada continua DataStore Preferences (não trocar por Room sem necessidade).
-
-**Dúvida pendente (migração):** na versão anterior, o ReadEra era o único app e vinha como padrão do build, então um usuário podia tê-lo usado sem nunca ter salvado uma preferência de app. Ao atualizar para a lista, o que fazer nesse caso: criar automaticamente uma atividade do ReadEra ou abrir a lista vazia? Recomendação: se houver qualquer sinal de uso/configuração antiga (boas-vindas concluídas, CSV/pasta escolhida ou nome salvo), criar uma atividade do app antigo sem arquivo; em instalação nova, começar vazio.
+Confirmado: manter o CSV sem `ActivityId`/arquivo; não persistir origem do nome — trocar o arquivo atualiza o nome pelo novo arquivo, preservando apenas nome digitado manualmente no formulário atual; desvincular o arquivo limpa o nome e volta ao nome do app; permitir salvar vínculo com MIME desconhecido mediante aviso; não impor limite próprio de atividades; validar manualmente o comportamento do ReadEra com EPUB/MOBI/PDF; e na migração, se houver qualquer sinal de uso/configuração antiga (boas-vindas concluídas, CSV ou pasta escolhida, ou nome salvo), criar uma atividade do app antigo sem arquivo — instalação nova começa com a lista vazia. O ReadEra era apenas o app de teste/padrão de build da v1, não o aplicativo padrão do produto. A persistência recomendada continua DataStore Preferences (não trocar por Room sem necessidade).
 
 ### Como testar
 
