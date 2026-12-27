@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 1 concluída (rascunho aguardando aprovação)
-- **Próximo passo:** aprovar a Fase 1 e seguir para a Fase 2 (análise de impacto)
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 2 (análise de impacto)
+- **Próximo passo:** concluir a Fase 2 e apresentar para aprovação
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -30,6 +30,8 @@
 - GitHub: `main` protegida pelo ruleset `main-protegida` (PR obrigatório, checks `gate-rapido`/`gate-completo`, branches atualizadas, force-push e remoção bloqueados, bypass de administrador e revisão de Code Owners para CI/gates/build); agente usa token fine-grained sem administração via `shellCommandPrefix` em `.pi/settings.json`, lendo o token fora do repositório — Fase 7 / `README.md`.
 - Ferramentas F-01 a F-08 instaladas e verificadas com versões fixadas (JDK 17 Temurin, Android SDK/Emulator API 36 com KVM, scripts `adb`, ktlint/detekt/lint, gitleaks 8.30.1, OSV-Scanner 2.8.1, `gh`); 5 skills externas instaladas em `skills-externas/`; gate rápido e gate completo verdes — Fase 7 / `docs/04-tecnologias.md` v1.2.
 - Prompts de execução das 6 etapas e de revisão em `docs/prompts/`, com índice em `docs/prompts/README.md`; cada etapa roda em sessão nova — Fase 8 / `docs/06-plano-de-etapas.md`.
+- Termo do domínio: passatempo (`Pastime`); coluna `atividade` do CSV mantém o nome histórico e guarda o nome personalizado — Fase 1 / `docs/01-especificacao.md` v1.3, `docs/ddd.md`.
+- Lista de passatempos com arquivo vinculado opcional, mesmo app com vários passatempos, migração por sinais de uso/configuração antiga; CSV inalterado e ReadEra apenas app de teste — Fase 1 / `docs/01-especificacao.md` v1.3.
 
 ## Tabela de validações
 
@@ -45,3 +47,4 @@
 | 7 | Setup inicial, ferramentas, CI, ruleset e skills externas | Erick | 2026-12-24 |
 | 8 | Prompts de execução e revisão | Erick | 2026-12-24 |
 | 0 (ciclo 01) | Leitura, linha de base e triagem | Erick | 2026-12-27 |
+| 1 (ciclo 01) | Especificação da mudança e linguagem ubíqua | Erick | 2026-12-27 |
