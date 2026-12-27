@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 1 (especificação da mudança)
-- **Próximo passo:** concluir a Fase 1 e apresentar para aprovação
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 1 concluída (rascunho aguardando aprovação)
+- **Próximo passo:** aprovar a Fase 1 e seguir para a Fase 2 (análise de impacto)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas

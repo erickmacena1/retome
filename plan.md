@@ -63,7 +63,7 @@
 
 ## 2. Ajustes necessários, por etapa e arquivo
 
-Os IDs de requisito da mudança são propostas a consolidar na especificação: **alteração de RF-01** (Início vira lista de atividades), **alteração de RF-02** (abertura de app de destino com ou sem arquivo), **alteração de RF-14** (nome personalizado por atividade, com preenchimento a partir do arquivo e limpeza ao desvincular), e novos **RF-17** (lista de atividades e estado vazio), **RF-18** (adicionar, editar e remover atividades, incluindo mesmo app), **RF-19** (arquivo vinculado opcional, nome automático, troca/desvínculo, MIME e abertura) e **RF-20** (disponibilidade, erros e liberação de permissões). Os demais requisitos e o schema do CSV permanecem.
+Os IDs de requisito da mudança são propostas a consolidar na especificação: **alteração de RF-01** (Início vira lista de atividades), **alteração de RF-02** (abertura de app de destino com ou sem arquivo), **alteração de RF-14** (nome personalizado por atividade, com preenchimento a partir do arquivo e limpeza ao desvincular), e novos **RF-17** (gerenciamento de atividades: adicionar, editar e remover, incluindo o mesmo app), **RF-18** (identidade, ícone e disponibilidade da atividade), **RF-19** (arquivo vinculado opcional, nome automático, troca/desvínculo, MIME, abertura e permissões) e **RF-20** (migração e compatibilidade). Os demais requisitos e o schema do CSV permanecem.
 
 ### Etapa A — Desbloquear a linha de base e concluir a fundação necessária
 
