@@ -50,3 +50,4 @@
 | 2 (ciclo 01) | Análise de impacto | Erick | 2026-12-27 |
 | 3 (ciclo 01) | Interfaces, contrato visual e marca | Erick | 2026-12-27 |
 | 4 (ciclo 01) | Arquitetura, tecnologias, ADR 006 e ferramentas | Erick | 2026-12-27 |
+| 5 (ciclo 01) | Qualidade, testes e segurança | Erick | 2026-12-27 |
