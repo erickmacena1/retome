@@ -180,7 +180,7 @@ Os IDs de requisito da mudança são propostas a consolidar na especificação: 
 
 ### Dúvidas em aberto
 
-As dúvidas completas estão em `docs/ddd.md` (seção “Dúvidas em aberto”): schema do CSV, persistência de `NameOrigin`, nome ao desvincular, migração de instalação antiga sem preferência explícita, política para MIME desconhecido, limite de atividades e validação real do ReadEra. Antes de implementar, confirmar as recomendações registradas no DDD; a única decisão que eu não tomaria sozinho é trocar DataStore por Room (seção 1).
+Antes de implementar, confirmar comigo: (1) manter o CSV sem `ActivityId`/arquivo; (2) persistir `NameOrigin` para não sobrescrever nome manual; (3) manter o nome ao desvincular o arquivo; (4) migrar apenas configuração antiga efetivamente salva e começar vazio em instalação nova; (5) permitir salvar vínculo com MIME desconhecido mediante aviso; (6) não impor limite próprio de atividades; (7) validar manualmente o comportamento do ReadEra com EPUB/MOBI/PDF. A única decisão que eu não tomaria sozinho é trocar DataStore por Room (seção 1).
 
 ### Como testar
 
@@ -197,7 +197,7 @@ As dúvidas completas estão em `docs/ddd.md` (seção “Dúvidas em aberto”)
 
 ## 5. Briefing para o designer
 
-**Modo:** evolução — **Ciclo:** 01. **Ferramenta para as telas:** Google Stitch (mesma usada no projeto, a confirmar). **Marca:** não se aplica nesta mudança; manter o ícone adaptativo e a identidade atuais.
+**Modo:** evolução — **Ciclo:** 01. **Ferramenta para as telas:** Google Stitch, reaproveitando o projeto já existente; o designer deve entregar um prompt de ajustes para ser usado na mesma sessão de criação, não recriar as telas do zero. **Marca:** não se aplica nesta mudança; manter o ícone adaptativo e a identidade atuais.
 
 **Produto e objetivo:** o Retome passa a ter várias atividades configuradas na tela inicial. Cada atividade associa um app de destino (por exemplo ReadEra, Firefox) a um nome opcional e, opcionalmente, a um arquivo de leitura. Na V1 o ícone de cada item é apenas o ícone do próprio app; ícones predefinidos e imagem personalizada ficam para o futuro.
 
@@ -212,4 +212,4 @@ As dúvidas completas estão em `docs/ddd.md` (seção “Dúvidas em aberto”)
 - **Seleção de arquivo:** o seletor do Android (DocumentsUI/OpenDocument) é tela do sistema e não é redesenhada; após a escolha, mostrar o arquivo vinculado e os estados de validação. Prever arquivo sem tipo MIME conhecido (aviso de que não foi possível verificar o tipo), tipo não aceito pelo app escolhido (erro com orientação para trocar o arquivo ou o app), provedor sem permissão persistente (erro sem salvar vínculo) e cancelamento do seletor sem alterar o formulário.
 - **Estados de erro e indisponibilidade:** app desinstalado/desativado (item marcado, toque não inicia sessão, erro com ação de editar/remover); arquivo movido/apagado/sem permissão (item marcado, ação de revincular/editar); tipo não aceito; falha ao abrir o app/arquivo (`ActivityNotFoundException`/`SecurityException`) com mensagem não bloqueante e caminho de correção; falta de Acesso ao uso bloqueando a execução conforme contrato atual; confirmação antes de remover atividade explicando que o arquivo do usuário e o histórico não são apagados. Erros devem usar os padrões inline/painel já definidos, com texto em pt-BR e sem depender só de cor.
 
-**Entregáveis esperados do designer:** telas/estados acima em claro e escuro na base 360×800 dp (com indicação de comportamento em 360–430 dp), textos de interface em pt-BR e anotações de comportamento/acessibilidade; manter a marca atual sem alterações. As imagens aprovadas devem ser salvas em `docs/design/telas/` com nomes no padrão do projeto e as referências antigas das telas alteradas marcadas como substituídas no contrato textual.
+**Entregáveis esperados do designer:** prompt de ajustes para o projeto existente no Google Stitch, cobrindo as telas/estados acima em claro e escuro na base 360×800 dp (com indicação de comportamento em 360–430 dp), textos de interface em pt-BR e anotações de comportamento/acessibilidade; manter a marca atual sem alterações. As imagens geradas e aprovadas devem ser salvas em `docs/design/telas/` com nomes no padrão do projeto e as referências antigas das telas alteradas marcadas como substituídas no contrato textual.
