@@ -2,13 +2,15 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Fase 8 concluída
-- **Próximo passo:** Fase 9 — execução da Etapa 01 em sessão nova com `docs/prompts/etapa-01.md` (branch `etapa-01`)
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 0 concluída (rascunho aguardando aprovação)
+- **Próximo passo:** aprovar a Fase 0 e seguir para a Fase 1 (especificação da mudança)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Nenhuma.
+- Baseline do gate rápido vermelho com a alteração não commitada de `navigation-compose 2.10.2` (exige `compileSdk 37`/AGP `9.1.0`); corrigir na primeira etapa da execução, preservando o trabalho atual.
+- Design das telas alteradas aguardando sessão com a skill `designer` a partir de `docs/design/briefing.md` (Fase 3).
+- Divergência entre documentação v1 e código: os documentos descrevem o app completo, mas o código tem só a fundação visual da Etapa 01; considerar o código atual como base real e `plan.md`/`docs/ddd.md` como guia da mudança.
 
 ## Decisões vigentes
 
