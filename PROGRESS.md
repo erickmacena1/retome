@@ -2,13 +2,13 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Etapa 02 concluída; pronto para iniciar a Etapa 03
-- **Próximo passo:** iniciar a Etapa 03 em sessão nova com `docs/prompts/etapa-03.md`, na branch `etapa-03` criada a partir de `ciclo-01`
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Etapa 03 concluída; pronto para iniciar a Etapa 04
+- **Próximo passo:** iniciar a Etapa 04 em sessão nova com `docs/prompts/etapa-04.md`, na branch `etapa-04` criada a partir de `ciclo-01`
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Executar as Etapas 03–08 do Ciclo 01 a partir da fundação, preferências, Boas-vindas e Configurações atuais (Etapas 01–02 concluídas).
+- Executar as Etapas 04–08 do Ciclo 01 a partir do domínio, persistência, migração e integrações Android atuais (Etapas 01–03 concluídas).
 - `docs/testes/regressao.md` será criado no primeiro fechamento; a partir dele, mantê-lo como referência de regressão.
 
 ## Decisões vigentes
