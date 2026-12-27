@@ -9,14 +9,8 @@ Retome é um aplicativo Android pessoal, offline e em pt-BR que ajuda a iniciar 
 
 ## Requisitos relevantes ao design
 
-- **RF-01 (alteração)** — A Início passa a exibir a lista de passatempos configurados; tocar em um item executa o passatempo (abre o app ou o app com o arquivo vinculado) em no máximo dois toques a partir da tela inicial do Android, sem confirmação.
-- **RF-02 (alteração)** — A execução abre o app de destino normalmente, com ou sem arquivo vinculado; app ausente, desativado ou falha de abertura devem ser tratados sem iniciar sessão.
-- **RF-14 (alteração)** — Cada passatempo tem nome personalizado opcional (até 40 caracteres); sem nome definido, exibir o nome do app; selecionar/trocar arquivo preenche o nome pelo nome do arquivo sem extensão, mantendo-o editável; nome digitado manualmente no formulário atual não é sobrescrito; desvincular o arquivo volta ao nome do app.
-- **RF-17** — Gerenciamento de passatempos: adicionar, editar e remover, incluindo seleção de app e arquivo vinculado opcional; mesmo app pode ter vários passatempos; lista com estado vazio.
-- **RF-18** — Identidade, ícone (apenas o ícone do app na V1) e disponibilidade do passatempo: estados de app desinstalado/desativado, arquivo movido/apagado/sem permissão, tipo de arquivo não aceito, falha ao abrir e MIME desconhecido.
-- **RF-19** — Arquivo vinculado opcional: escolher, trocar e desvincular; o seletor de arquivo é a tela do sistema Android e não é redesenhado; o Retome não copia nem lê o conteúdo do arquivo.
-- **RF-12 (vigente)** — A permissão de Acesso ao uso continua obrigatória para iniciar sessão; notificações negadas não bloqueiam, mas têm aviso com ação.
-- **RNF-01, RNF-02, RNF-07** — Android 16 em retrato, pt-BR, dados apenas locais, sem conteúdo de livros, acessibilidade, contraste e alvos de toque.
+- **RF-01, RF-02, RF-14 (alteração) e RF-17 a RF-19** — ver `docs/01-especificacao.md`: lista e gerenciamento de passatempos, abertura do app de destino com ou sem arquivo vinculado, nome personalizado, disponibilidade e erros.
+- **RF-12 e RNF-01, RNF-02, RNF-07** — ver `docs/01-especificacao.md` e `docs/02-interfaces.md`: Acesso ao uso obrigatório, notificações com aviso, Android 16 em retrato, pt-BR, privacidade e acessibilidade.
 
 ## Usuários e jornadas
 
