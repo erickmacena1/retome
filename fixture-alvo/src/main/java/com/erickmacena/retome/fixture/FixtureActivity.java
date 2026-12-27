@@ -21,6 +21,13 @@ public class FixtureActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        registrar(getIntent());
+        renderizar();
+    }
+
+    @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
