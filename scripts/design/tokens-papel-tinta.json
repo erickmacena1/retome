@@ -1,0 +1,21 @@
+{
+  "descricao": "Mapa de tokens claro -> escuro do tema Papel e Tinta do Retome. As chaves são comparadas sem diferenciar maiúsculas/minúsculas e substituídas em uma única passada.",
+  "mapa": {
+    "#F5F2EB": "#171717",
+    "#FFFDF9": "#232220",
+    "#EFEAE0": "#2D2B27",
+    "#171717": "#F5F2EB",
+    "#57524A": "#BDB6A8",
+    "#D8D1C4": "#3D3A33",
+    "#6B655B": "#8E8779",
+    "#B24B3C": "#E58F7F",
+    "#4E7385": "#9EBFCE",
+    "#EAF0F3": "#263840",
+    "#8C723A": "#E1BC6B",
+    "#D5AD58": "#E1BC6B",
+    "#F6EACD": "#3B3120",
+    "#5B430D": "#F3DFB0",
+    "#F7DDD8": "#3D2421",
+    "#7A2C22": "#F6C4BA"
+  }
+}

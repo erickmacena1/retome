@@ -18,6 +18,7 @@ Documentos de planejamento, arquitetura, design, qualidade e plano de etapas fic
 - `fixture-alvo/`: app-alvo mínimo para testes de ponta a ponta no emulador (pacote `com.erickmacena.retome.fixture`); o pacote-alvo do app pode ser sobrescrito por `-Pretome.targetPackage=...`.
 - `scripts/gate-rapido.sh` e `scripts/gate-completo.sh`: gates oficiais.
 - `scripts/android/`: automação `adb` (screenshot, `uiautomator dump`, input, logcat, tamanho/densidade, permissões e fixture) e ciclo do emulador.
+- `scripts/design/`: utilitários Node.js sem dependências npm para adaptar HTMLs exportados do Stitch (Caco JPEG → PNG transparente e tema escuro) e renderizar os PNGs finais; requisitos e uso em `scripts/design/README.md`.
 - `skills-externas/` e `.pi/settings.json`: skills externas fixadas; em `.agents/` fica somente o toolkit.
 - `.githooks/pre-commit`, `.github/workflows/ci.yml` e `.github/CODEOWNERS`: pre-commit, CI e proteção dos arquivos de gate.
 
@@ -71,6 +72,8 @@ git config core.hooksPath .githooks
 ```
 
 Scripts auxiliares em `scripts/android/`: `screencap.sh`, `uiautomator-dump.sh`, `input.sh`, `logcat.sh`, `wm-size.sh`, `wm-density.sh`, `pm-grant.sh`, `appops-set.sh`, `instalar-fixture.sh`, `emulator-iniciar.sh` e `emulator-parar.sh`.
+
+Utilitários de design em `scripts/design/` (`adaptar-html-stitch.mjs` e `renderizar-html.mjs`) exigem Node.js 22+ e Chrome/Chromium, sem dependências npm; o uso e o fluxo para novas exportações do Stitch estão em `scripts/design/README.md`.
 
 O ktlint formata apenas arquivos Kotlin; não há formatador de Markdown nos gates, e `.editorconfig` desativa `max_line_length` para `.md` para preservar a quebra de linha da prosa.
 

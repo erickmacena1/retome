@@ -46,7 +46,7 @@
 - O Prompt 1 contém o bloco de diretrizes gerais copiado literalmente de `estilo-base.md` e as 5 primeiras telas; o Prompt 2 apenas informa que continua no mesmo projeto e define as 2 telas restantes, sem repetir o bloco.
 - Os prompts não fixam nenhuma marca de app: onde o nome do app aparece em tempo de execução, usam o placeholder literal “Nome do app” e ícone genérico.
 - As 7 telas claras foram geradas no Stitch e exportadas em imagem e HTML; as 14 imagens finais (claras e escuras) estão em `docs/design/telas/` e os HTMLs adaptados em `docs/design/telas/html/`.
-- **Adaptação dos HTMLs:** o Caco gerado pelo Stitch estava embutido como JPEG com fundo bege; foi convertido em PNG com transparência (tinta `#171717` no claro e `#F5F2EB` no escuro), removendo o quadrado e o `mix-blend-multiply`. O tema escuro aplicou os tokens de `estilo-base.md` e ajustou o scrim do diálogo e o botão desabilitado; o restante do layout e da cópia foi preservado.
+- **Adaptação dos HTMLs:** o Caco gerado pelo Stitch estava embutido como JPEG com fundo bege; foi convertido em PNG com transparência (tinta `#171717` no claro e `#F5F2EB` no escuro), removendo o quadrado e o `mix-blend-multiply`. O tema escuro aplicou os tokens de `estilo-base.md` e ajustou o scrim do diálogo e o botão desabilitado; o restante do layout e da cópia foi preservado. A partir do ciclo 01, essa adaptação e a renderização dos PNGs são feitas pelos scripts versionados em `scripts/design/` (`adaptar-html-stitch.mjs` e `renderizar-html.mjs`), documentados em `scripts/design/README.md`.
 
 ## Marca: Recraft
 
