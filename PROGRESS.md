@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 0 concluída (rascunho aguardando aprovação)
-- **Próximo passo:** aprovar a Fase 0 e seguir para a Fase 1 (especificação da mudança)
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 1 (especificação da mudança)
+- **Próximo passo:** concluir a Fase 1 e apresentar para aprovação
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -43,3 +43,4 @@
 | 6 | Plano de etapas e roteiros de marco | Erick | 2026-12-22 |
 | 7 | Setup inicial, ferramentas, CI, ruleset e skills externas | Erick | 2026-12-24 |
 | 8 | Prompts de execução e revisão | Erick | 2026-12-24 |
+| 0 (ciclo 01) | Leitura, linha de base e triagem | Erick | 2026-12-27 |
