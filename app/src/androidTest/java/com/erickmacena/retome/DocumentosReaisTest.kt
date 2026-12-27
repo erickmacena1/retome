@@ -55,6 +55,7 @@ class DocumentosReaisTest {
     private val autoridadePadrao = "$pacotePadrao.resultado"
     private val nomeArquivoSintetico = "Meu livro.epub"
     private val caminhoArquivoSintetico = "/sdcard/Download/$nomeArquivoSintetico"
+    private val tempoLimiteSeletorMs = 30_000L
 
     @After
     fun limpar() {
@@ -93,7 +94,7 @@ class DocumentosReaisTest {
     }
 
     private fun abrirSeletorDeArquivo(): Uri {
-        executarShell("printf 'conteudo sintetico' > '$caminhoArquivoSintetico'")
+        executarShell("mkdir -p /sdcard/Download && printf 'conteudo sintetico' > '$caminhoArquivoSintetico'")
         val uriInicial =
             DocumentsContract.buildDocumentUri(
                 "com.android.externalstorage.documents",
@@ -111,7 +112,7 @@ class DocumentosReaisTest {
 
         aguardarEClicarNoArquivo()
 
-        val limite = SystemClock.uptimeMillis() + 10_000
+        val limite = SystemClock.uptimeMillis() + tempoLimiteSeletorMs
         while (recebida.get() == null && SystemClock.uptimeMillis() < limite) {
             Thread.sleep(100)
         }
@@ -120,7 +121,7 @@ class DocumentosReaisTest {
         return uri!!
     }
 
-    private fun aguardarEClicarNoArquivo(tempoLimiteMs: Long = 10_000) {
+    private fun aguardarEClicarNoArquivo(tempoLimiteMs: Long = tempoLimiteSeletorMs) {
         val limite = SystemClock.uptimeMillis() + tempoLimiteMs
         while (SystemClock.uptimeMillis() < limite) {
             val raiz = instrumentacao.uiAutomation.rootInActiveWindow
@@ -138,7 +139,7 @@ class DocumentosReaisTest {
         node: AccessibilityNodeInfo,
         texto: String,
     ): AccessibilityNodeInfo? {
-        if (node.text?.toString() == texto) return node
+        if (node.text?.toString() == texto || node.contentDescription?.toString() == texto) return node
         for (indice in 0 until node.childCount) {
             val filho = node.getChild(indice) ?: continue
             val encontrado = procurarTexto(filho, texto)
