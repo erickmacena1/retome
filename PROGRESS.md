@@ -2,8 +2,8 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 4 aguardando aprovação (ADR 006 e deltas de arquitetura/tecnologias)
-- **Próximo passo:** aguardar “aprovado” e seguir para a Fase 5 (qualidade, testes e segurança)
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 5 (qualidade, testes e segurança)
+- **Próximo passo:** consolidar os deltas de qualidade, testes e segurança e apresentar para aprovação
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
@@ -30,6 +30,7 @@
 - Prompts de execução das 6 etapas e de revisão em `docs/prompts/`, com índice em `docs/prompts/README.md`; cada etapa roda em sessão nova — Fase 8 / `docs/06-plano-de-etapas.md`.
 - Termo do domínio: passatempo (`Pastime`); coluna `atividade` do CSV mantém o nome histórico e guarda o nome personalizado — Fase 1 / `docs/01-especificacao.md` v1.3, `docs/ddd.md`.
 - Lista de passatempos com arquivo vinculado opcional, mesmo app com vários passatempos, migração por sinais de uso/configuração antiga; CSV inalterado e ReadEra apenas app de teste — Fase 1 / `docs/01-especificacao.md` v1.3.
+- Deltas do ciclo 01: passatempos em chave JSON versionada no DataStore, CSV inalterado, arquivo vinculado via SAF com permissão persistente e reconciliação de URIs; dependências compatíveis com `compileSdk 36`/AGP 9.0.1 (`navigation-compose 2.9.8`, `datastore-preferences 1.2.1`, `kotlinx-serialization-json 1.9.0`, `kotlinx-coroutines-test 1.9.0`) — Fase 4 / `docs/03-arquitetura.md` v1.3, `docs/04-tecnologias.md` v1.3, `docs/adr/006-passatempos-configurados.md`.
 
 ## Tabela de validações
 
@@ -48,3 +49,4 @@
 | 1 (ciclo 01) | Especificação da mudança e linguagem ubíqua | Erick | 2026-12-27 |
 | 2 (ciclo 01) | Análise de impacto | Erick | 2026-12-27 |
 | 3 (ciclo 01) | Interfaces, contrato visual e marca | Erick | 2026-12-27 |
+| 4 (ciclo 01) | Arquitetura, tecnologias, ADR 006 e ferramentas | Erick | 2026-12-27 |
