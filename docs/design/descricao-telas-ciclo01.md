@@ -1,6 +1,6 @@
 # Descrição das telas — Retome (ciclo 01)
 
-Contrato visual do ciclo 01 em modo evolução. Segue `docs/design/estilo-base.md` e `docs/design/estilo-base-ciclo01.md` para identidade, tokens, tipografia, grade, temas, componentes e acessibilidade; abaixo fica só o que é específico das telas. As imagens claras (`08`–`12`) serão geradas/editadas no Stitch e as escuras derivadas dos HTMLs claros pela troca dos tokens e da tinta do Caco, sem mudar layout; as telas `01`, `05`, `06` e `07` não mudam e `04-inicio-editar-nome` fica obsoleto. Nos mockups, “Nome do app” e o ícone genérico substituem apps reais; “Meu livro”, “Meus exercícios” e “Meu livro.epub” são dados sintéticos.
+Contrato visual do ciclo 01 em modo evolução. Segue `docs/design/estilo-base.md` e `docs/design/estilo-base-ciclo01.md` para identidade, tokens, tipografia, grade, temas, componentes e acessibilidade; abaixo fica só o que é específico das telas. As 10 imagens (5 claras e 5 escuras derivadas dos HTMLs claros pela troca dos tokens e da tinta do Caco, sem mudar layout) estão em `docs/design/telas/` e os HTMLs adaptados em `docs/design/telas/html/`; as telas `01`, `05`, `06` e `07` não mudam e `04-inicio-editar-nome` fica obsoleto. Nos mockups, “Nome do app” e o ícone genérico substituem apps reais; “Meu livro”, “Meus exercícios” e “Meu livro.epub” são dados sintéticos.
 
 ## Modelo de passatempo e lista
 
