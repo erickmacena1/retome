@@ -29,8 +29,8 @@
 
 ## Privacidade e dados sensíveis
 
-- O Retome registra apenas metadados de atividade (`aplicativo`, `atividade`, `inicio`, `fim`, `duracao_segundos`); nunca ler, armazenar, registrar em log ou mostrar conteúdo de livros, páginas ou telas de outros apps.
-- Fixtures, massas, capturas e relatórios usam dados 100% sintéticos; nunca usar nomes reais de atividades, livros ou linhas reais de `sessoes.csv` em commits, logs, testes ou relatórios.
+- O Retome registra apenas metadados de sessão (`aplicativo`, `atividade`, `inicio`, `fim`, `duracao_segundos`) e a configuração local dos passatempos (pacote, rótulo do app, nome personalizado, URI, nome e tipo do arquivo vinculado); nunca ler, copiar, armazenar, registrar em log ou mostrar conteúdo de livros, páginas ou telas de outros apps.
+- Fixtures, massas, capturas e relatórios usam dados 100% sintéticos; nunca usar nomes reais de passatempos, apps, livros, arquivos ou linhas reais de `sessoes.csv` em commits, logs, testes ou relatórios.
 - `sessoes.csv` não é versionado; `local.properties`, `.env` e arquivos de build/segredos também não. O app não declara permissão de internet, não usa telemetria e não envia dados para fora do aparelho.
 
 ## Navegação

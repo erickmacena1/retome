@@ -2,49 +2,35 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 7 (preparação do ciclo)
-- **Próximo passo:** arquivar resumo anterior, verificar fluxo GitHub/AGENTS e preparar o ciclo
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 7 aguardando aprovação (preparação do ciclo)
+- **Próximo passo:** aguardar “aprovado” e seguir para a Fase 8 (prompts de execução)
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Divergência entre documentação v1 e código: os documentos descrevem o app completo, mas o código tem só a fundação visual da Etapa 01; considerar o código atual como base real e `plan.md`/`docs/ddd.md` como guia da mudança.
+- Executar as Etapas 02–08 do Ciclo 01 a partir da fundação visual atual (Etapa 01).
 - Remover `plan.md` quando todos os seus itens estiverem incorporados aos documentos definitivos do projeto (até a Fase 8).
+- Publicar `ciclo-01` no remoto e aplicar o ruleset de proteção da branch no GitHub (requer autorização/ação do usuário com administração; fazer no início da Fase 9).
+- `docs/testes/regressao.md` será criado no primeiro fechamento; a partir dele, mantê-lo como referência de regressão.
 
 ## Decisões vigentes
 
-- Porte Médio — triagem da Fase 0.
-- Nome definitivo: Retome — Fase 1.
-- Apenas metadados de sessão, sem dados sensíveis; registros de uso não vão para o repositório — Fase 1.
-- Ferramentas de design: Google Stitch para telas e Recraft para a marca — Fase 2.
-- Contrato visual consolidado em `docs/02-interfaces.md` v1.2 com lista de passatempos, gerenciamento, arquivo vinculado e campo “Nome” — Fase 3.
-- CSV com `aplicativo,atividade,inicio,fim,duracao_segundos`; nome personalizado opcional (até 40 caracteres; campo “Nome”) — Fase 1 / `docs/01-especificacao.md` v1.3.
-- Arquitetura local com CSV como fonte de verdade, checkpoint por minuto e arquivos JSON individuais por sessão — Fase 3 / `docs/03-arquitetura.md`.
-- Stack Kotlin + Jetpack Compose (API 36), persistência CSV/DataStore/JSON por sessão, serviço em primeiro plano com UsageStats e ferramentas F-01 a F-08 aprovadas — Fase 4 / `docs/04-tecnologias.md`.
-- Skills externas mínimas fixadas em `android/skills` v1.0.28 e `gradle/gradle-skills` 1.1.0, em `skills-externas/` via `.pi/settings.json`, sem misturar com `.agents/` — Fase 5 / `docs/05-qualidade-e-testes.md`.
-- Marcos do MVP confirmados: Marco 01 na Etapa 04 e Marco 02 na Etapa 06 — Fase 6 / `docs/06-plano-de-etapas.md`.
-- Setup Android: AGP 9.0.1 + Gradle 9.1.0 + Kotlin 2.2.10 com `compileSdk`/`targetSdk` 36; Compose BOM 2026.06.01, Core KTX 1.18.0 e Activity Compose 1.13.1 (versões mais novas exigem `compileSdk 37`/AGP 9.1+); dependências travadas com dependency locking — Fase 7.
-- Gates oficiais em `scripts/gate-rapido.sh` e `scripts/gate-completo.sh`; pre-commit local em `.githooks/pre-commit` (`git config core.hooksPath .githooks`); CI GitHub Actions com jobs obrigatórios `gate-rapido` e `gate-completo` e actions fixadas por SHA; ktlint não formata Markdown (quebra de prosa preservada) — Fase 7.
-- GitHub: `main` protegida pelo ruleset `main-protegida` (PR obrigatório, checks `gate-rapido`/`gate-completo`, branches atualizadas, force-push e remoção bloqueados, bypass de administrador e revisão de Code Owners para CI/gates/build); agente usa token fine-grained sem administração via `shellCommandPrefix` em `.pi/settings.json`, lendo o token fora do repositório — Fase 7 / `README.md`.
-- Ferramentas F-01 a F-08 instaladas e verificadas com versões fixadas (JDK 17 Temurin, Android SDK/Emulator API 36 com KVM, scripts `adb`, ktlint/detekt/lint, gitleaks 8.30.1, OSV-Scanner 2.8.1, `gh`); 5 skills externas instaladas em `skills-externas/`; gate rápido e gate completo verdes — Fase 7 / `docs/04-tecnologias.md` v1.2.
-- Prompts de execução das 6 etapas e de revisão em `docs/prompts/`, com índice em `docs/prompts/README.md`; cada etapa roda em sessão nova — Fase 8 / `docs/06-plano-de-etapas.md`.
-- Termo do domínio: passatempo (`Pastime`); coluna `atividade` do CSV mantém o nome histórico e guarda o nome personalizado — Fase 1 / `docs/01-especificacao.md` v1.3, `docs/ddd.md`.
-- Lista de passatempos com arquivo vinculado opcional, mesmo app com vários passatempos, migração por sinais de uso/configuração antiga; CSV inalterado e ReadEra apenas app de teste — Fase 1 / `docs/01-especificacao.md` v1.3.
-- Deltas do ciclo 01: passatempos em chave JSON versionada no DataStore, CSV inalterado, arquivo vinculado via SAF com permissão persistente e reconciliação de URIs; dependências compatíveis com `compileSdk 36`/AGP 9.0.1 (`navigation-compose 2.9.8`, `datastore-preferences 1.2.1`, `kotlinx-serialization-json 1.9.0`, `kotlinx-coroutines-test 1.9.0`) — Fase 4 / `docs/03-arquitetura.md` v1.3, `docs/04-tecnologias.md` v1.3, `docs/adr/006-passatempos-configurados.md`.
+- Projeto pessoal Android 16, offline, Kotlin + Compose (API 36), pacote `com.erickmacena.retome` — `docs/01-especificacao.md` v1.3, `docs/04-tecnologias.md` v1.3.
+- Contrato visual v1.2 com lista de passatempos, gerenciamento, arquivo vinculado e campo “Nome” — `docs/02-interfaces.md`.
+- CSV `aplicativo,atividade,inicio,fim,duracao_segundos` inalterado e nome personalizado opcional (até 40 caracteres) — `docs/01-especificacao.md` v1.3.
+- Passatempos em chave JSON versionada no DataStore, migração idempotente por sinais de uso/configuração antiga; arquivo vinculado via SAF com permissão persistente e reconciliação de URIs; ADR 006 — `docs/03-arquitetura.md` v1.3.
+- Dependências do ciclo: `navigation-compose 2.9.8`, `datastore-preferences 1.2.1`, `kotlinx-serialization-json 1.9.0`, `kotlinx-coroutines-test 1.9.0`; ferramentas F-01 a F-08 mantidas sem ferramenta nova — `docs/04-tecnologias.md` v1.3.
+- Gates oficiais `./scripts/gate-rapido.sh` e `./scripts/gate-completo.sh`, pre-commit, CI com checks `gate-rapido`/`gate-completo`; skills externas fixadas em `skills-externas/` — `docs/05-qualidade-e-testes.md` v1.3, `docs/04-tecnologias.md` v1.3.
+- Plano do ciclo: Etapas 02–08 e Marcos 01 (Etapa 06) e 02 (Etapa 08), substituindo as Etapas 02–06 da v1 não executadas — `docs/06-plano-de-etapas.md` v1.1, `docs/testes/marco-01.md`, `docs/testes/marco-02.md`.
+- Fluxo GitHub: `main` protegida pelo ruleset `main-protegida`; PRs do ciclo devem ir para `ciclo-01`; publicar a branch e aplicar proteção equivalente antes da Fase 9 — `README.md`, `.github/`.
+- Privacidade: apenas metadados de sessão e configuração local dos passatempos; nunca conteúdo de arquivos/livros; dados 100% sintéticos — `AGENTS.md`, `docs/01-especificacao.md` v1.3.
+- ReadEra é apenas app de teste da v1, não padrão do produto; validar manualmente EPUB/MOBI/PDF — `docs/01-especificacao.md` v1.3.
 
 ## Tabela de validações
 
 | Fase | Entrega | Quem validou | Data |
 |---|---|---|---|
-| 0 | Triagem de porte e repositório inicial | Erick | 2026-12-22 |
-| 1 | Especificação inicial e ideias | Erick | 2026-12-22 |
-| 2 | Interfaces, contrato visual e marca | Erick | 2026-12-22 |
-| 3 | Arquitetura | Erick | 2026-12-22 |
-| 4 | Tecnologias, ADRs e ferramentas | Erick | 2026-12-22 |
-| 5 | Qualidade, testes e segurança | Erick | 2026-12-22 |
-| 6 | Plano de etapas e roteiros de marco | Erick | 2026-12-22 |
-| 7 | Setup inicial, ferramentas, CI, ruleset e skills externas | Erick | 2026-12-24 |
-| 8 | Prompts de execução e revisão | Erick | 2026-12-24 |
+| Ciclo inicial | Fases 0–8: especificação, design, arquitetura, ferramentas, qualidade, plano, setup, GitHub/CI e prompts | Erick | 2026-12-22 a 2026-12-24 |
 | 0 (ciclo 01) | Leitura, linha de base e triagem | Erick | 2026-12-27 |
 | 1 (ciclo 01) | Especificação da mudança e linguagem ubíqua | Erick | 2026-12-27 |
 | 2 (ciclo 01) | Análise de impacto | Erick | 2026-12-27 |
