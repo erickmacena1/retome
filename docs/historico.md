@@ -7,3 +7,4 @@ Registro cronológico curto: 2 a 4 linhas por etapa concluída e 3 a 6 linhas po
 - 2026-12-22 — Ciclo inicial (projeto novo): definição do produto, especificação v1.0, interfaces e marca, arquitetura local, stack/ADRs 001–005, qualidade, plano de 6 etapas e ferramentas de verificação.
 - 2026-12-22 a 2026-12-24 — Preparação: setup Android/Gradle, CI, gates, pre-commit, ruleset `main-protegida`, skills externas e prompts de execução das Etapas 01–06.
 - 2026-12-24 — Etapa 01: fundação visual (tema e tokens “Papel e tinta”, tipografia Plus Jakarta Sans, ícones vetoriais e ícone adaptativo); as Etapas 02–06 ainda não foram executadas.
+- 2026-12-27 — Ciclo 01 (planejamento): especificação v1.3, contrato visual v1.2, ADR 006/arquitetura/tecnologias/qualidade, Etapas 02–08 e roteiros, prompts de execução; branch `ciclo-01` publicada e protegida por `ciclos-protegidos`, `main` linearizada sem merges.

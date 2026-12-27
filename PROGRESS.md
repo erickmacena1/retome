@@ -2,15 +2,13 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Fase 8 aguardando aprovação (prompts de execução)
-- **Próximo passo:** aguardar “aprovado”; aplicar a proteção da branch `ciclo-01` no GitHub (ação do dono) e iniciar a Etapa 02 em sessão nova
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — planejamento concluído (Fase 8 validada); pronto para a Fase 9
+- **Próximo passo:** iniciar a Etapa 02 em sessão nova com `docs/prompts/etapa-02.md`, na branch `etapa-02` criada a partir de `ciclo-01`
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
 - Executar as Etapas 02–08 do Ciclo 01 a partir da fundação visual atual (Etapa 01).
-- Aplicar no GitHub o ruleset de proteção da branch `ciclo-01` (PR obrigatório, checks `gate-rapido`/`gate-completo`, force-push/remoção bloqueados, bypass de administrador e Code Owners para CI/gates/build; ação do dono).
-- Atualizar a `main` remota para o histórico linear sem commits de merge (a `main` local já foi ajustada; a remota exige force-push administrativo do dono).
 - `docs/testes/regressao.md` será criado no primeiro fechamento; a partir dele, mantê-lo como referência de regressão.
 
 ## Decisões vigentes
@@ -22,7 +20,7 @@
 - Dependências do ciclo: `navigation-compose 2.9.8`, `datastore-preferences 1.2.1`, `kotlinx-serialization-json 1.9.0`, `kotlinx-coroutines-test 1.9.0`; ferramentas F-01 a F-08 mantidas sem ferramenta nova — `docs/04-tecnologias.md` v1.3.
 - Gates oficiais `./scripts/gate-rapido.sh` e `./scripts/gate-completo.sh`, pre-commit, CI com checks `gate-rapido`/`gate-completo`; skills externas fixadas em `skills-externas/` — `docs/05-qualidade-e-testes.md` v1.3, `docs/04-tecnologias.md` v1.3.
 - Plano do ciclo: Etapas 02–08 e Marcos 01 (Etapa 06) e 02 (Etapa 08), substituindo as Etapas 02–06 da v1 não executadas — `docs/06-plano-de-etapas.md` v1.1, `docs/testes/marco-01.md`, `docs/testes/marco-02.md`.
-- Fluxo GitHub: `main` protegida pelo ruleset `main-protegida`; branch `ciclo-01` publicada no remoto e PRs do ciclo devem ir para ela; aplicar proteção equivalente antes da Fase 9 — `README.md`, `.github/`.
+- Fluxo GitHub: `main` e `ciclo-01` publicadas e protegidas pelos rulesets `main-protegida` e `ciclos-protegidos`; `main` sem commits de merge; PRs das etapas vão para `ciclo-01` — `README.md`, `.github/`.
 - Privacidade: apenas metadados de sessão e configuração local dos passatempos; nunca conteúdo de arquivos/livros; dados 100% sintéticos — `AGENTS.md`, `docs/01-especificacao.md` v1.3.
 - ReadEra é apenas app de teste da v1, não padrão do produto; validar manualmente EPUB/MOBI/PDF — `docs/01-especificacao.md` v1.3.
 
@@ -39,3 +37,4 @@
 | 5 (ciclo 01) | Qualidade, testes e segurança | Erick | 2026-12-27 |
 | 6 (ciclo 01) | Plano de etapas e roteiros de marco | Erick | 2026-12-27 |
 | 7 (ciclo 01) | Preparação do ciclo (histórico, AGENTS, fluxo GitHub) | Erick | 2026-12-27 |
+| 8 (ciclo 01) | Prompts de execução e revisão | Erick | 2026-12-27 |
