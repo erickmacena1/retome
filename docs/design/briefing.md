@@ -5,17 +5,16 @@
 
 ## Produto
 
-Retome é um aplicativo Android pessoal, offline e em pt-BR que ajuda a iniciar passatempos conscientes, registrar sessões em CSV e consultar o histórico. Nesta evolução, a tela inicial deixa de ter um único passatempo em destaque e passa a listar várias atividades configuradas pelo usuário. Cada atividade associa um app de destino (por exemplo ReadEra, Firefox) a um nome opcional e, opcionalmente, a um arquivo de leitura. Na V1 o ícone de cada item é apenas o ícone do próprio app.
+Retome é um aplicativo Android pessoal, offline e em pt-BR que ajuda a iniciar passatempos conscientes, registrar sessões em CSV e consultar o histórico. Nesta evolução, a tela inicial deixa de ter um único passatempo em destaque e passa a listar vários passatempos configurados pelo usuário. Cada passatempo associa um app de destino (por exemplo ReadEra, Firefox) a um nome opcional e, opcionalmente, a um arquivo de leitura. Na V1 o ícone de cada item é apenas o ícone do próprio app.
 
 ## Requisitos relevantes ao design
 
-- **RF-01 (alteração)** — A Início passa a exibir a lista de atividades configuradas; tocar em um item executa a atividade (abre o app ou o app com o arquivo vinculado) em no máximo dois toques a partir da tela inicial do Android, sem confirmação.
+- **RF-01 (alteração)** — A Início passa a exibir a lista de passatempos configurados; tocar em um item executa o passatempo (abre o app ou o app com o arquivo vinculado) em no máximo dois toques a partir da tela inicial do Android, sem confirmação.
 - **RF-02 (alteração)** — A execução abre o app de destino normalmente, com ou sem arquivo vinculado; app ausente, desativado ou falha de abertura devem ser tratados sem iniciar sessão.
-- **RF-14 (alteração)** — Cada atividade tem nome personalizado opcional (até 40 caracteres); sem nome definido, exibir o nome do app; selecionar/trocar arquivo preenche o nome pelo nome do arquivo sem extensão, mantendo-o editável; nome digitado manualmente no formulário atual não é sobrescrito; desvincular o arquivo volta ao nome do app.
-- **RF-17** — Lista de atividades com estado vazio e caminho claro para adicionar, editar e remover; mesmo app pode ter várias atividades.
-- **RF-18** — Adicionar, editar e remover atividades, incluindo seleção de app e arquivo vinculado opcional.
-- **RF-19** — Arquivo vinculado opcional: escolher, trocar e desvincular; o seletor de arquivo é a tela do sistema Android e não é redesenhado.
-- **RF-20** — Estados de disponibilidade e erro: app desinstalado/desativado, arquivo movido/apagado/sem permissão, tipo de arquivo não aceito pelo app, falha ao abrir, MIME desconhecido.
+- **RF-14 (alteração)** — Cada passatempo tem nome personalizado opcional (até 40 caracteres); sem nome definido, exibir o nome do app; selecionar/trocar arquivo preenche o nome pelo nome do arquivo sem extensão, mantendo-o editável; nome digitado manualmente no formulário atual não é sobrescrito; desvincular o arquivo volta ao nome do app.
+- **RF-17** — Gerenciamento de passatempos: adicionar, editar e remover, incluindo seleção de app e arquivo vinculado opcional; mesmo app pode ter vários passatempos; lista com estado vazio.
+- **RF-18** — Identidade, ícone (apenas o ícone do app na V1) e disponibilidade do passatempo: estados de app desinstalado/desativado, arquivo movido/apagado/sem permissão, tipo de arquivo não aceito, falha ao abrir e MIME desconhecido.
+- **RF-19** — Arquivo vinculado opcional: escolher, trocar e desvincular; o seletor de arquivo é a tela do sistema Android e não é redesenhado; o Retome não copia nem lê o conteúdo do arquivo.
 - **RF-12 (vigente)** — A permissão de Acesso ao uso continua obrigatória para iniciar sessão; notificações negadas não bloqueiam, mas têm aviso com ação.
 - **RNF-01, RNF-02, RNF-07** — Android 16 em retrato, pt-BR, dados apenas locais, sem conteúdo de livros, acessibilidade, contraste e alvos de toque.
 
@@ -23,10 +22,10 @@ Retome é um aplicativo Android pessoal, offline e em pt-BR que ajuda a iniciar 
 
 Usuário único, em celular Samsung com Android 16, uso pessoal em pt-BR.
 
-- **Adicionar atividade:** abrir a Início sem atividades, escolher adicionar, selecionar o app de destino, definir ou não um nome e, opcionalmente, escolher um arquivo de leitura; salvar.
-- **Iniciar atividade:** abrir o Retome e tocar no item da lista; o app de destino abre sozinho ou com o arquivo vinculado, e a sessão começa.
-- **Editar atividade:** tocar na ação de editar do item, alterar nome, app ou arquivo (ou desvincular o arquivo); salvar ou cancelar sem alterar.
-- **Remover atividade:** escolher remover, confirmar; o arquivo do usuário e o histórico de sessões não são apagados.
+- **Adicionar passatempo:** abrir a Início sem passatempos, escolher adicionar, selecionar o app de destino, definir ou não um nome e, opcionalmente, escolher um arquivo de leitura; salvar.
+- **Iniciar passatempo:** abrir o Retome e tocar no item da lista; o app de destino abre sozinho ou com o arquivo vinculado, e a sessão começa.
+- **Editar passatempo:** tocar na ação de editar do item, alterar nome, app ou arquivo (ou desvincular o arquivo); salvar ou cancelar sem alterar.
+- **Remover passatempo:** escolher remover, confirmar; o arquivo do usuário e o histórico de sessões não são apagados.
 - **Resolver problema:** quando app ou arquivo fica indisponível, tocar no item não inicia sessão e o usuário recebe orientação para editar, trocar arquivo ou remover.
 
 ## Plataformas, tamanhos de tela, tema e restrições
@@ -37,9 +36,9 @@ Usuário único, em celular Samsung com Android 16, uso pessoal em pt-BR.
 
 ## Telas, fluxos e estados
 
-- **Lista inicial (Início):** lista de atividades configuradas, cada item com ícone do app e nome exibido; manter o acesso a Histórico e Configurações e uma ação clara para adicionar atividade; estado vazio quando não há atividade; considerar carregamento e erro de leitura das configurações e o aviso/bloqueio de permissão de Acesso ao uso já existente.
+- **Lista inicial (Início):** lista de passatempos configurados, cada item com ícone do app e nome exibido; manter o acesso a Histórico e Configurações e uma ação clara para adicionar passatempo; estado vazio quando não há passatempo; considerar carregamento e erro de leitura das configurações e o aviso/bloqueio de permissão de Acesso ao uso já existente.
 - **Item da lista:** ícone do app (V1) com fallback quando indisponível; nome exibido; nome do app como secundário quando há nome personalizado; indicador discreto de problema quando o app estiver desinstalado/desativado, o arquivo vinculado indisponível/sem permissão ou o tipo não aceito; ações separadas de editar e remover.
-- **Adicionar/editar atividade:** seleção obrigatória do app de destino; campo de nome opcional com limite de 40 caracteres e texto de apoio de que, em branco, o nome do app será exibido; seção de arquivo vinculado opcional com estados sem arquivo, arquivo selecionado (nome do arquivo, trocar, desvincular); salvar e cancelar; na edição, remover com confirmação; prever comportamento de alterações não salvas ao voltar.
+- **Adicionar/editar passatempo:** seleção obrigatória do app de destino; campo de nome opcional com limite de 40 caracteres e texto de apoio de que, em branco, o nome do app será exibido; seção de arquivo vinculado opcional com estados sem arquivo, arquivo selecionado (nome do arquivo, trocar, desvincular); salvar e cancelar; na edição, remover com confirmação; prever comportamento de alterações não salvas ao voltar.
 - **Seleção de app:** lista de apps instalados com ícone e nome, seleção única, possibilitando trocar o app escolhido; estados de carregamento, vazio e erro; não permitir salvar sem app selecionado.
 - **Seleção de arquivo:** o seletor é do sistema; após a escolha, mostrar o nome do arquivo e os estados de validação (tipo não aceito pelo app escolhido, MIME desconhecido com aviso, provedor sem permissão persistente, cancelamento sem alterar o formulário).
 - **Estados de erro e indisponibilidade:** app desinstalado/desativado; arquivo movido, apagado ou sem permissão; tipo de arquivo não aceito; falha ao abrir o app/arquivo; falta de Acesso ao uso; erro de leitura das configurações; confirmação de remoção explicando que arquivo e histórico são preservados. Usar os padrões de erro inline/painel e o tom de voz já definidos, sem depender só de cor.
@@ -68,10 +67,10 @@ Usuário único, em celular Samsung com Android 16, uso pessoal em pt-BR.
 
 - A V1 usa apenas o ícone do próprio app em cada item; ícones predefinidos e imagem personalizada ficam para evolução futura.
 - A lista inicial substitui o cartão de destaque único; continuam existindo acesso a Histórico e Configurações e o bloqueio por falta de Acesso ao uso.
-- O mesmo app pode ter várias atividades; nomes duplicados são permitidos.
+- O mesmo app pode ter vários passatempos; nomes duplicados são permitidos.
 - Sem nome personalizado, exibir o nome do app; com nome personalizado, o nome do app pode aparecer como informação secundária.
 - Selecionar ou trocar arquivo preenche o nome com o nome do arquivo sem extensão; nome digitado manualmente no formulário atual não é sobrescrito; desvincular arquivo limpa o nome e volta ao nome do app.
-- Só há um arquivo vinculado por atividade; o arquivo do usuário e o histórico nunca são apagados ao desvincular ou remover uma atividade.
+- Só há um arquivo vinculado por passatempo; o arquivo do usuário e o histórico nunca são apagados ao desvincular ou remover um passatempo.
 - O CSV e o Histórico não mudam de formato nesta evolução; o arquivo vinculado não é copiado nem lido pelo Retome.
 - Não redesenhar telas do sistema (seletor de arquivos, permissões, notificações).
 - Não criar novas telas de marca nem alterar o ícone do app.

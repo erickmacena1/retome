@@ -11,6 +11,7 @@
 - Baseline do gate rápido vermelho com a alteração não commitada de `navigation-compose 2.10.2` (exige `compileSdk 37`/AGP `9.1.0`); corrigir na primeira etapa da execução, preservando o trabalho atual.
 - Design das telas alteradas aguardando sessão com a skill `designer` a partir de `docs/design/briefing.md` (Fase 3).
 - Divergência entre documentação v1 e código: os documentos descrevem o app completo, mas o código tem só a fundação visual da Etapa 01; considerar o código atual como base real e `plan.md`/`docs/ddd.md` como guia da mudança.
+- Remover `plan.md` quando todos os seus itens estiverem incorporados aos documentos definitivos do projeto (até a Fase 8).
 
 ## Decisões vigentes
 
