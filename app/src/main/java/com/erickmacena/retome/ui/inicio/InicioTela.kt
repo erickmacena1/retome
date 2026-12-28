@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -226,7 +228,7 @@ private fun CabecalhoInicio(
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = margem)
-                .padding(top = RetomeEspacamento.Medio, bottom = RetomeEspacamento.Pequeno),
+                .padding(vertical = RetomeEspacamento.Grande),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CacoSimbolo(tamanho = 36.dp, escala = 1.5f)
@@ -257,47 +259,61 @@ private fun ConteudoVazio(
     modifier: Modifier = Modifier,
 ) {
     val cores = RetomeTheme.cores
-    Column(modifier = modifier.fillMaxWidth()) {
-        Column(
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = margem),
-            horizontalAlignment = Alignment.CenterHorizontally,
+    Column(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(horizontal = margem)
+                .padding(top = RetomeEspacamento.Medio, bottom = RetomeEspacamento.ExtraGrande),
+        verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.ExtraGrande),
+    ) {
+        BoxWithConstraints(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentAlignment = Alignment.Center,
         ) {
-            Spacer(modifier = Modifier.height(88.dp))
-            CacoIlustracao(tamanho = 104.dp)
-            Spacer(modifier = Modifier.height(RetomeEspacamento.Grande))
-            Text(
-                text = stringResource(R.string.inicio_vazio_titulo),
-                style = RetomeTipografia.tituloTela,
-                color = cores.text,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().semantics { heading() },
-            )
-            Spacer(modifier = Modifier.height(RetomeEspacamento.Pequeno))
-            Text(
-                text = stringResource(R.string.inicio_vazio_corpo),
-                style = RetomeTipografia.corpo,
-                color = cores.textMuted,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Spacer(modifier = Modifier.height(RetomeEspacamento.Grande))
-            RetomeBotaoPrimario(
-                texto = stringResource(R.string.adicionar_passatempo_titulo),
-                onClick = onAdicionarPassatempo,
-            )
-            Spacer(modifier = Modifier.height(RetomeEspacamento.Grande))
+            val alturaMinima = maxHeight
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = alturaMinima)
+                        .padding(vertical = RetomeEspacamento.Grande),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                CacoIlustracao(tamanho = 128.dp)
+                Spacer(modifier = Modifier.height(RetomeEspacamento.Grande))
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Pequeno),
+                ) {
+                    Text(
+                        text = stringResource(R.string.inicio_vazio_titulo),
+                        style = RetomeTipografia.tituloTela,
+                        color = cores.text,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().semantics { heading() },
+                    )
+                    Text(
+                        text = stringResource(R.string.inicio_vazio_corpo),
+                        style = RetomeTipografia.corpo,
+                        color = cores.textMuted,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.widthIn(max = 320.dp),
+                    )
+                }
+                Spacer(modifier = Modifier.height(RetomeEspacamento.Grande))
+                RetomeBotaoPrimario(
+                    texto = stringResource(R.string.adicionar_passatempo_titulo),
+                    onClick = onAdicionarPassatempo,
+                )
+            }
         }
-        Box(modifier = Modifier.padding(horizontal = margem).padding(bottom = RetomeEspacamento.ExtraGrande)) {
-            CartaoAgrupado(
-                onAbrirHistorico = onAbrirHistorico,
-                onAbrirConfiguracoes = onAbrirConfiguracoes,
-            )
-        }
+        CartaoAgrupado(
+            onAbrirHistorico = onAbrirHistorico,
+            onAbrirConfiguracoes = onAbrirConfiguracoes,
+        )
     }
 }
 
@@ -321,8 +337,8 @@ private fun ConteudoLista(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = margem)
-                .padding(bottom = RetomeEspacamento.ExtraGrande),
-        verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Medio),
+                .padding(top = RetomeEspacamento.Pequeno, bottom = RetomeEspacamento.ExtraGrande),
+        verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.ExtraGrande),
     ) {
         if (bloqueio != null) {
             PainelBloqueioAcessoUso(
@@ -330,20 +346,19 @@ private fun ConteudoLista(
                 onConcederAcesso = onConcederAcesso,
                 onEntenderPermissoes = onEntenderPermissoes,
             )
-            Spacer(modifier = Modifier.height(RetomeEspacamento.Xs))
         } else if (!estado.permissoes.notificacoesConcedidas) {
             AvisoNotificacoes(onAtivar = onAtivarNotificacoes)
-            Spacer(modifier = Modifier.height(RetomeEspacamento.Xs))
         }
-        RetomeRotuloSecao(texto = stringResource(R.string.inicio_passatempos_rotulo))
-        estado.itens.forEach { item ->
-            CartaoPassatempoInicio(
-                item = item,
-                bloqueio = bloqueio,
-                onTocar = { onTocarCartao(item) },
-            )
+        Column(verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Medio)) {
+            RetomeRotuloSecao(texto = stringResource(R.string.inicio_passatempos_rotulo))
+            estado.itens.forEach { item ->
+                CartaoPassatempoInicio(
+                    item = item,
+                    bloqueio = bloqueio,
+                    onTocar = { onTocarCartao(item) },
+                )
+            }
         }
-        Spacer(modifier = Modifier.height(RetomeEspacamento.Pequeno))
         CartaoAgrupado(
             onAbrirHistorico = onAbrirHistorico,
             onAbrirConfiguracoes = onAbrirConfiguracoes,
@@ -378,28 +393,36 @@ private fun PainelBloqueioAcessoUso(
                 .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Medio),
     ) {
-        ChipBloqueio(
-            texto = textoChip,
-            icone = iconeChip,
-            fundo = fundoChip,
-            conteudo = corChip,
-        )
-        Text(
-            text = stringResource(R.string.inicio_bloqueio_corpo),
-            style = RetomeTipografia.corpoSecundario,
-            color = cores.text,
-        )
-        RetomeBotaoPrimario(
-            texto = stringResource(R.string.inicio_conceder_acesso),
-            onClick = onConcederAcesso,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        RetomeBotaoTexto(
-            texto = stringResource(R.string.inicio_entender_permissoes),
-            onClick = onEntenderPermissoes,
-            alinhamento = Alignment.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Medio)) {
+            ChipBloqueio(
+                texto = textoChip,
+                icone = iconeChip,
+                fundo = fundoChip,
+                conteudo = corChip,
+            )
+            Text(
+                text = stringResource(R.string.inicio_bloqueio_corpo),
+                style = RetomeTipografia.corpoSecundario,
+                color = cores.textMuted,
+            )
+        }
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(top = RetomeEspacamento.Xs),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Xs),
+        ) {
+            RetomeBotaoPrimario(
+                texto = stringResource(R.string.inicio_conceder_acesso),
+                onClick = onConcederAcesso,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            RetomeBotaoTexto(
+                texto = stringResource(R.string.inicio_entender_permissoes),
+                onClick = onEntenderPermissoes,
+                alinhamento = Alignment.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 

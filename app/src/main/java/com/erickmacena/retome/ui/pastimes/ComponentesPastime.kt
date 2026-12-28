@@ -40,7 +40,7 @@ import com.erickmacena.retome.ui.theme.RetomeRaios
 import com.erickmacena.retome.ui.theme.RetomeTheme
 import com.erickmacena.retome.ui.theme.RetomeTipografia
 
-private const val FATOR_ICONE_GENERICO = 0.6f
+private const val FATOR_ICONE_GENERICO = 0.5f
 
 @Composable
 fun RetomeIconeApp(
@@ -49,7 +49,7 @@ fun RetomeIconeApp(
     tamanho: Dp = 40.dp,
 ) {
     val cores = RetomeTheme.cores
-    val forma = RoundedCornerShape(10.dp)
+    val forma = RoundedCornerShape(8.dp)
     when (icone) {
         is PastimeIcon.IconeDoApp ->
             Image(
@@ -83,12 +83,13 @@ fun RetomeIconeApp(
 fun IdentificacaoPastime(
     item: ItemPastime,
     modifier: Modifier = Modifier,
+    alinhamentoIcone: Alignment.Vertical = Alignment.CenterVertically,
 ) {
     val cores = RetomeTheme.cores
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(RetomeEspacamento.Medio),
-        verticalAlignment = Alignment.Top,
+        verticalAlignment = alinhamentoIcone,
     ) {
         RetomeIconeApp(icone = item.icone)
         Column(
@@ -240,9 +241,17 @@ fun CartaoGerenciamentoPassatempo(
                 .background(cores.surface)
                 .border(RetomeDimensoes.BordaFina, cores.border, forma)
                 .padding(RetomeEspacamento.Grande),
-        verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Xs),
+        verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Pequeno),
     ) {
-        IdentificacaoPastime(item = item)
+        IdentificacaoPastime(
+            item = item,
+            alinhamentoIcone =
+                if (item.problema != null) {
+                    Alignment.Top
+                } else {
+                    Alignment.CenterVertically
+                },
+        )
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(RetomeEspacamento.Pequeno, Alignment.End),

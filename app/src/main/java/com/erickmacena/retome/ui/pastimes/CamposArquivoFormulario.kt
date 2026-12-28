@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -171,27 +172,32 @@ internal fun BarraAcoesFormulario(
     onSalvar: () -> Unit,
 ) {
     val cores = RetomeTheme.cores
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(cores.bg)
-                .padding(horizontal = margem)
-                .padding(top = RetomeEspacamento.Pequeno, bottom = RetomeEspacamento.ExtraGrande),
-        horizontalArrangement = Arrangement.spacedBy(RetomeEspacamento.Medio),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RetomeBotaoSecundario(
-            texto = stringResource(R.string.acao_cancelar),
-            onClick = onCancelar,
-            modifier = Modifier.weight(1f).heightIn(min = RetomeDimensoes.AlturaBotao),
+    Column(modifier = Modifier.fillMaxWidth().background(cores.bg)) {
+        HorizontalDivider(
+            thickness = RetomeDimensoes.BordaFina,
+            color = cores.border,
         )
-        RetomeBotaoPrimario(
-            texto = stringResource(R.string.acao_salvar),
-            onClick = onSalvar,
-            enabled = habilitarSalvar,
-            modifier = Modifier.weight(1f),
-        )
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = margem)
+                    .padding(vertical = RetomeEspacamento.Grande),
+            horizontalArrangement = Arrangement.spacedBy(RetomeEspacamento.Medio),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            RetomeBotaoSecundario(
+                texto = stringResource(R.string.acao_cancelar),
+                onClick = onCancelar,
+                modifier = Modifier.weight(1f).heightIn(min = RetomeDimensoes.AlturaBotao),
+            )
+            RetomeBotaoPrimario(
+                texto = stringResource(R.string.acao_salvar),
+                onClick = onSalvar,
+                enabled = habilitarSalvar,
+                modifier = Modifier.weight(1f),
+            )
+        }
     }
 }
 

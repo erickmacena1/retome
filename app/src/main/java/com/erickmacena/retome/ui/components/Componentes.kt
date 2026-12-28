@@ -189,7 +189,8 @@ fun RetomeBotaoTexto(
                     indication = null,
                     role = Role.Button,
                     onClick = onClick,
-                ).then(if (descricao != null) Modifier.semantics { contentDescription = descricao } else Modifier),
+                ).then(if (descricao != null) Modifier.semantics { contentDescription = descricao } else Modifier)
+                .padding(horizontal = RetomeEspacamento.Medio),
         contentAlignment = alinhamento,
     ) {
         Text(

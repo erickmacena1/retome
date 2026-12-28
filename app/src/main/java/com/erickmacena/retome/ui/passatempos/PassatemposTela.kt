@@ -1,5 +1,6 @@
 package com.erickmacena.retome.ui.passatempos
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,6 +34,7 @@ import com.erickmacena.retome.ui.components.RetomeTopAppBar
 import com.erickmacena.retome.ui.components.TipoMensagem
 import com.erickmacena.retome.ui.pastimes.CartaoGerenciamentoPassatempo
 import com.erickmacena.retome.ui.pastimes.ItemPastime
+import com.erickmacena.retome.ui.theme.RetomeDimensoes
 import com.erickmacena.retome.ui.theme.RetomeEspacamento
 import com.erickmacena.retome.ui.theme.RetomeTheme
 import com.erickmacena.retome.ui.theme.RetomeTipografia
@@ -222,18 +225,24 @@ private fun RodapeAdicionar(
     margem: androidx.compose.ui.unit.Dp,
     onAdicionar: () -> Unit,
 ) {
-    Box(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(
-                    horizontal = margem,
-                ).padding(top = RetomeEspacamento.Pequeno, bottom = RetomeEspacamento.ExtraGrande),
-    ) {
-        RetomeBotaoPrimario(
-            texto = stringResource(R.string.adicionar_passatempo_titulo),
-            onClick = onAdicionar,
-            modifier = Modifier.fillMaxWidth(),
+    val cores = RetomeTheme.cores
+    Column(modifier = Modifier.fillMaxWidth().background(cores.bg)) {
+        HorizontalDivider(
+            thickness = RetomeDimensoes.BordaFina,
+            color = cores.border,
         )
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = margem)
+                    .padding(vertical = RetomeEspacamento.Grande),
+        ) {
+            RetomeBotaoPrimario(
+                texto = stringResource(R.string.adicionar_passatempo_titulo),
+                onClick = onAdicionar,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }

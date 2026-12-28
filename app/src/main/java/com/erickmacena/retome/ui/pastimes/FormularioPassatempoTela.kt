@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -203,7 +205,7 @@ private fun ConteudoFormulario(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = margem)
-                    .padding(top = RetomeEspacamento.Pequeno, bottom = RetomeEspacamento.ExtraGrande),
+                    .padding(top = RetomeEspacamento.Medio, bottom = RetomeEspacamento.ExtraGrande),
             verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.ExtraGrande),
         ) {
             SecaoAplicativo(app = estado.app, onSelecionarApp = onSelecionarApp)
@@ -326,12 +328,14 @@ private fun SecaoNome(
     estado: FormularioUiState,
     onNomeChange: (String) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Pequeno)) {
+    Column {
         RotuloSecaoFormulario(
             titulo = stringResource(R.string.secao_nome),
             etiqueta = stringResource(R.string.etiqueta_opcional),
         )
+        Spacer(modifier = Modifier.height(RetomeEspacamento.Pequeno))
         CampoNome(texto = estado.nome.texto, onTextoChange = onNomeChange)
+        Spacer(modifier = Modifier.height(RetomeEspacamento.Xs))
         ApoioNome(nome = estado.nome.texto)
     }
 }
