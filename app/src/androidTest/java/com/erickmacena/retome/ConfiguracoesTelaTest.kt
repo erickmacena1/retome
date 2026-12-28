@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
@@ -96,9 +97,17 @@ class ConfiguracoesTelaTest {
         regra
             .onNodeWithText("Sem esta permissão, a sessão não pode ser iniciada.")
             .assertIsDisplayed()
-        regra.onNodeWithText("Conceder").assertIsDisplayed().performClick()
-        regra.onNodeWithText("Ativar").assertIsDisplayed().performClick()
-        regra.onNodeWithText("Entender as permissões").performClick()
+        regra
+            .onNodeWithText("Conceder")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
+        regra
+            .onNodeWithText("Ativar")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
+        regra.onNodeWithText("Entender as permissões").performScrollTo().performClick()
         assertEquals(1, acessos)
         assertEquals(1, notificacoes)
         assertEquals(1, entendimentos)
@@ -124,8 +133,8 @@ class ConfiguracoesTelaTest {
         regra
             .onNodeWithText("Você pode continuar, mas não verá o tempo decorrido nem os avisos.")
             .assertIsDisplayed()
-        regra.onNodeWithText("Conceder").assertIsDisplayed()
-        regra.onNodeWithText("Ativar").assertIsDisplayed()
+        regra.onNodeWithText("Conceder").performScrollTo().assertIsDisplayed()
+        regra.onNodeWithText("Ativar").performScrollTo().assertIsDisplayed()
     }
 
     @Test

@@ -59,6 +59,25 @@
     <string name="inicio_configuracoes_titulo">Configurações</string>
     <string name="inicio_configuracoes_subtitulo">Blocos, CSV e permissões</string>
     <string name="historico_titulo">Histórico</string>
+    <string name="historico_exportar">Exportar</string>
+    <string name="historico_exportar_chooser">Exportar sessoes.csv</string>
+    <string name="historico_carregando">Carregando sessões...</string>
+    <string name="historico_vazio_titulo">Nenhuma sessão registrada ainda</string>
+    <string name="historico_vazio_corpo">Quando você iniciar um passatempo pelo Retome, suas sessões aparecem aqui.</string>
+    <string name="historico_ir_inicio">Ir para o Início</string>
+    <string name="historico_erro_titulo">Não foi possível ler o arquivo de sessões</string>
+    <string name="historico_erro_corpo">Não conseguimos abrir o sessoes.csv na pasta atual. Verifique se o arquivo existe ou escolha outra pasta.</string>
+    <string name="historico_abrir_configuracoes">Abrir Configurações</string>
+    <string name="historico_periodo_dia">Dia</string>
+    <string name="historico_periodo_semana">Semana</string>
+    <string name="historico_periodo_mes">Mês</string>
+    <string name="historico_por_passatempo">Por passatempo</string>
+    <string name="historico_sessoes">Sessões</string>
+    <string name="historico_periodo_sem_sessoes">Nenhuma sessão neste período.</string>
+    <string name="historico_linhas_invalidas_titulo">Algumas linhas foram ignoradas</string>
+    <string name="historico_linhas_invalidas_corpo">O sessoes.csv tem linhas inválidas ou com menos de 1 minuto que não aparecem no histórico.</string>
+    <string name="historico_exportar_erro_titulo">Não foi possível exportar o sessoes.csv</string>
+    <string name="historico_exportar_erro_corpo">Tente novamente.</string>
     <string name="passatempos_titulo">Passatempos</string>
     <string name="adicionar_passatempo_titulo">Adicionar passatempo</string>
     <string name="editar_passatempo_titulo">Editar passatempo</string>
@@ -153,4 +172,9 @@
     <string name="escolher_app_erro_titulo">Não foi possível listar os apps</string>
     <string name="escolher_app_erro_corpo">Não conseguimos ler os apps instalados. Tente novamente.</string>
     <string name="escolher_app_selecionado">Selecionado</string>
+
+    <plurals name="historico_quantidade_sessoes">
+        <item quantity="one">%d sessão</item>
+        <item quantity="other">%d sessões</item>
+    </plurals>
 </resources>

@@ -31,7 +31,7 @@ import com.erickmacena.retome.ui.RetomeDependencias
 import com.erickmacena.retome.ui.boasvindas.BoasVindasRoute
 import com.erickmacena.retome.ui.configuracoes.ConfiguracoesRoute
 import com.erickmacena.retome.ui.configuracoes.PastaCsvViewModel
-import com.erickmacena.retome.ui.inicio.HistoricoEstruturalTela
+import com.erickmacena.retome.ui.historico.DestinoHistorico
 import com.erickmacena.retome.ui.pastimes.ModoFormulario
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -81,7 +81,7 @@ private fun NavGraphBuilder.destinos(
     destinoInicio(navController, gerenciadorPermissoes, dependencias)
     destinoConfiguracoes(navController, repositorio, gerenciadorPermissoes, escopo, preferenciasIniciais, dependencias)
     composable(Rotas.HISTORICO) {
-        HistoricoEstruturalTela(onVoltar = { navController.popBackStack() })
+        DestinoHistorico(navController = navController, dependencias = dependencias)
     }
     destinoPassatempos(navController, dependencias)
     destinoFormularios(navController, dependencias)
