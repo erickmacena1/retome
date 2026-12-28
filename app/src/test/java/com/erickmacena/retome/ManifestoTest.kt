@@ -17,6 +17,8 @@ class ManifestoTest {
                 .toList()
         assertTrue(permissoes.contains("android.permission.POST_NOTIFICATIONS"))
         assertTrue(permissoes.contains("android.permission.PACKAGE_USAGE_STATS"))
+        assertTrue(permissoes.contains("android.permission.FOREGROUND_SERVICE"))
+        assertTrue(permissoes.contains("android.permission.FOREGROUND_SERVICE_SPECIAL_USE"))
         assertFalse(manifesto.contains("android.permission.INTERNET"))
         assertFalse(manifesto.contains("android.permission.QUERY_ALL_PACKAGES"))
         assertFalse(manifesto.contains("BIND_ACCESSIBILITY_SERVICE"))
@@ -53,6 +55,14 @@ class ManifestoTest {
         assertTrue(manifesto.contains("android:label=\"@string/app_name\""))
         assertTrue(manifesto.contains("android:name=\".MainActivity\""))
         assertTrue(manifesto.contains("android:exported=\"true\""))
+    }
+
+    @Test
+    fun `declara servico de sessao restrito em primeiro plano`() {
+        assertTrue(manifesto.contains("android:name=\".platform.sessao.ServicoSessao\""))
+        assertTrue(manifesto.contains("android:exported=\"false\""))
+        assertTrue(manifesto.contains("android:foregroundServiceType=\"specialUse\""))
+        assertTrue(manifesto.contains("android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"))
     }
 
     @Test
