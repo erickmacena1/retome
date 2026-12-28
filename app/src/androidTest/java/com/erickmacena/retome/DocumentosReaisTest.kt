@@ -1,14 +1,16 @@
 package com.erickmacena.retome
 
 import android.app.Activity
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.graphics.Rect
-import android.media.MediaScannerConnection
 import android.net.Uri
+import android.os.Environment
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.provider.DocumentsContract
+import android.provider.MediaStore
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.ManagedActivityResultLauncher
@@ -41,8 +43,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 
 @RunWith(AndroidJUnit4::class)
@@ -57,13 +57,33 @@ class DocumentosReaisTest {
     private val pacoteSemSuporte = "com.erickmacena.retome.fixture.semsuporte"
     private val autoridadePadrao = "$pacotePadrao.resultado"
     private val nomeArquivoSintetico = "Meu livro.epub"
-    private val caminhoArquivoSintetico = "/sdcard/Download/$nomeArquivoSintetico"
     private val tempoLimiteSeletorMs = 30_000L
+    private var arquivoCriado: Uri? = null
 
     @After
     fun limpar() {
         executarShell("input keyevent KEYCODE_HOME")
-        executarShell("rm -f '$caminhoArquivoSintetico'")
+        arquivoCriado?.let { contexto.contentResolver.delete(it, null, null) }
+        arquivoCriado = null
+    }
+
+    private fun criarArquivoSintetico(): Uri {
+        val valores =
+            ContentValues().apply {
+                put(MediaStore.Downloads.DISPLAY_NAME, nomeArquivoSintetico)
+                put(MediaStore.Downloads.MIME_TYPE, "application/epub+zip")
+                put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                put(MediaStore.Downloads.IS_PENDING, 1)
+            }
+        val uri = contexto.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, valores)
+        assertNotNull("Deveria criar o arquivo sintetico no Download", uri)
+        contexto.contentResolver.openOutputStream(uri!!)?.use {
+            it.write("conteudo sintetico".toByteArray())
+        }
+        valores.clear()
+        valores.put(MediaStore.Downloads.IS_PENDING, 0)
+        contexto.contentResolver.update(uri, valores, null, null)
+        return uri
     }
 
     private fun executarShellSaida(comando: String): String {
@@ -97,14 +117,7 @@ class DocumentosReaisTest {
     }
 
     private fun abrirSeletorDeArquivo(): Uri {
-        executarShell("mkdir -p /sdcard/Download && printf 'conteudo sintetico' > '$caminhoArquivoSintetico'")
-        val indexado = CountDownLatch(1)
-        MediaScannerConnection.scanFile(
-            contexto,
-            arrayOf(caminhoArquivoSintetico),
-            arrayOf("application/epub+zip"),
-        ) { _, _ -> indexado.countDown() }
-        indexado.await(10, TimeUnit.SECONDS)
+        arquivoCriado = criarArquivoSintetico()
         val uriInicial =
             DocumentsContract.buildDocumentUri(
                 "com.android.externalstorage.documents",
