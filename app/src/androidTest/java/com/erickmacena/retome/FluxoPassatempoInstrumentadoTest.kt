@@ -27,8 +27,15 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.erickmacena.retome.data.pastime.EstadoPassatempos
 import com.erickmacena.retome.data.pastime.GerenciadorPastimes
 import com.erickmacena.retome.data.preferencias.Preferencias
+import com.erickmacena.retome.data.sessao.ResultadoEscritaSessao
+import com.erickmacena.retome.data.sessao.ResultadoLeituraSessoes
+import com.erickmacena.retome.data.sessao.ResultadoOperacaoPasta
+import com.erickmacena.retome.data.sessao.SessaoRepository
 import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
 import com.erickmacena.retome.domain.permissoes.StatusPermissao
+import com.erickmacena.retome.domain.sessao.Sessao
+import com.erickmacena.retome.platform.exportacao.ExportadorCsv
+import com.erickmacena.retome.platform.exportacao.ResultadoExportacaoCsv
 import com.erickmacena.retome.platform.files.AndroidAppFileAcceptanceChecker
 import com.erickmacena.retome.platform.files.AndroidFileAvailabilityChecker
 import com.erickmacena.retome.platform.files.AndroidFileMetadataReader
@@ -52,6 +59,23 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
+
+private class SessaoRepositorySemOperacoes : SessaoRepository {
+    override suspend fun lerSessoes(): ResultadoLeituraSessoes = ResultadoLeituraSessoes.Sucesso(emptyList(), 0)
+
+    override suspend fun registrarSessao(sessao: Sessao): ResultadoEscritaSessao = ResultadoEscritaSessao.ERRO
+
+    override suspend fun selecionarPasta(uriDestino: String): ResultadoOperacaoPasta = ResultadoOperacaoPasta.ERRO
+
+    override suspend fun substituirPasta(uriDestino: String): ResultadoOperacaoPasta = ResultadoOperacaoPasta.ERRO
+
+    override suspend fun copiarCsvAtualPara(destino: File): Boolean = false
+}
+
+private class ExportadorCsvSemOperacoes : ExportadorCsv {
+    override suspend fun prepararCompartilhamento(): ResultadoExportacaoCsv = ResultadoExportacaoCsv.Erro
+}
 
 @RunWith(AndroidJUnit4::class)
 class FluxoPassatempoInstrumentadoTest {
@@ -180,6 +204,9 @@ class FluxoPassatempoInstrumentadoTest {
                 metadataReader = AndroidFileMetadataReader(contexto),
                 mimeResolver = FileMimeResolver(),
                 acceptanceChecker = acceptance,
+                sessaoRepository = SessaoRepositorySemOperacoes(),
+                exportadorCsv = ExportadorCsvSemOperacoes(),
+                rotuloPastaCsv = { uri -> uri?.let { "Pasta sintetica" } },
             )
         return Ambiente(prefs, permissoes, repo, filePerms, deps)
     }

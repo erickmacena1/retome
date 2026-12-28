@@ -1,5 +1,6 @@
 package com.erickmacena.retome.ui.navigation
 
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -10,6 +11,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -22,9 +26,11 @@ import com.erickmacena.retome.data.permissoes.GerenciadorPermissoes
 import com.erickmacena.retome.data.preferencias.Preferencias
 import com.erickmacena.retome.data.preferencias.PreferenciasRepository
 import com.erickmacena.retome.domain.pastime.PastimeId
+import com.erickmacena.retome.platform.files.ContratoEscolherPasta
 import com.erickmacena.retome.ui.RetomeDependencias
 import com.erickmacena.retome.ui.boasvindas.BoasVindasRoute
 import com.erickmacena.retome.ui.configuracoes.ConfiguracoesRoute
+import com.erickmacena.retome.ui.configuracoes.PastaCsvViewModel
 import com.erickmacena.retome.ui.inicio.HistoricoEstruturalTela
 import com.erickmacena.retome.ui.pastimes.ModoFormulario
 import kotlinx.coroutines.CoroutineScope
@@ -73,7 +79,7 @@ private fun NavGraphBuilder.destinos(
 ) {
     destinoBoasVindas(navController, gerenciadorPermissoes, repositorio, escopo)
     destinoInicio(navController, gerenciadorPermissoes, dependencias)
-    destinoConfiguracoes(navController, repositorio, gerenciadorPermissoes, escopo, preferenciasIniciais)
+    destinoConfiguracoes(navController, repositorio, gerenciadorPermissoes, escopo, preferenciasIniciais, dependencias)
     composable(Rotas.HISTORICO) {
         HistoricoEstruturalTela(onVoltar = { navController.popBackStack() })
     }
@@ -186,6 +192,7 @@ private fun NavGraphBuilder.destinoConfiguracoes(
     gerenciadorPermissoes: GerenciadorPermissoes,
     escopo: CoroutineScope,
     preferenciasIniciais: Preferencias,
+    dependencias: RetomeDependencias,
 ) {
     composable(Rotas.CONFIGURACOES) {
         DestinoConfiguracoes(
@@ -194,6 +201,7 @@ private fun NavGraphBuilder.destinoConfiguracoes(
             gerenciadorPermissoes = gerenciadorPermissoes,
             escopo = escopo,
             preferenciasIniciais = preferenciasIniciais,
+            dependencias = dependencias,
         )
     }
 }
@@ -231,6 +239,7 @@ private fun DestinoConfiguracoes(
     gerenciadorPermissoes: GerenciadorPermissoes,
     escopo: CoroutineScope,
     preferenciasIniciais: Preferencias,
+    dependencias: RetomeDependencias,
 ) {
     val prefsConfig by
         repositorio.preferencias.collectAsStateWithLifecycle(
@@ -240,6 +249,24 @@ private fun DestinoConfiguracoes(
     LaunchedEffect(prefsConfig.intervaloMinutos) {
         intervaloExibido = prefsConfig.intervaloMinutos
     }
+    val pastaViewModel: PastaCsvViewModel =
+        viewModel(
+            factory =
+                viewModelFactory {
+                    initializer {
+                        PastaCsvViewModel(
+                            preferenciasRepository = repositorio,
+                            repositorio = dependencias.sessaoRepository,
+                            rotuloPasta = dependencias.rotuloPastaCsv,
+                        )
+                    }
+                },
+        )
+    val estadoPasta by pastaViewModel.estado.collectAsStateWithLifecycle()
+    val launcherPasta =
+        rememberLauncherForActivityResult(ContratoEscolherPasta()) { uri ->
+            pastaViewModel.aoSelecionarPasta(uri)
+        }
     ConfiguracoesRoute(
         intervaloMinutos = intervaloExibido,
         gerenciadorPermissoes = gerenciadorPermissoes,
@@ -253,5 +280,9 @@ private fun DestinoConfiguracoes(
             ) { launchSingleTop = true }
         },
         onVoltar = { navController.popBackStack() },
+        estadoPasta = estadoPasta,
+        onEscolherPasta = { launcherPasta.launch(Unit) },
+        onCancelarConflito = pastaViewModel::cancelarConflito,
+        onSubstituirPasta = pastaViewModel::confirmarSubstituicao,
     )
 }

@@ -8,6 +8,15 @@ import com.erickmacena.retome.data.pastime.PastimeMigration
 import com.erickmacena.retome.data.pastime.PastimeRepository
 import com.erickmacena.retome.data.preferencias.PreferenciasRepository
 import com.erickmacena.retome.data.preferencias.dataStorePreferencias
+import com.erickmacena.retome.data.sessao.AndroidPermissaoPastaCsv
+import com.erickmacena.retome.data.sessao.AndroidRotuloPastaCsv
+import com.erickmacena.retome.data.sessao.ArmazenamentoInternoCsv
+import com.erickmacena.retome.data.sessao.ArmazenamentoSafCsv
+import com.erickmacena.retome.data.sessao.CsvSessaoRepository
+import com.erickmacena.retome.data.sessao.SessaoRepository
+import com.erickmacena.retome.domain.sessao.CsvSessoes
+import com.erickmacena.retome.platform.exportacao.ExportadorCsv
+import com.erickmacena.retome.platform.exportacao.ExportadorCsvAndroid
 import com.erickmacena.retome.platform.files.AndroidAppFileAcceptanceChecker
 import com.erickmacena.retome.platform.files.AndroidFileAvailabilityChecker
 import com.erickmacena.retome.platform.files.AndroidFileMetadataReader
@@ -24,6 +33,7 @@ import com.erickmacena.retome.platform.pacote.AppAvailabilityChecker
 import com.erickmacena.retome.platform.pacote.AvaliadorDisponibilidade
 import com.erickmacena.retome.platform.pacote.InstalledAppCatalog
 import com.erickmacena.retome.platform.pacote.PastimeIconProvider
+import java.io.File
 
 class RetomeDependencias(
     val pastimeRepository: PastimeRepository,
@@ -36,6 +46,9 @@ class RetomeDependencias(
     val metadataReader: FileMetadataReader,
     val mimeResolver: FileMimeResolver,
     val acceptanceChecker: AppFileAcceptanceChecker,
+    val sessaoRepository: SessaoRepository,
+    val exportadorCsv: ExportadorCsv,
+    val rotuloPastaCsv: (String?) -> String?,
     val aoAbrir: suspend (PreferenciasRepository) -> Unit = {},
 ) {
     companion object {
@@ -54,6 +67,15 @@ class RetomeDependencias(
             val iconProvider = AndroidPastimeIconProvider(app)
             val avaliador = AvaliadorDisponibilidade(appAvailability, fileAvailability, acceptance)
             val gerenciador = GerenciadorPastimes(pastimeRepository, permissoesArquivo, preferenciasRepository)
+            val armazenamentoInterno = ArmazenamentoInternoCsv(File(app.filesDir, CsvSessoes.NOME_ARQUIVO))
+            val sessaoRepository =
+                CsvSessaoRepository(
+                    armazenamentoInterno = armazenamentoInterno,
+                    abrirPasta = { uri -> ArmazenamentoSafCsv(app, android.net.Uri.parse(uri)) },
+                    preferenciasRepository = preferenciasRepository,
+                    permissoesPasta = AndroidPermissaoPastaCsv(app),
+                )
+            val rotuloPasta = AndroidRotuloPastaCsv(app)
             val migration =
                 PastimeMigration(
                     preferenciasRepository = preferenciasRepository,
@@ -72,6 +94,9 @@ class RetomeDependencias(
                 metadataReader = AndroidFileMetadataReader(app),
                 mimeResolver = FileMimeResolver(),
                 acceptanceChecker = acceptance,
+                sessaoRepository = sessaoRepository,
+                exportadorCsv = ExportadorCsvAndroid(app, sessaoRepository),
+                rotuloPastaCsv = rotuloPasta::rotulo,
                 aoAbrir = {
                     migration.executar()
                     gerenciador.reconciliar()

@@ -195,6 +195,25 @@ fun DialogoRemoverPassatempo(
 }
 
 @Composable
+fun DialogoConflitoPasta(
+    onCancelar: () -> Unit,
+    onSubstituir: () -> Unit,
+) {
+    RetomeDialogo(
+        titulo = stringResource(R.string.dialogo_conflito_pasta_titulo),
+        corpo = stringResource(R.string.dialogo_conflito_pasta_corpo),
+        onDismissRequest = onCancelar,
+    ) {
+        RetomeBotaoTexto(texto = stringResource(R.string.acao_cancelar), onClick = onCancelar)
+        BotaoDialogo(
+            texto = stringResource(R.string.acao_substituir),
+            onClick = onSubstituir,
+            destrutivo = true,
+        )
+    }
+}
+
+@Composable
 fun DialogoDescartarAlteracoes(
     onContinuarEditando: () -> Unit,
     onDescartar: () -> Unit,

@@ -27,6 +27,14 @@
 
     <string name="configuracoes_titulo">Configurações</string>
     <string name="configuracoes_secao_sessao">SESSÃO</string>
+    <string name="configuracoes_secao_armazenamento">ARMAZENAMENTO</string>
+    <string name="configuracoes_pasta_titulo">Pasta do CSV</string>
+    <string name="configuracoes_pasta_interno">Armazenamento interno do app</string>
+    <string name="configuracoes_pasta_legenda">sessoes.csv</string>
+    <string name="configuracoes_pasta_escolher">Escolher pasta</string>
+    <string name="configuracoes_pasta_alterar">Alterar pasta</string>
+    <string name="configuracoes_pasta_erro_titulo">Não foi possível alterar a pasta do CSV</string>
+    <string name="configuracoes_pasta_erro_corpo">Não conseguimos copiar o sessoes.csv para a pasta escolhida. A pasta anterior foi mantida.</string>
     <string name="configuracoes_secao_permissoes">PERMISSÕES</string>
     <string name="configuracoes_intervalo_titulo">Intervalo dos blocos</string>
     <string name="configuracoes_intervalo_descricao">Avisos a cada bloco concluído, entre 5 e 120 minutos.</string>
@@ -135,6 +143,9 @@
     <string name="dialogo_remover_corpo">O passatempo será removido da lista. O arquivo do usuário, o CSV e o histórico de sessões não serão apagados.</string>
     <string name="dialogo_descartar_titulo">Descartar alterações?</string>
     <string name="dialogo_descartar_corpo">As alterações não salvas serão perdidas.</string>
+    <string name="dialogo_conflito_pasta_titulo">Já existe um sessoes.csv</string>
+    <string name="dialogo_conflito_pasta_corpo">A pasta escolhida já contém um arquivo de sessões. Substituir o arquivo existente pelo atual?</string>
+    <string name="acao_substituir">Substituir</string>
 
     <string name="escolher_app_carregando">Carregando apps...</string>
     <string name="escolher_app_vazio_titulo">Nenhum app disponível</string>
