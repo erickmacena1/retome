@@ -60,6 +60,8 @@ class InicioTelaTest {
         onTentarNovamente: () -> Unit = {},
         onEditarPassatempo: (PastimeId) -> Unit = {},
         onIniciarSessao: (ItemPastime) -> Unit = {},
+        falhaAbertura: ItemPastime? = null,
+        onFecharFalhaAbertura: () -> Unit = {},
     ) {
         regra.setContent {
             RetomeTheme {
@@ -75,6 +77,8 @@ class InicioTelaTest {
                     onTentarNovamente = onTentarNovamente,
                     onEditarPassatempo = onEditarPassatempo,
                     onIniciarSessao = onIniciarSessao,
+                    falhaAbertura = falhaAbertura,
+                    onFecharFalhaAbertura = onFecharFalhaAbertura,
                 )
             }
         }
@@ -190,6 +194,34 @@ class InicioTelaTest {
             .assertIsDisplayed()
         regra.onNodeWithText("Ativar").assertIsDisplayed().performClick()
         assertEquals(1, ativacoes)
+    }
+
+    @Test
+    fun falhaDeAberturaExibeDialogoComCancelarEEditar() {
+        var fechados = 0
+        var idEditado: PastimeId? = null
+        val item = item(nomeExibido = "Meu livro")
+        definirTela(
+            InicioUiState.Conteudo(
+                listOf(item),
+                EstadoPermissoes(
+                    acessoUso = StatusPermissao.CONCEDIDA,
+                    notificacoes = StatusPermissao.CONCEDIDA,
+                ),
+            ),
+            onEditarPassatempo = { idEditado = it },
+            falhaAbertura = item,
+            onFecharFalhaAbertura = { fechados++ },
+        )
+        regra.onNodeWithText("Não foi possível abrir o passatempo").assertIsDisplayed()
+        regra
+            .onNodeWithText(
+                "O app ou o arquivo não pôde ser aberto. Verifique o passatempo ou tente novamente.",
+            ).assertIsDisplayed()
+        regra.onNode(hasText("Cancelar") and hasAnyAncestor(isDialog())).performClick()
+        assertEquals(1, fechados)
+        regra.onNode(hasText("Editar") and hasAnyAncestor(isDialog())).performClick()
+        assertEquals("00000000-0000-4000-8000-000000000010", idEditado?.valor)
     }
 
     @Test

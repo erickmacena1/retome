@@ -36,8 +36,8 @@ fun RetomeApp(
 ) {
     val contexto = LocalContext.current.applicationContext
     val dependencias =
-        remember(contexto, preferenciasRepository) {
-            RetomeDependencias.android(contexto, preferenciasRepository)
+        remember(contexto, preferenciasRepository, gerenciadorPermissoes) {
+            RetomeDependencias.android(contexto, preferenciasRepository, gerenciadorPermissoes)
         }
     RetomeApp(
         preferenciasRepository = preferenciasRepository,

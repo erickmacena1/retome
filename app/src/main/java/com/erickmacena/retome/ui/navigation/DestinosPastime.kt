@@ -42,6 +42,7 @@ internal fun fabricaInicio(
             avaliador = dependencias.avaliador,
             iconeProvider = dependencias.iconProvider,
             catalogo = dependencias.catalogo,
+            startSessionForPastime = dependencias.startSessionForPastime,
         )
     }
 }
@@ -96,6 +97,7 @@ internal fun DestinoInicio(
     val viewModel: InicioViewModel =
         viewModel(factory = fabricaInicio(dependencias, gerenciadorPermissoes))
     val estado by viewModel.estado.collectAsStateWithLifecycle()
+    val falhaAbertura by viewModel.falhaAbertura.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.aoRetomar() }
     val launcherNotificacoes =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { concedida ->
@@ -137,6 +139,9 @@ internal fun DestinoInicio(
         onEditarPassatempo = { id ->
             navController.navigate(Rotas.editarPassatempo(id)) { launchSingleTop = true }
         },
+        onIniciarSessao = viewModel::iniciarSessao,
+        falhaAbertura = falhaAbertura,
+        onFecharFalhaAbertura = viewModel::fecharFalhaAbertura,
     )
 }
 

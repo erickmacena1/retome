@@ -6,6 +6,8 @@ import com.erickmacena.retome.data.pastime.EstadoPassatempos
 import com.erickmacena.retome.data.pastime.PastimeRepository
 import com.erickmacena.retome.data.pastime.sincronizarRotulosDisponiveis
 import com.erickmacena.retome.data.permissoes.GerenciadorPermissoes
+import com.erickmacena.retome.data.sessao.ResultadoInicioSessao
+import com.erickmacena.retome.data.sessao.StartSessionForPastime
 import com.erickmacena.retome.domain.pastime.Pastime
 import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
 import com.erickmacena.retome.platform.pacote.AvaliadorDisponibilidade
@@ -36,12 +38,17 @@ class InicioViewModel(
     private val avaliador: AvaliadorDisponibilidade,
     private val iconeProvider: PastimeIconProvider,
     private val catalogo: InstalledAppCatalog,
+    private val startSessionForPastime: StartSessionForPastime,
 ) : ViewModel() {
     private val _estado = MutableStateFlow<InicioUiState>(InicioUiState.Carregando)
     val estado: StateFlow<InicioUiState> = _estado.asStateFlow()
 
+    private val _falhaAbertura = MutableStateFlow<ItemPastime?>(null)
+    val falhaAbertura: StateFlow<ItemPastime?> = _falhaAbertura.asStateFlow()
+
     private var passatempos: List<Pastime>? = null
     private var coleta: Job? = null
+    private var iniciandoSessao = false
 
     init {
         iniciarLeitura()
@@ -56,6 +63,31 @@ class InicioViewModel(
     }
 
     fun atualizarPermissoes() {
+        aoRetomar()
+    }
+
+    fun iniciarSessao(item: ItemPastime) {
+        if (iniciandoSessao) return
+        iniciandoSessao = true
+        viewModelScope.launch {
+            try {
+                when (val resultado = startSessionForPastime.executar(item.pastime)) {
+                    ResultadoInicioSessao.Iniciada,
+                    ResultadoInicioSessao.SessaoJaAtiva,
+                    -> Unit
+
+                    ResultadoInicioSessao.SemAcessoUso -> aoRetomar()
+                    is ResultadoInicioSessao.Indisponivel -> aoRetomar()
+                    is ResultadoInicioSessao.FalhaAbertura -> _falhaAbertura.value = item
+                }
+            } finally {
+                iniciandoSessao = false
+            }
+        }
+    }
+
+    fun fecharFalhaAbertura() {
+        _falhaAbertura.value = null
         aoRetomar()
     }
 

@@ -27,13 +27,17 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.erickmacena.retome.data.pastime.EstadoPassatempos
 import com.erickmacena.retome.data.pastime.GerenciadorPastimes
 import com.erickmacena.retome.data.preferencias.Preferencias
+import com.erickmacena.retome.data.sessao.ControladorServicoSessao
+import com.erickmacena.retome.data.sessao.EstadoSessaoAtivaEmMemoria
 import com.erickmacena.retome.data.sessao.ResultadoEscritaSessao
 import com.erickmacena.retome.data.sessao.ResultadoLeituraSessoes
 import com.erickmacena.retome.data.sessao.ResultadoOperacaoPasta
 import com.erickmacena.retome.data.sessao.SessaoRepository
+import com.erickmacena.retome.data.sessao.StartSessionForPastime
 import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
 import com.erickmacena.retome.domain.permissoes.StatusPermissao
 import com.erickmacena.retome.domain.sessao.Sessao
+import com.erickmacena.retome.domain.sessao.SessaoEmAndamento
 import com.erickmacena.retome.platform.exportacao.ExportadorCsv
 import com.erickmacena.retome.platform.exportacao.ResultadoExportacaoCsv
 import com.erickmacena.retome.platform.files.AndroidAppFileAcceptanceChecker
@@ -43,6 +47,8 @@ import com.erickmacena.retome.platform.files.AndroidUriPermissionStore
 import com.erickmacena.retome.platform.files.ContratoAbrirDocumento
 import com.erickmacena.retome.platform.files.FileMimeResolver
 import com.erickmacena.retome.platform.files.LinkedFilePermissionManager
+import com.erickmacena.retome.platform.launch.AndroidResolvedorIntentsAbertura
+import com.erickmacena.retome.platform.launch.TargetAppLauncher
 import com.erickmacena.retome.platform.pacote.AndroidAppAvailabilityChecker
 import com.erickmacena.retome.platform.pacote.AndroidInstalledAppCatalog
 import com.erickmacena.retome.platform.pacote.AndroidPastimeIconProvider
@@ -207,6 +213,20 @@ class FluxoPassatempoInstrumentadoTest {
                 sessaoRepository = SessaoRepositorySemOperacoes(),
                 exportadorCsv = ExportadorCsvSemOperacoes(),
                 rotuloPastaCsv = { uri -> uri?.let { "Pasta sintetica" } },
+                startSessionForPastime =
+                    StartSessionForPastime(
+                        gerenciadorPermissoes = permissoes,
+                        avaliador = avaliador,
+                        preferenciasRepository = prefs,
+                        estadoSessao = EstadoSessaoAtivaEmMemoria(),
+                        servicoSessao =
+                            object : ControladorServicoSessao {
+                                override fun iniciar(snapshot: SessaoEmAndamento) = Unit
+
+                                override fun cancelar() = Unit
+                            },
+                        launcher = TargetAppLauncher(AndroidResolvedorIntentsAbertura(contexto)),
+                    ),
             )
         return Ambiente(prefs, permissoes, repo, filePerms, deps)
     }

@@ -46,6 +46,7 @@ import com.erickmacena.retome.domain.pastime.PastimeId
 import com.erickmacena.retome.domain.permissoes.StatusPermissao
 import com.erickmacena.retome.ui.components.CacoIlustracao
 import com.erickmacena.retome.ui.components.CacoSimbolo
+import com.erickmacena.retome.ui.components.DialogoNaoFoiPossivelAbrir
 import com.erickmacena.retome.ui.components.DialogoPassatempoIndisponivel
 import com.erickmacena.retome.ui.components.RetomeBotaoPrimario
 import com.erickmacena.retome.ui.components.RetomeBotaoTexto
@@ -76,6 +77,8 @@ fun InicioTela(
     onTentarNovamente: () -> Unit,
     onEditarPassatempo: (PastimeId) -> Unit,
     onIniciarSessao: (ItemPastime) -> Unit = {},
+    falhaAbertura: ItemPastime? = null,
+    onFecharFalhaAbertura: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var indisponivel by remember { mutableStateOf<ItemPastime?>(null) }
@@ -123,6 +126,15 @@ fun InicioTela(
                 },
             )
         }
+    }
+    falhaAbertura?.let { item ->
+        DialogoNaoFoiPossivelAbrir(
+            onCancelar = onFecharFalhaAbertura,
+            onEditar = {
+                onFecharFalhaAbertura()
+                onEditarPassatempo(item.pastime.id)
+            },
+        )
     }
 }
 
