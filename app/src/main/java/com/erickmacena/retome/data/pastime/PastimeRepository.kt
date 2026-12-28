@@ -51,6 +51,8 @@ interface PastimeRepository {
 
     suspend fun get(id: PastimeId): LeituraPastime
 
+    suspend fun listar(): EstadoPassatempos = observePastimes().first()
+
     suspend fun create(pastime: Pastime): ResultadoGravacao
 
     suspend fun update(pastime: Pastime): ResultadoGravacao

@@ -55,4 +55,91 @@
     <string name="adicionar_passatempo_titulo">Adicionar passatempo</string>
     <string name="editar_passatempo_titulo">Editar passatempo</string>
     <string name="escolher_app_titulo">Escolher app</string>
+
+    <string name="acao_editar">Editar</string>
+    <string name="acao_remover">Remover</string>
+    <string name="acao_cancelar">Cancelar</string>
+    <string name="acao_salvar">Salvar</string>
+    <string name="acao_tentar_novamente">Tentar novamente</string>
+    <string name="acao_ativar">Ativar</string>
+    <string name="acao_continuar_editando">Continuar editando</string>
+    <string name="acao_descartar">Descartar</string>
+    <string name="editar_passatempos">Editar passatempos</string>
+
+    <string name="inicio_passatempos_rotulo">PASSATEMPOS</string>
+    <string name="inicio_vazio_titulo">Nenhum passatempo ainda</string>
+    <string name="inicio_vazio_corpo">Adicione um passatempo para iniciar uma sessão em dois toques.</string>
+    <string name="inicio_carregando">Carregando passatempos...</string>
+    <string name="inicio_erro_titulo">Não foi possível ler seus passatempos</string>
+    <string name="inicio_erro_corpo">Não conseguimos abrir as configurações dos passatempos. Tente novamente.</string>
+    <string name="inicio_bloqueio_pendente">Acesso ao uso pendente</string>
+    <string name="inicio_bloqueio_negado">Acesso ao uso negado</string>
+    <string name="inicio_bloqueio_corpo">Conceda o Acesso ao uso para iniciar a sessão. O Retome usa essa permissão para encerrar a sessão automaticamente quando você sai do passatempo.</string>
+    <string name="inicio_conceder_acesso">Conceder acesso</string>
+    <string name="inicio_entender_permissoes">Entender as permissões</string>
+    <string name="inicio_aviso_notificacoes">Notificações desativadas. O tempo decorrido e os avisos de bloco não serão exibidos.</string>
+
+    <string name="motivo_app_indisponivel">App indisponível</string>
+    <string name="motivo_arquivo_indisponivel">Arquivo indisponível</string>
+    <string name="motivo_tipo_nao_aceito">Tipo não aceito</string>
+    <string name="cartao_iniciar_desc">Iniciar sessão de %1$s</string>
+    <string name="cartao_indisponivel_desc">%1$s, indisponível: %2$s</string>
+    <string name="cartao_problema_acao">Toque para saber mais</string>
+    <string name="cartao_bloqueado_desc">%1$s, indisponível: %2$s</string>
+    <string name="editar_pastime_desc">Editar %1$s</string>
+    <string name="remover_pastime_desc">Remover %1$s</string>
+
+    <string name="passatempos_vazio_titulo">Nenhum passatempo configurado</string>
+    <string name="passatempos_vazio_corpo">Adicione um passatempo para começar.</string>
+    <string name="passatempos_carregando">Carregando passatempos...</string>
+    <string name="passatempos_remocao_erro">Não foi possível remover o passatempo. Tente novamente.</string>
+
+    <string name="secao_aplicativo">Aplicativo</string>
+    <string name="etiqueta_obrigatorio">OBRIGATÓRIO</string>
+    <string name="etiqueta_opcional">OPCIONAL</string>
+    <string name="form_app_apoio">Escolha um app para continuar.</string>
+    <string name="app_indisponivel_titulo">App indisponível</string>
+    <string name="app_indisponivel_corpo">O app deste passatempo não está instalado, está desativado ou não pode ser aberto. Escolha outro app ou remova o passatempo.</string>
+    <string name="secao_nome">Nome</string>
+    <string name="nome_apoio">Se ficar em branco, mostramos o nome do app.</string>
+    <string name="nome_contador">%1$d/40</string>
+    <string name="secao_arquivo">Arquivo vinculado</string>
+    <string name="arquivo_nenhum">Nenhum arquivo vinculado</string>
+    <string name="acao_escolher_arquivo">Escolher arquivo</string>
+    <string name="acao_trocar_arquivo">Trocar</string>
+    <string name="acao_desvincular_arquivo">Desvincular</string>
+    <string name="trocar_arquivo_desc">Trocar arquivo %1$s</string>
+    <string name="desvincular_arquivo_desc">Desvincular arquivo %1$s</string>
+    <string name="erro_tipo_nao_aceito_titulo">Tipo de arquivo não aceito</string>
+    <string name="erro_tipo_nao_aceito_corpo">O app escolhido não abre este tipo de arquivo. Troque o arquivo ou desvincule para salvar.</string>
+    <string name="aviso_tipo_desconhecido_titulo">Tipo de arquivo desconhecido</string>
+    <string name="aviso_tipo_desconhecido_corpo">Não foi possível identificar o tipo deste arquivo. Você pode salvar, mas o app escolhido pode não abri-lo.</string>
+    <string name="erro_sem_permissao_titulo">Sem permissão para o arquivo</string>
+    <string name="erro_sem_permissao_corpo">Não foi possível manter o acesso a este arquivo. Escolha outro arquivo.</string>
+    <string name="erro_arquivo_indisponivel_titulo">Arquivo indisponível</string>
+    <string name="erro_arquivo_indisponivel_corpo">O arquivo vinculado foi movido, apagado ou está sem permissão de leitura. Troque o arquivo ou desvincule.</string>
+    <string name="form_remover_passatempo">Remover passatempo</string>
+    <string name="form_salvar_erro_titulo">Não foi possível salvar o passatempo</string>
+    <string name="form_salvar_erro_corpo">As alterações não foram aplicadas. Tente novamente.</string>
+    <string name="form_remover_erro_titulo">Não foi possível remover o passatempo</string>
+    <string name="form_remover_erro_corpo">Tente novamente.</string>
+    <string name="form_carregando">Carregando passatempo...</string>
+
+    <string name="dialogo_indisponivel_titulo">Passatempo indisponível</string>
+    <string name="dialogo_indisponivel_app">O app deste passatempo não está instalado, está desativado ou não pode ser aberto.</string>
+    <string name="dialogo_indisponivel_arquivo">O arquivo vinculado foi movido, apagado ou está sem permissão de leitura.</string>
+    <string name="dialogo_indisponivel_tipo">O app escolhido não aceita o tipo deste arquivo.</string>
+    <string name="dialogo_abrir_falha_titulo">Não foi possível abrir o passatempo</string>
+    <string name="dialogo_abrir_falha_corpo">O app ou o arquivo não pôde ser aberto. Verifique o passatempo ou tente novamente.</string>
+    <string name="dialogo_remover_titulo">Remover passatempo?</string>
+    <string name="dialogo_remover_corpo">O passatempo será removido da lista. O arquivo do usuário, o CSV e o histórico de sessões não serão apagados.</string>
+    <string name="dialogo_descartar_titulo">Descartar alterações?</string>
+    <string name="dialogo_descartar_corpo">As alterações não salvas serão perdidas.</string>
+
+    <string name="escolher_app_carregando">Carregando apps...</string>
+    <string name="escolher_app_vazio_titulo">Nenhum app disponível</string>
+    <string name="escolher_app_vazio_corpo">Não encontramos apps que possam ser abertos pelo Retome.</string>
+    <string name="escolher_app_erro_titulo">Não foi possível listar os apps</string>
+    <string name="escolher_app_erro_corpo">Não conseguimos ler os apps instalados. Tente novamente.</string>
+    <string name="escolher_app_selecionado">Selecionado</string>
 </resources>

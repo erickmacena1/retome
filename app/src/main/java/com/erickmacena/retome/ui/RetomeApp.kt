@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -33,10 +34,31 @@ fun RetomeApp(
     preferenciasRepository: PreferenciasRepository,
     gerenciadorPermissoes: GerenciadorPermissoes,
 ) {
+    val contexto = LocalContext.current.applicationContext
+    val dependencias =
+        remember(contexto, preferenciasRepository) {
+            RetomeDependencias.android(contexto, preferenciasRepository)
+        }
+    RetomeApp(
+        preferenciasRepository = preferenciasRepository,
+        gerenciadorPermissoes = gerenciadorPermissoes,
+        dependencias = dependencias,
+    )
+}
+
+@Composable
+fun RetomeApp(
+    preferenciasRepository: PreferenciasRepository,
+    gerenciadorPermissoes: GerenciadorPermissoes,
+    dependencias: RetomeDependencias,
+) {
     RetomeTheme {
         val cores = RetomeTheme.cores
         val preferencias by
             preferenciasRepository.preferencias.collectAsStateWithLifecycle(initialValue = null)
+        LaunchedEffect(dependencias) {
+            dependencias.aoAbrir(preferenciasRepository)
+        }
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = cores.bg,
@@ -48,6 +70,7 @@ fun RetomeApp(
                     preferenciasRepository = preferenciasRepository,
                     gerenciadorPermissoes = gerenciadorPermissoes,
                     preferenciasIniciais = atuais,
+                    dependencias = dependencias,
                 )
             } else {
                 Box(modifier = Modifier.fillMaxSize())
