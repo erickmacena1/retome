@@ -2,13 +2,14 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Etapa 05 concluída; pronto para iniciar a Etapa 06
-- **Próximo passo:** iniciar a Etapa 06 (marco 01) em sessão nova com `docs/prompts/etapa-06.md`, na branch `etapa-06` criada a partir de `ciclo-01`
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Etapa 06 executada; Marco 01 aguardando validação humana
+- **Próximo passo:** validar o Marco 01 em aparelho Samsung real com ReadEra e arquivos sintéticos (`docs/testes/marco-01.md`, commit `132a394`); após “aprovado”, integrar o PR e iniciar a Etapa 07 em sessão nova
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Executar as Etapas 06–08 do Ciclo 01 a partir do CSV, pasta configurável, Histórico e exportação atuais (Etapas 01–05 concluídas).
+- Validar o Marco 01 (Etapa 06) no aparelho real; o PR da branch `etapa-06` aguarda aprovação humana antes de integrar.
+- Executar as Etapas 07–08 do Ciclo 01 após a validação do Marco 01 (Etapas 01–06 executadas).
 - `docs/testes/regressao.md` será criado no primeiro fechamento; a partir dele, mantê-lo como referência de regressão.
 
 ## Decisões vigentes
@@ -23,7 +24,9 @@
 - Plano do ciclo: Etapas 02–08 e Marcos 01 (Etapa 06) e 02 (Etapa 08), substituindo as Etapas 02–06 da v1 não executadas — `docs/06-plano-de-etapas.md` v1.1, `docs/testes/marco-01.md`, `docs/testes/marco-02.md`.
 - Fluxo GitHub: `main` e `ciclo-01` publicadas e protegidas pelos rulesets `main-protegida` e `ciclos-protegidos`; `main` sem commits de merge; PRs das etapas vão para `ciclo-01` — `README.md`, `.github/`.
 - Privacidade: apenas metadados de sessão e configuração local dos passatempos; nunca conteúdo de arquivos/livros; dados 100% sintéticos — `AGENTS.md`, `docs/01-especificacao.md` v1.3.
-- ReadEra é apenas app de teste da v1, não padrão do produto; validar manualmente EPUB/MOBI/PDF — `docs/01-especificacao.md` v1.3.
+- Sessão ativa via `StartSessionForPastime`, serviço em primeiro plano `specialUse` (`FOREGROUND_SERVICE`/`FOREGROUND_SERVICE_SPECIAL_USE`), snapshot de pacote/rótulo/nome/intervalo no início e apenas uma sessão por vez; notificações em três canais (persistente silenciosa e imediata sem botões, eventos com som padrão e inicial com som/vibração leve) — `docs/02-interfaces.md` v1.2, `docs/03-arquitetura.md` v1.3, `docs/01-especificacao.md` v1.3.
+- Monitoramento por `UsageStatsManager`/`UsageEvents` e `AppOpsManager` + `ACTION_SCREEN_OFF`: encerra ao sair/trocar de app ou desligar a tela, revogação do Acesso ao uso usa o último instante válido, sessões < 60 s são descartadas e ≥ 60 s gravam no CSV sem URI/arquivo/`PastimeId`; falha de escrita guarda pendência mínima em `filesDir/session-store` para a Etapa 07 — `docs/03-arquitetura.md` v1.3, `docs/05-qualidade-e-testes.md` v1.3.
+- Etapa 06 sem novas dependências; `ReadEra` é apenas app de teste da v1, não padrão do produto; validar manualmente EPUB/MOBI/PDF — `docs/01-especificacao.md` v1.3.
 
 ## Tabela de validações
 

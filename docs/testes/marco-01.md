@@ -59,4 +59,4 @@
 
 | Execução | Commit/build testado | Resultado | Achados |
 |---|---|---|---|
-| 1 | [preencher] | [ ] aprovado [ ] reprovado | [achados] |
+| 1 | Etapa 06 — commit `132a394` (build debug `1.0`, branch `etapa-06`) | [ ] aprovado [ ] reprovado | [achados] |
