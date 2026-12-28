@@ -169,11 +169,14 @@ fun RetomeBotaoTexto(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     alinhamento: Alignment = Alignment.CenterStart,
+    cor: Color? = null,
+    descricao: String? = null,
 ) {
     val cores = RetomeTheme.cores
     val forma = RoundedCornerShape(RetomeRaios.Botao)
     val fonte = remember { MutableInteractionSource() }
     val focado by fonte.collectIsFocusedAsState()
+    val corTexto = cor ?: cores.accent
     Box(
         modifier =
             modifier
@@ -186,14 +189,47 @@ fun RetomeBotaoTexto(
                     indication = null,
                     role = Role.Button,
                     onClick = onClick,
-                ),
+                ).then(if (descricao != null) Modifier.semantics { contentDescription = descricao } else Modifier),
         contentAlignment = alinhamento,
     ) {
         Text(
             text = texto,
             style = RetomeTipografia.botao,
-            color = cores.accent,
+            color = corTexto,
             textAlign = if (alinhamento == Alignment.Center) TextAlign.Center else TextAlign.Start,
+        )
+    }
+}
+
+@Composable
+fun RetomeBotaoDestrutivo(
+    texto: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val cores = RetomeTheme.cores
+    val forma = RoundedCornerShape(RetomeRaios.Botao)
+    val fonte = remember { MutableInteractionSource() }
+    val focado by fonte.collectIsFocusedAsState()
+    Button(
+        onClick = onClick,
+        shape = forma,
+        interactionSource = fonte,
+        colors =
+            ButtonDefaults.buttonColors(
+                containerColor = cores.danger,
+                contentColor = cores.onDanger,
+            ),
+        contentPadding = PaddingValues(horizontal = RetomeEspacamento.Grande),
+        modifier =
+            modifier
+                .heightIn(min = RetomeDimensoes.ToqueMinimo)
+                .then(if (focado) Modifier.border(RetomeDimensoes.BordaFoco, cores.accent, forma) else Modifier),
+    ) {
+        Text(
+            text = texto,
+            style = RetomeTipografia.botao,
+            textAlign = TextAlign.Center,
         )
     }
 }

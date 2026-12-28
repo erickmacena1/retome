@@ -1,6 +1,5 @@
 package com.erickmacena.retome.ui.navigation
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -10,7 +9,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
@@ -20,15 +18,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.erickmacena.retome.R
 import com.erickmacena.retome.data.permissoes.GerenciadorPermissoes
 import com.erickmacena.retome.data.preferencias.Preferencias
 import com.erickmacena.retome.data.preferencias.PreferenciasRepository
+import com.erickmacena.retome.domain.pastime.PastimeId
+import com.erickmacena.retome.ui.RetomeDependencias
 import com.erickmacena.retome.ui.boasvindas.BoasVindasRoute
 import com.erickmacena.retome.ui.configuracoes.ConfiguracoesRoute
 import com.erickmacena.retome.ui.inicio.HistoricoEstruturalTela
-import com.erickmacena.retome.ui.inicio.InicioTela
-import com.erickmacena.retome.ui.inicio.TelaReservada
+import com.erickmacena.retome.ui.pastimes.ModoFormulario
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -37,6 +35,7 @@ internal fun RetomeNavHost(
     preferenciasRepository: PreferenciasRepository,
     gerenciadorPermissoes: GerenciadorPermissoes,
     preferenciasIniciais: Preferencias,
+    dependencias: RetomeDependencias,
 ) {
     val navController = rememberNavController()
     val escopo = rememberCoroutineScope()
@@ -53,40 +52,106 @@ internal fun RetomeNavHost(
         startDestination = rotaInicial,
         modifier = Modifier.fillMaxSize(),
     ) {
-        destinoBoasVindas(navController, gerenciadorPermissoes, preferenciasRepository, escopo)
-        composable(Rotas.INICIO) {
-            DestinoInicio(navController)
-        }
-        destinoConfiguracoes(
+        destinos(
             navController = navController,
-            repositorio = preferenciasRepository,
             gerenciadorPermissoes = gerenciadorPermissoes,
+            repositorio = preferenciasRepository,
             escopo = escopo,
             preferenciasIniciais = preferenciasIniciais,
+            dependencias = dependencias,
         )
-        composable(Rotas.HISTORICO) {
-            HistoricoEstruturalTela(onVoltar = { navController.popBackStack() })
-        }
-        composable(Rotas.PASSATEMPOS) {
-            DestinoReservado(navController, R.string.passatempos_titulo)
-        }
-        composable(Rotas.ADICIONAR_PASSATEMPO) {
-            DestinoReservado(navController, R.string.adicionar_passatempo_titulo)
-        }
-        composable(
-            route = Rotas.EDITAR_PASSATEMPO,
-            arguments =
-                listOf(
-                    navArgument(Rotas.ARG_ID) {
-                        type = NavType.StringType
-                    },
-                ),
-        ) {
-            DestinoReservado(navController, R.string.editar_passatempo_titulo)
-        }
-        composable(Rotas.ESCOLHER_APP) {
-            DestinoReservado(navController, R.string.escolher_app_titulo)
-        }
+    }
+}
+
+private fun NavGraphBuilder.destinos(
+    navController: NavController,
+    gerenciadorPermissoes: GerenciadorPermissoes,
+    repositorio: PreferenciasRepository,
+    escopo: CoroutineScope,
+    preferenciasIniciais: Preferencias,
+    dependencias: RetomeDependencias,
+) {
+    destinoBoasVindas(navController, gerenciadorPermissoes, repositorio, escopo)
+    destinoInicio(navController, gerenciadorPermissoes, dependencias)
+    destinoConfiguracoes(navController, repositorio, gerenciadorPermissoes, escopo, preferenciasIniciais)
+    composable(Rotas.HISTORICO) {
+        HistoricoEstruturalTela(onVoltar = { navController.popBackStack() })
+    }
+    destinoPassatempos(navController, dependencias)
+    destinoFormularios(navController, dependencias)
+    destinoEscolherApp(navController, dependencias)
+}
+
+private fun NavGraphBuilder.destinoInicio(
+    navController: NavController,
+    gerenciadorPermissoes: GerenciadorPermissoes,
+    dependencias: RetomeDependencias,
+) {
+    composable(Rotas.INICIO) {
+        DestinoInicio(
+            navController = navController,
+            gerenciadorPermissoes = gerenciadorPermissoes,
+            dependencias = dependencias,
+        )
+    }
+}
+
+private fun NavGraphBuilder.destinoPassatempos(
+    navController: NavController,
+    dependencias: RetomeDependencias,
+) {
+    composable(Rotas.PASSATEMPOS) {
+        DestinoPassatempos(navController = navController, dependencias = dependencias)
+    }
+}
+
+private fun NavGraphBuilder.destinoFormularios(
+    navController: NavController,
+    dependencias: RetomeDependencias,
+) {
+    composable(Rotas.ADICIONAR_PASSATEMPO) { entrada ->
+        DestinoFormularioPassatempo(
+            navController = navController,
+            entrada = entrada,
+            modo = ModoFormulario.ADICIONAR,
+            idExistente = null,
+            dependencias = dependencias,
+        )
+    }
+    composable(
+        route = Rotas.EDITAR_PASSATEMPO,
+        arguments =
+            listOf(
+                navArgument(Rotas.ARG_ID) {
+                    type = NavType.StringType
+                },
+            ),
+    ) { entrada ->
+        DestinoFormularioPassatempo(
+            navController = navController,
+            entrada = entrada,
+            modo = ModoFormulario.EDITAR,
+            idExistente = PastimeId(entrada.arguments?.getString(Rotas.ARG_ID).orEmpty()),
+            dependencias = dependencias,
+        )
+    }
+}
+
+private fun NavGraphBuilder.destinoEscolherApp(
+    navController: NavController,
+    dependencias: RetomeDependencias,
+) {
+    composable(
+        route = Rotas.ESCOLHER_APP,
+        arguments =
+            listOf(
+                navArgument(Rotas.ARG_PACOTE) {
+                    type = NavType.StringType
+                    defaultValue = ""
+                },
+            ),
+    ) { entrada ->
+        DestinoEscolherApp(navController = navController, entrada = entrada, dependencias = dependencias)
     }
 }
 
@@ -160,18 +225,6 @@ private fun DestinoBoasVindas(
 }
 
 @Composable
-private fun DestinoInicio(navController: NavController) {
-    InicioTela(
-        onAbrirHistorico = {
-            navController.navigate(Rotas.HISTORICO) { launchSingleTop = true }
-        },
-        onAbrirConfiguracoes = {
-            navController.navigate(Rotas.CONFIGURACOES) { launchSingleTop = true }
-        },
-    )
-}
-
-@Composable
 private fun DestinoConfiguracoes(
     navController: NavController,
     repositorio: PreferenciasRepository,
@@ -199,17 +252,6 @@ private fun DestinoConfiguracoes(
                 Rotas.boasVindas(OrigemBoasVindas.CONFIGURACOES),
             ) { launchSingleTop = true }
         },
-        onVoltar = { navController.popBackStack() },
-    )
-}
-
-@Composable
-private fun DestinoReservado(
-    navController: NavController,
-    @StringRes titulo: Int,
-) {
-    TelaReservada(
-        titulo = stringResource(titulo),
         onVoltar = { navController.popBackStack() },
     )
 }
