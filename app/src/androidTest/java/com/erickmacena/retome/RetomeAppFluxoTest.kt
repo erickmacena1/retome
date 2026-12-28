@@ -74,7 +74,7 @@ class RetomeAppFluxoTest {
         regra.onNodeWithText("Entender as permissões").performScrollTo().performClick()
         regra.onNodeWithText("Concluir").assertIsDisplayed()
         regra.onNodeWithContentDescription("Voltar").performClick()
-        regra.onNodeWithText("Intervalo dos blocos").assertIsDisplayed()
+        regra.onNodeWithText("Intervalo dos blocos").performScrollTo().assertIsDisplayed()
     }
 
     @Test
