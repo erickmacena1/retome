@@ -85,7 +85,7 @@
     <string name="cartao_iniciar_desc">Iniciar sessão de %1$s</string>
     <string name="cartao_indisponivel_desc">%1$s, indisponível: %2$s</string>
     <string name="cartao_problema_acao">Toque para saber mais</string>
-    <string name="cartao_bloqueado_desc">%1$s, indisponível: Acesso ao uso %2$s</string>
+    <string name="cartao_bloqueado_desc">%1$s, indisponível: %2$s</string>
     <string name="editar_pastime_desc">Editar %1$s</string>
     <string name="remover_pastime_desc">Remover %1$s</string>
 
