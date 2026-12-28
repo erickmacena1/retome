@@ -14,6 +14,21 @@ android {
         versionName = "1.0"
     }
 
+    flavorDimensions += "variante"
+    productFlavors {
+        create("padrao") {
+            dimension = "variante"
+        }
+        create("semsuporte") {
+            dimension = "variante"
+            applicationIdSuffix = ".semsuporte"
+        }
+        create("semintent") {
+            dimension = "variante"
+            applicationIdSuffix = ".semintent"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false

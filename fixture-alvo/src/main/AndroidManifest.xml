@@ -9,12 +9,11 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
             android:name=".FixtureActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="true" />
+        <provider
+            android:name=".FixtureResultadoProvider"
+            android:authorities="${applicationId}.resultado"
+            android:exported="true" />
     </application>
 
 </manifest>

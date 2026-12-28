@@ -108,5 +108,6 @@ class PreferenciasRepositoryTest {
         assertEquals("intervalo", ChavesPreferencias.INTERVALO.name)
         assertEquals("boas-vindas", ChavesPreferencias.BOAS_VINDAS.name)
         assertEquals("pasta_csv_uri", ChavesPreferencias.PASTA_CSV_URI.name)
+        assertEquals("nome_atividade", ChavesPreferencias.NOME_ATIVIDADE.name)
     }
 }

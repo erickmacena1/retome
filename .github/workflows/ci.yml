@@ -104,4 +104,8 @@ jobs:
           profile: medium_phone
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: ./scripts/gate-completo.sh
+          script: |
+            ./scripts/android/instalar-fixture.sh padrao
+            ./scripts/android/instalar-fixture.sh semsuporte
+            ./scripts/android/instalar-fixture.sh semintent
+            ./scripts/gate-completo.sh

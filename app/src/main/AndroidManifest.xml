@@ -14,7 +14,9 @@
         </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="content" />
+            <data
+                android:mimeType="*/*"
+                android:scheme="content" />
         </intent>
     </queries>
 

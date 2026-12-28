@@ -17,12 +17,14 @@ object ChavesPreferencias {
     val INTERVALO = intPreferencesKey("intervalo")
     val BOAS_VINDAS = booleanPreferencesKey("boas-vindas")
     val PASTA_CSV_URI = stringPreferencesKey("pasta_csv_uri")
+    val NOME_ATIVIDADE = stringPreferencesKey("nome_atividade")
 }
 
 data class Preferencias(
     val intervaloMinutos: Int = RegrasIntervalo.PADRAO,
     val boasVindasConcluidas: Boolean = false,
     val pastaCsvUri: String? = null,
+    val nomeAtividade: String? = null,
 )
 
 interface PreferenciasRepository {
@@ -57,6 +59,7 @@ class DataStorePreferenciasRepository(
                         },
                     boasVindasConcluidas = prefs[ChavesPreferencias.BOAS_VINDAS] ?: false,
                     pastaCsvUri = prefs[ChavesPreferencias.PASTA_CSV_URI],
+                    nomeAtividade = prefs[ChavesPreferencias.NOME_ATIVIDADE],
                 )
             }
 
