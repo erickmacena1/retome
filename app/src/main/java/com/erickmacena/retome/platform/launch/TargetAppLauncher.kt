@@ -27,6 +27,7 @@ enum class MotivoFalhaAbertura {
     SEM_PERMISSAO,
     ARQUIVO_NAO_ENCONTRADO,
     FALHA_PROVEDOR,
+    FALHA_SERVICO,
 }
 
 sealed interface ResultadoAbertura {
