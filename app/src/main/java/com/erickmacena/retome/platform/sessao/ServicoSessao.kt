@@ -90,7 +90,10 @@ class ServicoSessao : Service() {
             )
             notificador.notificarInicial()
             registrarReceptorTela()
-            iniciarMonitoramento(snapshot)
+            val desdeMonitoramento =
+                intent?.getLongExtra(EXTRA_MONITORAMENTO_DESDE_MS, 0L)?.takeIf { it > 0L }
+                    ?: snapshot.inicio.toEpochMilli()
+            iniciarMonitoramento(snapshot, Instant.ofEpochMilli(desdeMonitoramento))
         } catch (_: RuntimeException) {
             EstadoSessaoAtivaProcesso.liberar(snapshot.inicio)
             notificador.limparSessao()
@@ -118,7 +121,7 @@ class ServicoSessao : Service() {
         val atual = EstadoSessaoAtivaProcesso.atual()
         return when {
             atual == null -> EstadoSessaoAtivaProcesso.reservar(snapshot)
-            atual.inicio == snapshot.inicio -> true
+            atual.inicio.toEpochMilli() == snapshot.inicio.toEpochMilli() -> true
             else -> false
         }
     }
@@ -145,17 +148,32 @@ class ServicoSessao : Service() {
         receptorTela = receptor
     }
 
-    private fun iniciarMonitoramento(snapshot: SessaoEmAndamento) {
+    private fun iniciarMonitoramento(
+        snapshot: SessaoEmAndamento,
+        desdeMonitoramento: Instant,
+    ) {
         jobMonitoramento =
             escopo.launch {
-                val maquina = MaquinaSessao(snapshot)
-                monitor.iniciar(snapshot.inicio)
+                val maquina = MaquinaSessao(snapshot, inicioAlcance = Instant.now())
+                monitor.iniciar(desdeMonitoramento, snapshot.targetPackage)
                 while (isActive) {
                     val agora = Instant.now()
                     val acesso = monitor.acessoUsoConcedido()
-                    val pacote = if (acesso) monitor.pacoteEmPrimeiroPlano(agora) else null
+                    val leitura =
+                        if (acesso) {
+                            monitor.ler(agora)
+                        } else {
+                            LeituraMonitoramento(pacoteEmPrimeiroPlano = null, alvoApareceu = false)
+                        }
                     val desligada = telaDesligada || !powerManager.isInteractive
-                    val resultado = maquina.tick(agora, acesso, pacote, desligada)
+                    val resultado =
+                        maquina.tick(
+                            agora = agora,
+                            acessoUsoConcedido = acesso,
+                            pacoteEmPrimeiroPlano = leitura.pacoteEmPrimeiroPlano,
+                            telaDesligada = desligada,
+                            alvoDetectado = leitura.alvoApareceu,
+                        )
                     processarEventos(resultado.eventos)
                     val encerramento = resultado.encerramento
                     if (encerramento != null) {
@@ -224,6 +242,7 @@ class ServicoSessao : Service() {
         private const val EXTRA_APP_LABEL = "app_label"
         private const val EXTRA_CUSTOM_NAME = "custom_name"
         private const val EXTRA_INTERVALO = "intervalo"
+        private const val EXTRA_MONITORAMENTO_DESDE_MS = "monitoramento_desde_ms"
 
         fun intent(
             contexto: Context,
@@ -235,6 +254,7 @@ class ServicoSessao : Service() {
                 putExtra(EXTRA_APP_LABEL, snapshot.appLabel)
                 putExtra(EXTRA_CUSTOM_NAME, snapshot.customName)
                 putExtra(EXTRA_INTERVALO, snapshot.intervaloMinutos)
+                putExtra(EXTRA_MONITORAMENTO_DESDE_MS, System.currentTimeMillis())
             }
 
         fun extrairSnapshot(intent: Intent?): SessaoEmAndamento? {

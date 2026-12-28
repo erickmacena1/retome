@@ -27,7 +27,7 @@ class EstadoSessaoAtivaEmMemoria : EstadoSessaoAtiva {
                 true
             }
 
-            atual == null || atual.inicio != inicio -> false
+            atual == null || atual.inicio.toEpochMilli() != inicio.toEpochMilli() -> false
             else -> atualRef.compareAndSet(atual, null)
         }
     }

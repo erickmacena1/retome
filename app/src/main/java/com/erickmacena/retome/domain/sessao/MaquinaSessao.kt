@@ -11,6 +11,7 @@ data class ResultadoTickSessao(
 class MaquinaSessao(
     private val snapshot: SessaoEmAndamento,
     private val tempoMaximoAlcance: Duration = Duration.ofSeconds(TEMPO_MAXIMO_ALCANCE_PADRAO_SEGUNDOS),
+    private val inicioAlcance: Instant = snapshot.inicio,
 ) {
     private var alvoAlcancado = false
     private var ultimoInstanteValido: Instant = snapshot.inicio
@@ -26,12 +27,14 @@ class MaquinaSessao(
         acessoUsoConcedido: Boolean,
         pacoteEmPrimeiroPlano: String?,
         telaDesligada: Boolean,
+        alvoDetectado: Boolean = false,
     ): ResultadoTickSessao =
         when {
             encerrada -> ResultadoTickSessao()
             !acessoUsoConcedido -> encerrar(ultimoInstanteValido, MotivoEncerramento.ACESSO_USO_REVOGADO)
             else -> {
                 ultimoInstanteValido = maxOf(ultimoInstanteValido, agora)
+                if (alvoDetectado) alvoAlcancado = true
                 tickValido(agora, pacoteEmPrimeiroPlano, telaDesligada)
             }
         }
@@ -49,7 +52,7 @@ class MaquinaSessao(
             }
 
             alvoAlcancado && pacoteEmPrimeiroPlano != null -> encerrar(agora, MotivoEncerramento.SAIU_DO_APP)
-            !alvoAlcancado && Duration.between(snapshot.inicio, agora) >= tempoMaximoAlcance ->
+            !alvoAlcancado && Duration.between(inicioAlcance, agora) >= tempoMaximoAlcance ->
                 encerrar(agora, MotivoEncerramento.ABERTURA_NAO_CONFIRMADA)
 
             else -> ResultadoTickSessao(eventos = eventosDevidos(agora))

@@ -104,6 +104,22 @@ class MaquinaSessaoTest {
     }
 
     @Test
+    fun `alvo detectado e saida entre leituras encerra ao sair`() {
+        val maquina = MaquinaSessao(snapshot())
+        val resultado =
+            maquina.tick(
+                agora = inicio.plusSeconds(30),
+                acessoUsoConcedido = true,
+                pacoteEmPrimeiroPlano = "com.android.launcher3",
+                telaDesligada = false,
+                alvoDetectado = true,
+            )
+        assertEquals(MotivoEncerramento.SAIU_DO_APP, resultado.encerramento?.motivo)
+        assertEquals(inicio.plusSeconds(30), resultado.encerramento?.fim)
+        assertEquals(30L, resultado.encerramento?.duracaoSegundos)
+    }
+
+    @Test
     fun `encerra ao bloquear a tela mesmo antes de alcancar o app`() {
         val maquina = MaquinaSessao(snapshot())
         val resultado = tick(maquina, 10, pacote = maquinaPacote, telaDesligada = true)

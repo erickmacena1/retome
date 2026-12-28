@@ -138,6 +138,27 @@ class StartSessionForPastimeTest {
         }
 
     @Test
+    fun `notificacoes negadas nao impedem o inicio da sessao`() =
+        runTest {
+            val ambiente =
+                Ambiente(
+                    permissoes =
+                        FakeGerenciadorPermissoes(
+                            EstadoPermissoes(
+                                acessoUso = StatusPermissao.CONCEDIDA,
+                                notificacoes = StatusPermissao.NEGADA,
+                            ),
+                        ),
+                )
+
+            val resultado = ambiente.casoDeUso.executar(pastime())
+
+            assertEquals(ResultadoInicioSessao.Iniciada, resultado)
+            assertTrue(ambiente.servico.snapshots.isNotEmpty())
+            assertTrue(ambiente.estado.atual() != null)
+        }
+
+    @Test
     fun `passatempo indisponivel nao inicia sessao`() =
         runTest {
             val casos =

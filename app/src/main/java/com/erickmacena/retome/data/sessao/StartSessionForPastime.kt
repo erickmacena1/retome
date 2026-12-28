@@ -12,6 +12,7 @@ import com.erickmacena.retome.platform.launch.TargetAppLauncher
 import com.erickmacena.retome.platform.pacote.AvaliadorDisponibilidade
 import com.erickmacena.retome.platform.pacote.ProblemaDisponibilidade
 import kotlinx.coroutines.flow.first
+import java.time.Instant
 
 sealed interface ResultadoInicioSessao {
     data object Iniciada : ResultadoInicioSessao
@@ -55,7 +56,7 @@ class StartSessionForPastime(
         val intervalo = preferenciasRepository.preferencias.first().intervaloMinutos
         val snapshot =
             SessaoEmAndamento(
-                inicio = relogio.agora(),
+                inicio = Instant.ofEpochMilli(relogio.agora().toEpochMilli()),
                 targetPackage = pastime.targetPackage,
                 appLabel = pastime.appLabel,
                 customName = pastime.customName?.trim()?.takeIf { it.isNotEmpty() },
