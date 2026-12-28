@@ -42,12 +42,16 @@ import com.erickmacena.retome.domain.configuracoes.RegrasIntervalo
 import com.erickmacena.retome.domain.configuracoes.ResultadoIntervalo
 import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
 import com.erickmacena.retome.domain.permissoes.StatusPermissao
+import com.erickmacena.retome.ui.components.DialogoConflitoPasta
 import com.erickmacena.retome.ui.components.RetomeBotaoIcone
+import com.erickmacena.retome.ui.components.RetomeBotaoSecundario
 import com.erickmacena.retome.ui.components.RetomeBotaoTexto
 import com.erickmacena.retome.ui.components.RetomeCartao
+import com.erickmacena.retome.ui.components.RetomeMensagemInline
 import com.erickmacena.retome.ui.components.RetomeRotuloSecao
 import com.erickmacena.retome.ui.components.RetomeTelaBase
 import com.erickmacena.retome.ui.components.RetomeTopAppBar
+import com.erickmacena.retome.ui.components.TipoMensagem
 import com.erickmacena.retome.ui.theme.RetomeDimensoes
 import com.erickmacena.retome.ui.theme.RetomeEspacamento
 import com.erickmacena.retome.ui.theme.RetomeRaios
@@ -65,6 +69,12 @@ fun ConfiguracoesTela(
     onAcaoNotificacoes: () -> Unit,
     onEntenderPermissoes: () -> Unit,
     onVoltar: () -> Unit,
+    pastaCsvRotulo: String? = null,
+    conflitoPasta: Boolean = false,
+    erroTrocaPasta: Boolean = false,
+    onEscolherPasta: () -> Unit = {},
+    onCancelarConflito: () -> Unit = {},
+    onSubstituirPasta: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val edicao = remember { EdicaoIntervalo(intervaloMinutos) }
@@ -104,6 +114,11 @@ fun ConfiguracoesTela(
                         }
                     },
                 )
+                SecaoArmazenamento(
+                    rotulo = pastaCsvRotulo,
+                    erroTroca = erroTrocaPasta,
+                    onEscolherPasta = onEscolherPasta,
+                )
                 SecaoPermissoes(
                     permissoes = permissoes,
                     onAcaoAcessoUso = onAcaoAcessoUso,
@@ -111,6 +126,63 @@ fun ConfiguracoesTela(
                     onEntenderPermissoes = onEntenderPermissoes,
                 )
             }
+        }
+    }
+    if (conflitoPasta) {
+        DialogoConflitoPasta(
+            onCancelar = onCancelarConflito,
+            onSubstituir = onSubstituirPasta,
+        )
+    }
+}
+
+@Composable
+private fun SecaoArmazenamento(
+    rotulo: String?,
+    erroTroca: Boolean,
+    onEscolherPasta: () -> Unit,
+) {
+    val cores = RetomeTheme.cores
+    Column(verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Pequeno)) {
+        RetomeRotuloSecao(texto = stringResource(R.string.configuracoes_secao_armazenamento))
+        RetomeCartao(padding = 20.dp) {
+            Column(verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Xs)) {
+                Text(
+                    text = stringResource(R.string.configuracoes_pasta_titulo),
+                    style = RetomeTipografia.tituloCartao,
+                    color = cores.text,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(
+                    text = rotulo ?: stringResource(R.string.configuracoes_pasta_interno),
+                    style = RetomeTipografia.corpo,
+                    color = cores.text,
+                )
+                Text(
+                    text = stringResource(R.string.configuracoes_pasta_legenda),
+                    style = RetomeTipografia.subtituloLista,
+                    color = cores.textMuted,
+                )
+                RetomeBotaoSecundario(
+                    texto =
+                        stringResource(
+                            if (rotulo == null) {
+                                R.string.configuracoes_pasta_escolher
+                            } else {
+                                R.string.configuracoes_pasta_alterar
+                            },
+                        ),
+                    onClick = onEscolherPasta,
+                    modifier = Modifier.padding(top = RetomeEspacamento.Pequeno),
+                )
+            }
+        }
+        if (erroTroca) {
+            RetomeMensagemInline(
+                tipo = TipoMensagem.ERRO,
+                titulo = stringResource(R.string.configuracoes_pasta_erro_titulo),
+                corpo = stringResource(R.string.configuracoes_pasta_erro_corpo),
+            )
         }
     }
 }
@@ -361,6 +433,10 @@ fun ConfiguracoesRoute(
     onSalvarIntervalo: (Int) -> Unit,
     onEntenderPermissoes: () -> Unit,
     onVoltar: () -> Unit,
+    estadoPasta: PastaCsvUiState = PastaCsvUiState(),
+    onEscolherPasta: () -> Unit = {},
+    onCancelarConflito: () -> Unit = {},
+    onSubstituirPasta: () -> Unit = {},
 ) {
     var permissoes by remember(gerenciadorPermissoes) { mutableStateOf(gerenciadorPermissoes.estadoAtual()) }
     val launcherNotificacoes =
@@ -390,5 +466,11 @@ fun ConfiguracoesRoute(
         },
         onEntenderPermissoes = onEntenderPermissoes,
         onVoltar = onVoltar,
+        pastaCsvRotulo = estadoPasta.rotulo,
+        conflitoPasta = estadoPasta.conflito,
+        erroTrocaPasta = estadoPasta.erro,
+        onEscolherPasta = onEscolherPasta,
+        onCancelarConflito = onCancelarConflito,
+        onSubstituirPasta = onSubstituirPasta,
     )
 }

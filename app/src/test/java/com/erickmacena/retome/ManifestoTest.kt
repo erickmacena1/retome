@@ -54,4 +54,19 @@ class ManifestoTest {
         assertTrue(manifesto.contains("android:name=\".MainActivity\""))
         assertTrue(manifesto.contains("android:exported=\"true\""))
     }
+
+    @Test
+    fun `declara FileProvider restrito ao cache de exportacao`() {
+        assertTrue(manifesto.contains("androidx.core.content.FileProvider"))
+        assertTrue(manifesto.contains("android:authorities=\"\${applicationId}.fileprovider\""))
+        assertTrue(manifesto.contains("android:exported=\"false\""))
+        assertTrue(manifesto.contains("android:grantUriPermissions=\"true\""))
+        assertTrue(manifesto.contains("@xml/file_paths"))
+        val caminhos = File("src/main/res/xml/file_paths.xml").readText()
+        assertTrue(caminhos.contains("<cache-path"))
+        assertTrue(caminhos.contains("path=\"exportacao/\""))
+        assertFalse(caminhos.contains("<external-path"))
+        assertFalse(caminhos.contains("<root-path"))
+        assertFalse(caminhos.contains("files-path"))
+    }
 }

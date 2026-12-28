@@ -2,13 +2,13 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Etapa 04 concluída; pronto para iniciar a Etapa 05
-- **Próximo passo:** iniciar a Etapa 05 em sessão nova com `docs/prompts/etapa-05.md`, na branch `etapa-05` criada a partir de `ciclo-01`
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Etapa 05 concluída; pronto para iniciar a Etapa 06
+- **Próximo passo:** iniciar a Etapa 06 (marco 01) em sessão nova com `docs/prompts/etapa-06.md`, na branch `etapa-06` criada a partir de `ciclo-01`
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Executar as Etapas 05–08 do Ciclo 01 a partir do domínio, persistência, migração e integrações Android atuais (Etapas 01–04 concluídas).
+- Executar as Etapas 06–08 do Ciclo 01 a partir do CSV, pasta configurável, Histórico e exportação atuais (Etapas 01–05 concluídas).
 - `docs/testes/regressao.md` será criado no primeiro fechamento; a partir dele, mantê-lo como referência de regressão.
 
 ## Decisões vigentes
@@ -17,6 +17,7 @@
 - Contrato visual v1.2 com lista de passatempos, gerenciamento, arquivo vinculado e campo “Nome” — `docs/02-interfaces.md`.
 - CSV `aplicativo,atividade,inicio,fim,duracao_segundos` inalterado e nome personalizado opcional (até 40 caracteres) — `docs/01-especificacao.md` v1.3.
 - Passatempos em chave JSON versionada no DataStore, migração idempotente por sinais de uso/configuração antiga; arquivo vinculado via SAF com permissão persistente e reconciliação de URIs; ADR 006 — `docs/03-arquitetura.md` v1.3.
+- CSV `sessoes.csv` append-only serializado com leitura tolerante (< 60 s e linhas inválidas ignoradas), pasta interna padrão ou árvore SAF com conflito “Cancelar”/“Substituir”, Histórico restrito aos períodos correntes (Dia/Semana/Mês) e exportação via cache + `FileProvider` — `docs/01-especificacao.md` v1.3, `docs/03-arquitetura.md` v1.3.
 - Dependências do ciclo: `navigation-compose 2.9.8`, `datastore-preferences 1.2.1`, `kotlinx-serialization-json 1.9.0`, `kotlinx-coroutines-test 1.9.0`; ferramentas F-01 a F-08 mantidas sem ferramenta nova — `docs/04-tecnologias.md` v1.3.
 - Gates oficiais `./scripts/gate-rapido.sh` e `./scripts/gate-completo.sh`, pre-commit, CI com checks `gate-rapido`/`gate-completo`; skills externas fixadas em `skills-externas/` — `docs/05-qualidade-e-testes.md` v1.3, `docs/04-tecnologias.md` v1.3.
 - Plano do ciclo: Etapas 02–08 e Marcos 01 (Etapa 06) e 02 (Etapa 08), substituindo as Etapas 02–06 da v1 não executadas — `docs/06-plano-de-etapas.md` v1.1, `docs/testes/marco-01.md`, `docs/testes/marco-02.md`.

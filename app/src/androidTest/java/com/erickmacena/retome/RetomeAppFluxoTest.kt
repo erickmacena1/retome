@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.Lifecycle
@@ -70,10 +71,10 @@ class RetomeAppFluxoTest {
         regra.onNodeWithText("Configurações").assertIsDisplayed().performClick()
         regra.onNodeWithText("Intervalo dos blocos").assertIsDisplayed()
 
-        regra.onNodeWithText("Entender as permissões").performClick()
+        regra.onNodeWithText("Entender as permissões").performScrollTo().performClick()
         regra.onNodeWithText("Concluir").assertIsDisplayed()
         regra.onNodeWithContentDescription("Voltar").performClick()
-        regra.onNodeWithText("Intervalo dos blocos").assertIsDisplayed()
+        regra.onNodeWithText("Intervalo dos blocos").performScrollTo().assertIsDisplayed()
     }
 
     @Test

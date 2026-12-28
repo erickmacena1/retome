@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
@@ -41,6 +42,12 @@ class ConfiguracoesTelaTest {
         onAcaoNotificacoes: () -> Unit = {},
         onEntenderPermissoes: () -> Unit = {},
         onVoltar: () -> Unit = {},
+        pastaCsvRotulo: String? = null,
+        conflitoPasta: Boolean = false,
+        erroTrocaPasta: Boolean = false,
+        onEscolherPasta: () -> Unit = {},
+        onCancelarConflito: () -> Unit = {},
+        onSubstituirPasta: () -> Unit = {},
     ) {
         regra.setContent {
             RetomeTheme {
@@ -56,6 +63,12 @@ class ConfiguracoesTelaTest {
                     onAcaoNotificacoes = onAcaoNotificacoes,
                     onEntenderPermissoes = onEntenderPermissoes,
                     onVoltar = onVoltar,
+                    pastaCsvRotulo = pastaCsvRotulo,
+                    conflitoPasta = conflitoPasta,
+                    erroTrocaPasta = erroTrocaPasta,
+                    onEscolherPasta = onEscolherPasta,
+                    onCancelarConflito = onCancelarConflito,
+                    onSubstituirPasta = onSubstituirPasta,
                 )
             }
         }
@@ -84,9 +97,17 @@ class ConfiguracoesTelaTest {
         regra
             .onNodeWithText("Sem esta permissão, a sessão não pode ser iniciada.")
             .assertIsDisplayed()
-        regra.onNodeWithText("Conceder").assertIsDisplayed().performClick()
-        regra.onNodeWithText("Ativar").assertIsDisplayed().performClick()
-        regra.onNodeWithText("Entender as permissões").performClick()
+        regra
+            .onNodeWithText("Conceder")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
+        regra
+            .onNodeWithText("Ativar")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
+        regra.onNodeWithText("Entender as permissões").performScrollTo().performClick()
         assertEquals(1, acessos)
         assertEquals(1, notificacoes)
         assertEquals(1, entendimentos)
@@ -112,8 +133,8 @@ class ConfiguracoesTelaTest {
         regra
             .onNodeWithText("Você pode continuar, mas não verá o tempo decorrido nem os avisos.")
             .assertIsDisplayed()
-        regra.onNodeWithText("Conceder").assertIsDisplayed()
-        regra.onNodeWithText("Ativar").assertIsDisplayed()
+        regra.onNodeWithText("Conceder").performScrollTo().assertIsDisplayed()
+        regra.onNodeWithText("Ativar").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -177,5 +198,72 @@ class ConfiguracoesTelaTest {
         definirTela(intervaloInicial = 120)
         regra.onNodeWithContentDescription("Diminuir intervalo").assertIsEnabled()
         regra.onNodeWithContentDescription("Aumentar intervalo").assertIsNotEnabled()
+    }
+
+    @Test
+    fun exibeSecaoPastaCsvNoArmazenamentoInterno() {
+        var escolhas = 0
+        definirTela(onEscolherPasta = { escolhas++ })
+
+        regra.onNodeWithText("ARMAZENAMENTO").assertIsDisplayed()
+        regra.onNodeWithText("Pasta do CSV").assertIsDisplayed()
+        regra.onNodeWithText("Armazenamento interno do app").assertIsDisplayed()
+        regra.onNodeWithText("sessoes.csv").assertIsDisplayed()
+        regra.onNodeWithText("Escolher pasta").assertIsDisplayed().performClick()
+        assertEquals(1, escolhas)
+        regra.onNodeWithText("Alterar pasta").assertDoesNotExist()
+    }
+
+    @Test
+    fun pastaSelecionadaMostraRotuloEAlterarPasta() {
+        var escolhas = 0
+        definirTela(
+            pastaCsvRotulo = "Downloads/Retome",
+            onEscolherPasta = { escolhas++ },
+        )
+
+        regra.onNodeWithText("Downloads/Retome").assertIsDisplayed()
+        regra.onNodeWithText("Armazenamento interno do app").assertDoesNotExist()
+        regra.onNodeWithText("Alterar pasta").assertIsDisplayed().performClick()
+        regra.onNodeWithText("Escolher pasta").assertDoesNotExist()
+        assertEquals(1, escolhas)
+    }
+
+    @Test
+    fun conflitoDePastaMostraDialogoComCancelarESubstituir() {
+        var cancelamentos = 0
+        var substituicoes = 0
+        definirTela(
+            pastaCsvRotulo = "Downloads/Retome",
+            conflitoPasta = true,
+            onCancelarConflito = { cancelamentos++ },
+            onSubstituirPasta = { substituicoes++ },
+        )
+
+        regra.onNodeWithText("Já existe um sessoes.csv").assertIsDisplayed()
+        regra
+            .onNodeWithText(
+                "A pasta escolhida já contém um arquivo de sessões. Substituir o arquivo existente pelo atual?",
+            ).assertIsDisplayed()
+        regra.onNodeWithText("Mesclar").assertDoesNotExist()
+        regra.onNodeWithText("Cancelar").assertIsDisplayed().performClick()
+        regra.onNodeWithText("Substituir").assertIsDisplayed().performClick()
+        assertEquals(1, cancelamentos)
+        assertEquals(1, substituicoes)
+    }
+
+    @Test
+    fun erroAoTrocarPastaExibeErroInlineEMantemPastaAnterior() {
+        definirTela(
+            pastaCsvRotulo = "Downloads/Retome",
+            erroTrocaPasta = true,
+        )
+
+        regra.onNodeWithText("Downloads/Retome").assertIsDisplayed()
+        regra.onNodeWithText("Não foi possível alterar a pasta do CSV").assertIsDisplayed()
+        regra
+            .onNodeWithText(
+                "Não conseguimos copiar o sessoes.csv para a pasta escolhida. A pasta anterior foi mantida.",
+            ).assertIsDisplayed()
     }
 }

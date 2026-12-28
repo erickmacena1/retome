@@ -289,6 +289,10 @@ fun RetomeTopAppBar(
     titulo: String,
     onVoltar: () -> Unit,
     modifier: Modifier = Modifier,
+    acaoTexto: String? = null,
+    @DrawableRes acaoIcone: Int? = null,
+    acaoHabilitada: Boolean = true,
+    onAcao: (() -> Unit)? = null,
 ) {
     val cores = RetomeTheme.cores
     val voltar = stringResource(R.string.acao_voltar)
@@ -305,12 +309,26 @@ fun RetomeTopAppBar(
             descricao = voltar,
             onClick = onVoltar,
         )
-        Box(modifier = Modifier.padding(start = RetomeEspacamento.Xs)) {
+        Row(
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .padding(start = RetomeEspacamento.Xs, end = RetomeEspacamento.Xs),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
                 text = titulo,
                 style = RetomeTipografia.tituloTela,
                 color = cores.text,
                 modifier = Modifier.semantics { heading() },
+            )
+        }
+        if (acaoTexto != null && onAcao != null) {
+            RetomeAcaoTopAppBar(
+                texto = acaoTexto,
+                icone = acaoIcone,
+                habilitada = acaoHabilitada,
+                onClick = onAcao,
             )
         }
     }
