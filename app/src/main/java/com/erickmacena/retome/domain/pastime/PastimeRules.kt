@@ -20,7 +20,7 @@ sealed interface ResultadoNome {
 }
 
 object PastimeRules {
-    const val LIMITE_NOME = 40
+    const val LIMITE_NOME = 60
 
     fun normalizarNome(texto: String): String = texto.trim()
 

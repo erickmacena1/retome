@@ -376,7 +376,7 @@ class FluxoPassatempoInstrumentadoTest {
         regra.waitUntil(15_000) {
             regra.onAllNodesWithText(nomeArquivo).fetchSemanticsNodes().isNotEmpty()
         }
-        regra.onNodeWithText("15/40").assertIsDisplayed()
+        regra.onNodeWithText("15/60").assertIsDisplayed()
         regra.onNodeWithText("Salvar").performClick()
 
         regra.waitUntil(10_000) {
@@ -408,7 +408,7 @@ class FluxoPassatempoInstrumentadoTest {
         regra.waitUntil(15_000) {
             regra.onAllNodesWithText(nomeExercicio).fetchSemanticsNodes().isNotEmpty()
         }
-        regra.onNodeWithText("13/40").assertIsDisplayed()
+        regra.onNodeWithText("13/60").assertIsDisplayed()
         regra.onNodeWithText("Salvar").performClick()
         regra.waitUntil(10_000) {
             regra.onAllNodesWithContentDescription("Editar Meu exercicio").fetchSemanticsNodes().isNotEmpty()
@@ -430,7 +430,7 @@ class FluxoPassatempoInstrumentadoTest {
         regra.waitUntil(5_000) {
             regra.onAllNodesWithText("Nenhum arquivo vinculado").fetchSemanticsNodes().isNotEmpty()
         }
-        regra.onNodeWithText("0/40").assertIsDisplayed()
+        regra.onNodeWithText("0/60").assertIsDisplayed()
         regra.onNodeWithText("Salvar").performClick()
         regra.waitUntil(10_000) {
             regra.onAllNodesWithContentDescription("Editar App de teste").fetchSemanticsNodes().isNotEmpty()
@@ -483,7 +483,7 @@ class FluxoPassatempoInstrumentadoTest {
         )
         regra.waitForIdle()
         regra.onNodeWithText("Nenhum arquivo vinculado").assertIsDisplayed()
-        regra.onNodeWithText("0/40").assertIsDisplayed()
+        regra.onNodeWithText("0/60").assertIsDisplayed()
         assertTrue((ambiente.repo.estado as EstadoPassatempos.Carregado).passatempos.isEmpty())
     }
 }

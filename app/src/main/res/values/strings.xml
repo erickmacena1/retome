@@ -129,7 +129,7 @@
     <string name="app_indisponivel_corpo">O app deste passatempo não está instalado, está desativado ou não pode ser aberto. Escolha outro app ou remova o passatempo.</string>
     <string name="secao_nome">Nome</string>
     <string name="nome_apoio">Se ficar em branco, mostramos o nome do app.</string>
-    <string name="nome_contador">%1$d/40</string>
+    <string name="nome_contador">%1$d/60</string>
     <string name="secao_arquivo">Arquivo vinculado</string>
     <string name="arquivo_nenhum">Nenhum arquivo vinculado</string>
     <string name="acao_escolher_arquivo">Escolher arquivo</string>

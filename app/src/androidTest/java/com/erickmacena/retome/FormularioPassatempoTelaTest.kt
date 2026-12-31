@@ -104,7 +104,7 @@ class FormularioPassatempoTelaTest {
         regra.onNodeWithText("Nome").assertIsDisplayed()
         regra.onAllNodesWithText("OPCIONAL").assertCountEquals(2)
         regra.onNodeWithText("Se ficar em branco, mostramos o nome do app.").assertIsDisplayed()
-        regra.onNodeWithText("0/40").assertIsDisplayed()
+        regra.onNodeWithText("0/60").assertIsDisplayed()
         regra.onNodeWithText("Nenhum arquivo vinculado").performScrollTo().assertIsDisplayed()
         regra.onNodeWithText("Escolher arquivo").performScrollTo().performClick()
         regra.onNodeWithText("Cancelar").assertIsDisplayed()
@@ -112,6 +112,18 @@ class FormularioPassatempoTelaTest {
         regra.onNodeWithText("Remover passatempo").assertDoesNotExist()
         assertEquals(1, escolhasApp)
         assertEquals(1, escolhasArquivo)
+    }
+
+    @Test
+    fun contadorExibeLimiteDeSessentaCaracteres() {
+        definirTela(
+            FormularioUiState(
+                modo = ModoFormulario.ADICIONAR,
+                app = app,
+                nome = NameFieldState(texto = "a".repeat(60)),
+            ),
+        )
+        regra.onNodeWithText("60/60").assertIsDisplayed()
     }
 
     @Test
@@ -131,7 +143,7 @@ class FormularioPassatempoTelaTest {
             onDesvincularArquivo = { desvinculos++ },
         )
         regra.onNodeWithContentDescription("App de teste").assertIsDisplayed()
-        regra.onNodeWithText("9/40").assertIsDisplayed()
+        regra.onNodeWithText("9/60").assertIsDisplayed()
         regra.onNodeWithText("Meu livro.epub").assertIsDisplayed()
         regra.onNodeWithContentDescription("Trocar arquivo Meu livro.epub").performClick()
         regra.onNodeWithContentDescription("Desvincular arquivo Meu livro.epub").performClick()
