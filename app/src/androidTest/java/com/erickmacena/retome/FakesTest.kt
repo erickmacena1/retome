@@ -3,6 +3,7 @@ package com.erickmacena.retome
 import com.erickmacena.retome.data.permissoes.GerenciadorPermissoes
 import com.erickmacena.retome.data.preferencias.Preferencias
 import com.erickmacena.retome.data.preferencias.PreferenciasRepository
+import com.erickmacena.retome.domain.configuracoes.Aparencia
 import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,6 +29,10 @@ internal class FakePreferenciasRepository(
 
     override suspend fun definirPastaCsvUri(uri: String?) {
         estado.value = estado.value.copy(pastaCsvUri = uri)
+    }
+
+    override suspend fun definirAparencia(aparencia: Aparencia) {
+        estado.value = estado.value.copy(aparencia = aparencia)
     }
 }
 

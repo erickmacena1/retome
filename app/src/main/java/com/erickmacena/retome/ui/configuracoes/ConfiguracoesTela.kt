@@ -3,7 +3,6 @@ package com.erickmacena.retome.ui.configuracoes
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,6 +37,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.erickmacena.retome.R
 import com.erickmacena.retome.data.permissoes.GerenciadorPermissoes
+import com.erickmacena.retome.domain.configuracoes.Aparencia
 import com.erickmacena.retome.domain.configuracoes.RegrasIntervalo
 import com.erickmacena.retome.domain.configuracoes.ResultadoIntervalo
 import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
@@ -69,6 +69,8 @@ fun ConfiguracoesTela(
     onAcaoNotificacoes: () -> Unit,
     onEntenderPermissoes: () -> Unit,
     onVoltar: () -> Unit,
+    aparencia: Aparencia = Aparencia.PADRAO,
+    onSelecionarAparencia: (Aparencia) -> Unit = {},
     pastaCsvRotulo: String? = null,
     conflitoPasta: Boolean = false,
     erroTrocaPasta: Boolean = false,
@@ -114,6 +116,7 @@ fun ConfiguracoesTela(
                         }
                     },
                 )
+                SecaoAparencia(aparencia, onSelecionarAparencia)
                 SecaoArmazenamento(
                     rotulo = pastaCsvRotulo,
                     erroTroca = erroTrocaPasta,
@@ -433,6 +436,8 @@ fun ConfiguracoesRoute(
     onSalvarIntervalo: (Int) -> Unit,
     onEntenderPermissoes: () -> Unit,
     onVoltar: () -> Unit,
+    aparencia: Aparencia = Aparencia.PADRAO,
+    onSelecionarAparencia: (Aparencia) -> Unit = {},
     estadoPasta: PastaCsvUiState = PastaCsvUiState(),
     onEscolherPasta: () -> Unit = {},
     onCancelarConflito: () -> Unit = {},
@@ -466,6 +471,8 @@ fun ConfiguracoesRoute(
         },
         onEntenderPermissoes = onEntenderPermissoes,
         onVoltar = onVoltar,
+        aparencia = aparencia,
+        onSelecionarAparencia = onSelecionarAparencia,
         pastaCsvRotulo = estadoPasta.rotulo,
         conflitoPasta = estadoPasta.conflito,
         erroTrocaPasta = estadoPasta.erro,

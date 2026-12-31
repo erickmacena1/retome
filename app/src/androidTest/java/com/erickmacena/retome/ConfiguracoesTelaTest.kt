@@ -11,6 +11,8 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -21,6 +23,7 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import com.erickmacena.retome.domain.configuracoes.Aparencia
 import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
 import com.erickmacena.retome.domain.permissoes.StatusPermissao
 import com.erickmacena.retome.ui.configuracoes.ConfiguracoesTela
@@ -48,10 +51,13 @@ class ConfiguracoesTelaTest {
         onEscolherPasta: () -> Unit = {},
         onCancelarConflito: () -> Unit = {},
         onSubstituirPasta: () -> Unit = {},
+        aparenciaInicial: Aparencia = Aparencia.SISTEMA,
+        aparenciasSelecionadas: MutableList<Aparencia> = mutableListOf(),
     ) {
         regra.setContent {
             RetomeTheme {
                 var intervalo by remember { mutableStateOf(intervaloInicial) }
+                var aparencia by remember { mutableStateOf(aparenciaInicial) }
                 ConfiguracoesTela(
                     intervaloMinutos = intervalo,
                     permissoes = permissoes,
@@ -63,6 +69,11 @@ class ConfiguracoesTelaTest {
                     onAcaoNotificacoes = onAcaoNotificacoes,
                     onEntenderPermissoes = onEntenderPermissoes,
                     onVoltar = onVoltar,
+                    aparencia = aparencia,
+                    onSelecionarAparencia = { valor ->
+                        aparencia = valor
+                        aparenciasSelecionadas.add(valor)
+                    },
                     pastaCsvRotulo = pastaCsvRotulo,
                     conflitoPasta = conflitoPasta,
                     erroTrocaPasta = erroTrocaPasta,
@@ -111,11 +122,35 @@ class ConfiguracoesTelaTest {
         assertEquals(1, acessos)
         assertEquals(1, notificacoes)
         assertEquals(1, entendimentos)
-        regra.onNodeWithContentDescription("Diminuir intervalo").assertIsDisplayed()
-        regra.onNodeWithContentDescription("Aumentar intervalo").assertIsDisplayed()
+        regra.onNodeWithContentDescription("Diminuir intervalo").performScrollTo().assertIsDisplayed()
+        regra.onNodeWithContentDescription("Aumentar intervalo").performScrollTo().assertIsDisplayed()
         regra
             .onNodeWithText("SESSÃO")
+            .performScrollTo()
             .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+    }
+
+    @Test
+    fun exibeSecaoAparenciaComSistemaPadraoESelecionaOpcao() {
+        val selecionadas = mutableListOf<Aparencia>()
+        definirTela(aparenciasSelecionadas = selecionadas)
+
+        regra.onNodeWithText("APARÊNCIA").assertIsDisplayed()
+        regra.onNodeWithText("Tema").assertIsDisplayed()
+        regra.onNodeWithText("Sistema").assertIsDisplayed().assertIsSelected()
+        regra.onNodeWithText("Claro").assertIsNotSelected()
+        regra.onNodeWithText("Escuro").assertIsNotSelected()
+
+        regra.onNodeWithText("Claro").performScrollTo().performClick()
+        regra.onNodeWithText("Claro").assertIsSelected()
+        regra.onNodeWithText("Sistema").assertIsNotSelected()
+
+        regra.onNodeWithText("Escuro").performScrollTo().performClick()
+        regra.onNodeWithText("Escuro").assertIsSelected()
+
+        regra.onNodeWithText("Sistema").performScrollTo().performClick()
+        regra.onNodeWithText("Sistema").assertIsSelected()
+        assertEquals(listOf(Aparencia.CLARO, Aparencia.ESCURO, Aparencia.SISTEMA), selecionadas)
     }
 
     @Test
@@ -132,6 +167,7 @@ class ConfiguracoesTelaTest {
         regra.onAllNodesWithText("Negada").assertCountEquals(1)
         regra
             .onNodeWithText("Você pode continuar, mas não verá o tempo decorrido nem os avisos.")
+            .performScrollTo()
             .assertIsDisplayed()
         regra.onNodeWithText("Conceder").performScrollTo().assertIsDisplayed()
         regra.onNodeWithText("Ativar").performScrollTo().assertIsDisplayed()

@@ -3,6 +3,7 @@ package com.erickmacena.retome.data.preferencias
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.erickmacena.retome.domain.configuracoes.Aparencia
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -41,6 +42,7 @@ class PreferenciasRepositoryTest {
             assertEquals(15, prefs.intervaloMinutos)
             assertFalse(prefs.boasVindasConcluidas)
             assertNull(prefs.pastaCsvUri)
+            assertEquals(Aparencia.SISTEMA, prefs.aparencia)
         }
 
     @Test
@@ -54,20 +56,27 @@ class PreferenciasRepositoryTest {
             assertTrue(repositorio.definirIntervalo(35))
             repositorio.marcarBoasVindasConcluidas()
             repositorio.definirPastaCsvUri(uri)
+            repositorio.definirAparencia(Aparencia.ESCURO)
             dataStore.edit { prefs -> prefs[chaveLegada] = "mantido" }
 
             val prefs = repositorio.preferencias.first()
             assertEquals(35, prefs.intervaloMinutos)
             assertTrue(prefs.boasVindasConcluidas)
             assertEquals(uri, prefs.pastaCsvUri)
+            assertEquals(Aparencia.ESCURO, prefs.aparencia)
             assertEquals("mantido", dataStore.data.first()[chaveLegada])
 
             assertTrue(repositorio.definirIntervalo(60))
+            repositorio.definirAparencia(Aparencia.CLARO)
             val atualizadas = repositorio.preferencias.first()
             assertEquals(60, atualizadas.intervaloMinutos)
             assertTrue(atualizadas.boasVindasConcluidas)
             assertEquals(uri, atualizadas.pastaCsvUri)
+            assertEquals(Aparencia.CLARO, atualizadas.aparencia)
             assertEquals("mantido", dataStore.data.first()[chaveLegada])
+
+            repositorio.definirAparencia(Aparencia.SISTEMA)
+            assertEquals(Aparencia.SISTEMA, repositorio.preferencias.first().aparencia)
 
             repositorio.definirPastaCsvUri(null)
             val semPasta = repositorio.preferencias.first()
@@ -101,6 +110,19 @@ class PreferenciasRepositoryTest {
             val prefs = repositorio.preferencias.first()
             assertEquals(15, prefs.intervaloMinutos)
             assertEquals("content://provedor-sintetico/arvore/pasta", prefs.pastaCsvUri)
+            assertEquals(Aparencia.SISTEMA, prefs.aparencia)
+        }
+
+    @Test
+    fun `normaliza aparencia desconhecida para sistema`() =
+        runTest {
+            val dataStore = criarDataStore(backgroundScope, arquivo())
+            dataStore.edit { prefs ->
+                prefs[ChavesPreferencias.APARENCIA] = "desconhecido"
+            }
+            val repositorio = DataStorePreferenciasRepository(dataStore)
+
+            assertEquals(Aparencia.SISTEMA, repositorio.preferencias.first().aparencia)
         }
 
     @Test
@@ -109,5 +131,6 @@ class PreferenciasRepositoryTest {
         assertEquals("boas-vindas", ChavesPreferencias.BOAS_VINDAS.name)
         assertEquals("pasta_csv_uri", ChavesPreferencias.PASTA_CSV_URI.name)
         assertEquals("nome_atividade", ChavesPreferencias.NOME_ATIVIDADE.name)
+        assertEquals("aparencia", ChavesPreferencias.APARENCIA.name)
     }
 }

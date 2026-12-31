@@ -1,6 +1,8 @@
 package com.erickmacena.retome.ui.navigation
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -57,6 +59,10 @@ internal fun RetomeNavHost(
         navController = navController,
         startDestination = rotaInicial,
         modifier = Modifier.fillMaxSize(),
+        enterTransition = { EnterTransition.None },
+        exitTransition = { ExitTransition.None },
+        popEnterTransition = { EnterTransition.None },
+        popExitTransition = { ExitTransition.None },
     ) {
         destinos(
             navController = navController,
@@ -280,6 +286,8 @@ private fun DestinoConfiguracoes(
             ) { launchSingleTop = true }
         },
         onVoltar = { navController.popBackStack() },
+        aparencia = prefsConfig.aparencia,
+        onSelecionarAparencia = { valor -> escopo.launch { repositorio.definirAparencia(valor) } },
         estadoPasta = estadoPasta,
         onEscolherPasta = { launcherPasta.launch(Unit) },
         onCancelarConflito = pastaViewModel::cancelarConflito,

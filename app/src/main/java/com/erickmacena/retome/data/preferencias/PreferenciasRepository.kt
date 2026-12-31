@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.erickmacena.retome.domain.configuracoes.Aparencia
 import com.erickmacena.retome.domain.configuracoes.RegrasIntervalo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -18,6 +19,7 @@ object ChavesPreferencias {
     val BOAS_VINDAS = booleanPreferencesKey("boas-vindas")
     val PASTA_CSV_URI = stringPreferencesKey("pasta_csv_uri")
     val NOME_ATIVIDADE = stringPreferencesKey("nome_atividade")
+    val APARENCIA = stringPreferencesKey("aparencia")
 }
 
 data class Preferencias(
@@ -25,6 +27,7 @@ data class Preferencias(
     val boasVindasConcluidas: Boolean = false,
     val pastaCsvUri: String? = null,
     val nomeAtividade: String? = null,
+    val aparencia: Aparencia = Aparencia.PADRAO,
 )
 
 interface PreferenciasRepository {
@@ -35,6 +38,8 @@ interface PreferenciasRepository {
     suspend fun marcarBoasVindasConcluidas()
 
     suspend fun definirPastaCsvUri(uri: String?)
+
+    suspend fun definirAparencia(aparencia: Aparencia)
 }
 
 class DataStorePreferenciasRepository(
@@ -60,6 +65,7 @@ class DataStorePreferenciasRepository(
                     boasVindasConcluidas = prefs[ChavesPreferencias.BOAS_VINDAS] ?: false,
                     pastaCsvUri = prefs[ChavesPreferencias.PASTA_CSV_URI],
                     nomeAtividade = prefs[ChavesPreferencias.NOME_ATIVIDADE],
+                    aparencia = Aparencia.de(prefs[ChavesPreferencias.APARENCIA]),
                 )
             }
 
@@ -81,5 +87,9 @@ class DataStorePreferenciasRepository(
                 prefs[ChavesPreferencias.PASTA_CSV_URI] = uri
             }
         }
+    }
+
+    override suspend fun definirAparencia(aparencia: Aparencia) {
+        dataStore.edit { prefs -> prefs[ChavesPreferencias.APARENCIA] = aparencia.chave }
     }
 }
