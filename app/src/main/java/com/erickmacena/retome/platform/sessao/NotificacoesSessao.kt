@@ -14,7 +14,8 @@ import com.erickmacena.retome.domain.sessao.TextosNotificacaoSessao
 object CanaisSessao {
     const val ATIVA = "retome_sessao_ativa"
     const val EVENTOS = "retome_sessao_eventos"
-    const val INICIAL = "retome_sessao_inicial"
+    const val INICIAL = "retome_sessao_inicial_v2"
+    const val INICIAL_LEGADO = "retome_sessao_inicial"
 }
 
 object IdsNotificacaoSessao {
@@ -31,6 +32,9 @@ class NotificadorSessaoAndroid(
     private val gerenciador = appContext.getSystemService(NotificationManager::class.java)
 
     fun criarCanais() {
+        if (gerenciador.getNotificationChannel(CanaisSessao.INICIAL_LEGADO) != null) {
+            gerenciador.deleteNotificationChannel(CanaisSessao.INICIAL_LEGADO)
+        }
         val ativa =
             NotificationChannel(
                 CanaisSessao.ATIVA,
@@ -164,6 +168,6 @@ class NotificadorSessaoAndroid(
     }
 
     private companion object {
-        const val VIBRACAO_LEVE_MS = 40L
+        const val VIBRACAO_LEVE_MS = 100L
     }
 }

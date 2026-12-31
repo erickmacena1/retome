@@ -48,6 +48,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.After
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -299,12 +300,13 @@ class SessaoInstrumentadoTest {
         assertNotNull(eventos)
         assertEquals(Settings.System.DEFAULT_NOTIFICATION_URI, eventos.sound)
         assertFalse(eventos.shouldVibrate())
+        assertNull(eventos.vibrationPattern)
 
         val inicial = gerenciadorNotificacoes.getNotificationChannel(CanaisSessao.INICIAL)
         assertNotNull(inicial)
         assertEquals(Settings.System.DEFAULT_NOTIFICATION_URI, inicial.sound)
         assertTrue(inicial.shouldVibrate())
-        assertTrue((inicial.vibrationPattern?.size ?: 0) >= 2)
+        assertArrayEquals(longArrayOf(0L, 100L), inicial.vibrationPattern)
     }
 
     @Test
