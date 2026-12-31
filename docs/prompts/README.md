@@ -10,6 +10,7 @@
 | `etapa-04.md` | Telas de Início, Passatempos, formulário e escolher app | Não |
 | `etapa-05.md` | CSV, pasta configurável, Histórico e exportação | Não |
 | `etapa-06.md` | Sessão ativa, notificações e execução com/sem arquivo | **Marco 01** |
+| `etapa-06a-ajuste.md` | Ajustes do Marco 01 (issue #11): flicker, vibração, aparência, Histórico em Dia, nome 60, toque longo e centralização da Início | **Marco 01** (revalidação) |
 | `etapa-07.md` | Checkpoint, recuperação e pendências | Não |
 | `etapa-08.md` | Acabamento visual, acessibilidade, regressão e validação final | **Marco 02** (última do ciclo) |
 | `revisao.md` | Revisão independente após marco aprovado ou sob solicitação | — |
@@ -21,4 +22,5 @@
 - No Ciclo 01 com fluxo de PR ativo, cada etapa roda em branch `etapa-NN` criada a partir de `ciclo-01` e abre PR contra `ciclo-01`; não integre a branch do ciclo em `main` durante o ciclo. Sem fluxo de PR ativo, siga o fallback local das instruções compartilhadas.
 - Após cada marco aprovado, abra uma sessão independente e invoque a skill `revisao` usando `docs/prompts/revisao.md`, indicando a etapa/marco a revisar.
 - Em marco reprovado, os ajustes rodam em sessão nova na mesma branch da etapa com um prompt de ajuste derivado do prompt da etapa (`docs/prompts/etapa-NNa-ajuste.md`), sem alterar o plano; registre o motivo no prompt e no índice.
+- O ajuste atual do Marco 01 é `etapa-06a-ajuste.md` (issue #11), derivado de `etapa-06.md`; roda em sessão nova na branch `etapa-06` e, após o build, o roteiro `docs/testes/marco-01.md` volta para validação humana antes de qualquer integração.
 - Se o plano de etapas mudar, atualize os prompts afetados, este índice e `docs/06-plano-de-etapas.md`.
