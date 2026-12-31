@@ -47,7 +47,7 @@ class HistoricoViewModelTest {
     }
 
     @Test
-    fun `com sessoes inicia em dados no periodo semana`() {
+    fun `com sessoes inicia em dados no periodo dia`() {
         val repositorio =
             FakeSessaoRepository(
                 resultadoLeitura = ResultadoLeituraSessoes.Sucesso(listOf(sessao()), 0),
@@ -55,7 +55,7 @@ class HistoricoViewModelTest {
         val viewModel = criar(repositorio)
 
         val estado = viewModel.estado.value as HistoricoUiState.Dados
-        assertEquals(PeriodoHistorico.SEMANA, estado.periodo)
+        assertEquals(PeriodoHistorico.DIA, estado.periodo)
         assertEquals(1, estado.historico.resumo.quantidadeSessoes)
         assertEquals("32 min", estado.historico.resumo.totalFormatado)
         assertFalse(estado.avisoLinhasInvalidas)
@@ -75,17 +75,28 @@ class HistoricoViewModelTest {
                     ),
             )
         val viewModel = criar(repositorio)
-        viewModel.selecionarPeriodo(PeriodoHistorico.DIA)
 
-        val estado = viewModel.estado.value as HistoricoUiState.Dados
-        assertEquals(PeriodoHistorico.DIA, estado.periodo)
-        assertEquals("32 min", estado.historico.resumo.totalFormatado)
-        assertEquals(1, estado.historico.resumo.quantidadeSessoes)
+        val diario = viewModel.estado.value as HistoricoUiState.Dados
+        assertEquals(PeriodoHistorico.DIA, diario.periodo)
+        assertEquals("32 min", diario.historico.resumo.totalFormatado)
+        assertEquals(1, diario.historico.resumo.quantidadeSessoes)
         assertEquals(1, repositorio.leituras)
 
         viewModel.selecionarPeriodo(PeriodoHistorico.SEMANA)
         val semanal = viewModel.estado.value as HistoricoUiState.Dados
+        assertEquals(PeriodoHistorico.SEMANA, semanal.periodo)
         assertEquals("56 min", semanal.historico.resumo.totalFormatado)
+        assertEquals(2, semanal.historico.resumo.quantidadeSessoes)
+        assertEquals(1, repositorio.leituras)
+
+        viewModel.selecionarPeriodo(PeriodoHistorico.MES)
+        val mensal = viewModel.estado.value as HistoricoUiState.Dados
+        assertEquals(PeriodoHistorico.MES, mensal.periodo)
+        assertEquals(1, repositorio.leituras)
+
+        viewModel.selecionarPeriodo(PeriodoHistorico.DIA)
+        val diarioNovamente = viewModel.estado.value as HistoricoUiState.Dados
+        assertEquals(PeriodoHistorico.DIA, diarioNovamente.periodo)
         assertEquals(1, repositorio.leituras)
     }
 
@@ -97,7 +108,7 @@ class HistoricoViewModelTest {
             )
         val viewModel = criar(repositorio)
         val antes = viewModel.estado.value
-        viewModel.selecionarPeriodo(PeriodoHistorico.SEMANA)
+        viewModel.selecionarPeriodo(PeriodoHistorico.DIA)
         assertEquals(antes, viewModel.estado.value)
         assertEquals(1, repositorio.leituras)
     }
@@ -121,12 +132,12 @@ class HistoricoViewModelTest {
         val viewModel = criar(repositorio)
         assertEquals(HistoricoUiState.Vazio, viewModel.estado.value)
 
-        viewModel.selecionarPeriodo(PeriodoHistorico.DIA)
+        viewModel.selecionarPeriodo(PeriodoHistorico.SEMANA)
         repositorio.resultadoLeitura = ResultadoLeituraSessoes.Sucesso(listOf(sessao()), 0)
         viewModel.aoRetomar()
 
         val estado = viewModel.estado.value as HistoricoUiState.Dados
-        assertEquals(PeriodoHistorico.DIA, estado.periodo)
+        assertEquals(PeriodoHistorico.SEMANA, estado.periodo)
         assertEquals(2, repositorio.leituras)
     }
 

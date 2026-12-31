@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -176,6 +177,8 @@ class HistoricoTelaTest {
     fun estadoDadosDiaFiltraSessoesDoDiaAtual() {
         definirTela(estadoDados(PeriodoHistorico.DIA))
 
+        regra.onNodeWithText("Dia").assertIsSelected()
+        regra.onNodeWithText("Semana").assertIsNotSelected()
         regra.onNodeWithText("Hoje · 20 dez").assertIsDisplayed()
         regra.onNodeWithText("2 sessões").assertIsDisplayed()
         regra.onAllNodesWithText("50 min").assertCountEquals(2)
