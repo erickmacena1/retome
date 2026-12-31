@@ -10,4 +10,4 @@ Registro das decisões de arquitetura e tecnologia. Nunca edite o conteúdo de u
 | [004](004-build-testes-qualidade.md) | Build, testes e qualidade com Gradle, JUnit e verificações estáticas | Vigente | 2026-12-22 |
 | [005](005-verificacao-agentes.md) | Verificação dos agentes com emulador Android e ADB | Vigente | 2026-12-22 |
 | [006](006-passatempos-configurados.md) | Passatempos configurados e arquivo vinculado opcional | Substituído por 007 | 2026-12-27 |
-| [007](007-ajustes-marco-01.md) | Ajustes do Marco 01 em passatempos, aparência e interface | Vigente | 2026-12-31 |
+| [007](007-ajustes-marco-01.md) | Limite do nome do passatempo e preferência de aparência | Vigente | 2026-12-31 |
