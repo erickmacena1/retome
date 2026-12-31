@@ -2,7 +2,7 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Marco 01 reprovado (issue #11); prompt de ajuste da Etapa 06a gerado, aguardando execução em sessão nova
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Marco 01 reprovado (issue #11); ajuste da Etapa 06a aprovado e prompt pronto, aguardando execução em sessão nova
 - **Próximo passo:** executar `docs/prompts/etapa-06a-ajuste.md` em sessão nova na branch `etapa-06`, rodar os gates e revalidar o Marco 01 em `docs/testes/marco-01.md`; após “aprovado”, integrar o PR e iniciar a Etapa 07 em sessão nova
 - **Validações:** ver tabela abaixo
 
@@ -43,3 +43,4 @@
 | 6 (ciclo 01) | Plano de etapas e roteiros de marco | Erick | 2026-12-27 |
 | 7 (ciclo 01) | Preparação do ciclo (histórico, AGENTS, fluxo GitHub) | Erick | 2026-12-27 |
 | 8 (ciclo 01) | Prompts de execução e revisão | Erick | 2026-12-27 |
+| Ajuste (ciclo 01) | Planejamento do ajuste do Marco 01 (issue #11): especificação, contrato, arquitetura, ADR 007, qualidade, roteiros e prompt 06a | Erick | 2026-12-31 |
