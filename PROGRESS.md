@@ -2,13 +2,13 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Marco 01 reprovado (issue #11); ajuste da Etapa 06a aprovado e prompt pronto, aguardando execução em sessão nova
-- **Próximo passo:** executar `docs/prompts/etapa-06a-ajuste.md` em sessão nova na branch `etapa-06`, rodar os gates e revalidar o Marco 01 em `docs/testes/marco-01.md`; após “aprovado”, integrar o PR e iniciar a Etapa 07 em sessão nova
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Marco 01 reprovado (issue #11); ajuste da Etapa 06a executado na branch `etapa-06`, gates e testes verdes, aguardando revalidação humana do Marco 01
+- **Próximo passo:** revalidar o Marco 01 em `docs/testes/marco-01.md` no aparelho real com o novo commit/build; após “aprovado”, aprovar e integrar o PR #10 e iniciar a Etapa 07 em sessão nova
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Executar os ajustes do Marco 01 (issue #11) e revalidar o roteiro no aparelho real; o PR da branch `etapa-06` → `ciclo-01` aguarda aprovação humana antes de integrar.
+- Revalidar o roteiro atualizado do Marco 01 no aparelho real; a prova física da vibração leve da notificação inicial depende do aparelho real (o emulador validou canal, som padrão e padrão de vibração). O PR #10 (`etapa-06` → `ciclo-01`) aguarda aprovação humana antes de integrar.
 - Executar as Etapas 07–08 do Ciclo 01 após o Marco 01 aprovado (Etapas 01–06 executadas).
 - `docs/testes/regressao.md` será criado no primeiro fechamento; a partir dele, mantê-lo como referência de regressão.
 
@@ -27,7 +27,7 @@
 - Sessão ativa via `StartSessionForPastime`, serviço em primeiro plano `specialUse` (`FOREGROUND_SERVICE`/`FOREGROUND_SERVICE_SPECIAL_USE`), snapshot de pacote/rótulo/nome/intervalo no início e apenas uma sessão por vez; notificações em três canais (persistente silenciosa e imediata sem botões, eventos com som padrão e inicial com som/vibração leve) — `docs/02-interfaces.md` v1.3, `docs/03-arquitetura.md` v1.4, `docs/01-especificacao.md` v1.4.
 - Monitoramento por `UsageStatsManager`/`UsageEvents` e `AppOpsManager` + `ACTION_SCREEN_OFF`: encerra ao sair/trocar de app ou desligar a tela, revogação do Acesso ao uso usa o último instante válido, sessões < 60 s são descartadas e ≥ 60 s gravam no CSV sem URI/arquivo/`PastimeId`; falha de escrita guarda pendência mínima em `filesDir/session-store` para a Etapa 07 — `docs/03-arquitetura.md` v1.4, `docs/05-qualidade-e-testes.md` v1.4.
 - Etapa 06 sem novas dependências; `ReadEra` é apenas app de teste da v1, não padrão do produto; validar manualmente EPUB/MOBI/PDF — `docs/01-especificacao.md` v1.4.
-- Ajustes do Marco 01 (issue #11) na Etapa 06a: flicker em Configurações, vibração leve da inicial, aparência Sistema/Claro/Escuro, Histórico abre em Dia, nome até 60, toque longo abre edição na Início, lista centralizada verticalmente; fechar app-alvo após notificação final fica como limitação do Android 16 — `docs/prompts/etapa-06a-ajuste.md`, `docs/adr/007-ajustes-marco-01.md`.
+- Ajustes do Marco 01 (issue #11) na Etapa 06a: aparência Sistema/Claro/Escuro persistida em `aparencia`; Configurações sem transição/flicker no `NavHost`; Histórico abre em Dia; nome até 60 caracteres Unicode; toque longo abre edição na Início; lista centralizada com cartão agrupado no rodapé; canal da notificação inicial `retome_sessao_inicial_v2` com som padrão e vibração leve de 100 ms e canal legado removido — `docs/prompts/etapa-06a-ajuste.md`, `docs/adr/007-ajustes-marco-01.md`. Fechar app-alvo após notificação final fica como limitação do Android 16.
 
 ## Tabela de validações
 
