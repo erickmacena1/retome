@@ -9,10 +9,13 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import com.erickmacena.retome.domain.pastime.Pastime
 import com.erickmacena.retome.domain.pastime.PastimeId
 import com.erickmacena.retome.domain.permissoes.EstadoPermissoes
@@ -24,8 +27,10 @@ import com.erickmacena.retome.ui.inicio.InicioUiState
 import com.erickmacena.retome.ui.pastimes.ItemPastime
 import com.erickmacena.retome.ui.theme.RetomeTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import kotlin.math.abs
 
 class InicioTelaTest {
     @get:Rule
@@ -90,6 +95,7 @@ class InicioTelaTest {
         regra.onNodeWithText("Retome").assertIsDisplayed()
         regra.onNodeWithText("Carregando passatempos...").assertIsDisplayed()
         regra.onNodeWithContentDescription("Editar passatempos").assertDoesNotExist()
+        regra.onNodeWithTag("inicio_rodape").assertDoesNotExist()
     }
 
     @Test
@@ -223,6 +229,204 @@ class InicioTelaTest {
         regra.onNode(hasText("Editar") and hasAnyAncestor(isDialog())).performClick()
         assertEquals("00000000-0000-4000-8000-000000000010", idEditado?.valor)
     }
+
+    @Test
+    fun toqueLongoEmCartaoDisponivelAbreEdicaoSemIniciarSessao() {
+        var idEditado: PastimeId? = null
+        var iniciados = 0
+        definirTela(
+            InicioUiState.Conteudo(
+                listOf(item(nomeExibido = "Meu livro")),
+                EstadoPermissoes(
+                    acessoUso = StatusPermissao.CONCEDIDA,
+                    notificacoes = StatusPermissao.CONCEDIDA,
+                ),
+            ),
+            onEditarPassatempo = { idEditado = it },
+            onIniciarSessao = { iniciados++ },
+        )
+        val cartao = regra.onNodeWithContentDescription("Iniciar sessão de Meu livro")
+        cartao.assert(
+            SemanticsMatcher("ação de acessibilidade de editar") { no ->
+                no.config[SemanticsActions.OnLongClick].label == "Editar Meu livro"
+            },
+        )
+        cartao.performTouchInput { longClick() }
+        assertEquals("00000000-0000-4000-8000-000000000010", idEditado?.valor)
+        assertEquals(0, iniciados)
+        regra.onNodeWithText("Passatempo indisponível").assertDoesNotExist()
+    }
+
+    @Test
+    fun toqueLongoEmCartaoIndisponivelAbreEdicaoSemDialogoNemSessao() {
+        var idEditado: PastimeId? = null
+        var iniciados = 0
+        definirTela(
+            InicioUiState.Conteudo(
+                listOf(item(nomeExibido = "Meu livro", problema = ProblemaDisponibilidade.APP_INDISPONIVEL)),
+                EstadoPermissoes(
+                    acessoUso = StatusPermissao.CONCEDIDA,
+                    notificacoes = StatusPermissao.CONCEDIDA,
+                ),
+            ),
+            onEditarPassatempo = { idEditado = it },
+            onIniciarSessao = { iniciados++ },
+        )
+        val cartao =
+            regra.onNodeWithContentDescription("Meu livro, indisponível: App indisponível")
+        cartao.assert(
+            SemanticsMatcher("ação de acessibilidade de editar") { no ->
+                no.config[SemanticsActions.OnLongClick].label == "Editar Meu livro"
+            },
+        )
+        cartao.performTouchInput { longClick() }
+        assertEquals("00000000-0000-4000-8000-000000000010", idEditado?.valor)
+        assertEquals(0, iniciados)
+        regra.onNodeWithText("Passatempo indisponível").assertDoesNotExist()
+    }
+
+    @Test
+    fun toqueLongoEmCartaoBloqueadoAbreEdicaoSemAcaoDeCliqueNemSessao() {
+        var idEditado: PastimeId? = null
+        var iniciados = 0
+        definirTela(
+            InicioUiState.Conteudo(
+                listOf(item(nomeExibido = "Meu livro")),
+                EstadoPermissoes(
+                    acessoUso = StatusPermissao.PENDENTE,
+                    notificacoes = StatusPermissao.CONCEDIDA,
+                ),
+            ),
+            onEditarPassatempo = { idEditado = it },
+            onIniciarSessao = { iniciados++ },
+        )
+        val cartao =
+            regra.onNodeWithContentDescription("Meu livro, indisponível: Acesso ao uso pendente")
+        cartao.assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
+        cartao.assertHasNoClickAction()
+        cartao.assert(
+            SemanticsMatcher("ação de acessibilidade de editar") { no ->
+                no.config[SemanticsActions.OnLongClick].label == "Editar Meu livro"
+            },
+        )
+        cartao.performTouchInput { longClick() }
+        assertEquals("00000000-0000-4000-8000-000000000010", idEditado?.valor)
+        assertEquals(0, iniciados)
+        regra.onNodeWithText("Passatempo indisponível").assertDoesNotExist()
+    }
+
+    @Test
+    fun listaCentralizadaEntreCabecalhoERodapeQuandoCabe() {
+        definirTela(
+            InicioUiState.Conteudo(
+                listOf(
+                    item(nomeExibido = "Meu livro"),
+                    item(
+                        id = "00000000-0000-4000-8000-000000000011",
+                        nomeExibido = "Meus exercícios",
+                    ),
+                ),
+                EstadoPermissoes(
+                    acessoUso = StatusPermissao.CONCEDIDA,
+                    notificacoes = StatusPermissao.CONCEDIDA,
+                ),
+            ),
+        )
+        val cabecalho = limites("inicio_cabecalho")
+        val conteudo = limites("inicio_conteudo_lista")
+        val rodape = limites("inicio_rodape")
+        val espacoAcima = conteudo.top - cabecalho.bottom
+        val espacoAbaixo = rodape.top - conteudo.bottom
+        assertTrue("Lista deveria ter espaço acima", espacoAcima > 0f)
+        assertTrue("Lista deveria ter espaço abaixo", espacoAbaixo > 0f)
+        assertTrue(
+            "Lista deveria ficar centralizada (acima=$espacoAcima, abaixo=$espacoAbaixo)",
+            abs(espacoAcima - espacoAbaixo) <= 3f,
+        )
+    }
+
+    @Test
+    fun listaCentralizadaEntreAvisoERodapeQuandoCabe() {
+        definirTela(
+            InicioUiState.Conteudo(
+                listOf(item(nomeExibido = "Meu livro")),
+                EstadoPermissoes(
+                    acessoUso = StatusPermissao.CONCEDIDA,
+                    notificacoes = StatusPermissao.PENDENTE,
+                ),
+            ),
+        )
+        val aviso = limites("inicio_alertas")
+        val conteudo = limites("inicio_conteudo_lista")
+        val rodape = limites("inicio_rodape")
+        val espacoAcima = conteudo.top - aviso.bottom
+        val espacoAbaixo = rodape.top - conteudo.bottom
+        assertTrue("Lista deveria ter espaço abaixo do aviso", espacoAcima > 0f)
+        assertTrue("Lista deveria ter espaço abaixo", espacoAbaixo > 0f)
+        assertTrue(
+            "Lista deveria ficar centralizada entre aviso e rodapé (acima=$espacoAcima, abaixo=$espacoAbaixo)",
+            abs(espacoAcima - espacoAbaixo) <= 3f,
+        )
+    }
+
+    @Test
+    fun vazioCentralizadoComRodapeNoRodape() {
+        definirTela(InicioUiState.Conteudo(emptyList(), EstadoPermissoes()))
+        val cabecalho = limites("inicio_cabecalho")
+        val conteudo = limites("inicio_conteudo_vazio")
+        val rodape = limites("inicio_rodape")
+        val espacoAcima = conteudo.top - cabecalho.bottom
+        val espacoAbaixo = rodape.top - conteudo.bottom
+        assertTrue(espacoAcima > 0f)
+        assertTrue(espacoAbaixo > 0f)
+        assertTrue(
+            "Bloco vazio deveria ficar centralizado entre cabeçalho e rodapé",
+            abs(espacoAcima - espacoAbaixo) <= 3f,
+        )
+    }
+
+    @Test
+    fun erroMantemRodapeNoRodape() {
+        definirTela(InicioUiState.ErroLeitura)
+        val erro = limites("inicio_conteudo_erro")
+        val rodape = limites("inicio_rodape")
+        assertTrue("Rodapé deveria ficar separado do erro", rodape.top - erro.bottom > 100f)
+    }
+
+    @Test
+    fun listaQueNaoCabeAlinhaNoTopoEMantemRodapeFixo() {
+        val itens =
+            (1..10).map { indice ->
+                item(
+                    id = "00000000-0000-4000-8000-%012d".format(indice),
+                    nomeExibido = "Item $indice",
+                )
+            }
+        definirTela(
+            InicioUiState.Conteudo(
+                itens,
+                EstadoPermissoes(
+                    acessoUso = StatusPermissao.CONCEDIDA,
+                    notificacoes = StatusPermissao.CONCEDIDA,
+                ),
+            ),
+        )
+        val cabecalho = limites("inicio_cabecalho")
+        val conteudo = limites("inicio_conteudo_lista")
+        val rodape = limites("inicio_rodape")
+        assertTrue(
+            "Lista longa deveria alinhar pelo topo (topo=${conteudo.top - cabecalho.bottom})",
+            conteudo.top - cabecalho.bottom < 60f,
+        )
+        regra
+            .onNodeWithContentDescription("Iniciar sessão de Item 10")
+            .performScrollTo()
+            .assertIsDisplayed()
+        regra.onNodeWithTag("inicio_rodape").assertIsDisplayed()
+        assertTrue(abs(limites("inicio_rodape").top - rodape.top) <= 2f)
+    }
+
+    private fun limites(tag: String) = regra.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
 
     @Test
     fun cartaoComProblemaAbreDialogoEEditarLevaAoFormulario() {
