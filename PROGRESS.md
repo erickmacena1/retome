@@ -2,14 +2,15 @@
 
 - **Projeto:** Retome
 - **Porte:** Médio
-- **Ciclo/fase/etapa atuais:** Ciclo 01 — Marco 01 reprovado (issue #11); ajuste da Etapa 06a executado na branch `etapa-06`, gates e testes verdes, aguardando revalidação humana do Marco 01
-- **Próximo passo:** revalidar o Marco 01 em `docs/testes/marco-01.md` no aparelho real com o novo commit/build; após “aprovado”, aprovar e integrar o PR #10 e iniciar a Etapa 07 em sessão nova
+- **Ciclo/fase/etapa atuais:** Ciclo 01 — Marco 01 aprovado (issue #11) e Etapa 06 integrada ao `ciclo-01` com a tag `marco-01`; próximo: Etapa 07 em sessão nova
+- **Próximo passo:** iniciar a Etapa 07 em sessão nova; após a Etapa 08, iniciar o fechamento do Ciclo 01
 - **Validações:** ver tabela abaixo
 
 ## Pendências abertas
 
-- Revalidar o roteiro atualizado do Marco 01 no aparelho real; a prova física da vibração leve da notificação inicial depende do aparelho real (o emulador validou canal, som padrão e padrão de vibração). O PR #10 (`etapa-06` → `ciclo-01`) aguarda aprovação humana antes de integrar.
-- Executar as Etapas 07–08 do Ciclo 01 após o Marco 01 aprovado (Etapas 01–06 executadas).
+- Executar as Etapas 07–08 do Ciclo 01 (Etapas 01–06 concluídas; Marco 01 aprovado).
+- Corrigir o flicker perceptível ao abrir Configurações no aparelho real (apontamento não bloqueante do Marco 01; o `NavHost` está sem transições, mas o flicker persistiu).
+- Alongar a vibração da notificação inicial em iteração futura (100 ms ainda é curta no aparelho real; exige novo ID de canal, por exemplo `v3`, e remoção do legado).
 - `docs/testes/regressao.md` será criado no primeiro fechamento; a partir dele, mantê-lo como referência de regressão.
 
 ## Decisões vigentes
@@ -27,7 +28,7 @@
 - Sessão ativa via `StartSessionForPastime`, serviço em primeiro plano `specialUse` (`FOREGROUND_SERVICE`/`FOREGROUND_SERVICE_SPECIAL_USE`), snapshot de pacote/rótulo/nome/intervalo no início e apenas uma sessão por vez; notificações em três canais (persistente silenciosa e imediata sem botões, eventos com som padrão e inicial com som/vibração leve) — `docs/02-interfaces.md` v1.3, `docs/03-arquitetura.md` v1.4, `docs/01-especificacao.md` v1.4.
 - Monitoramento por `UsageStatsManager`/`UsageEvents` e `AppOpsManager` + `ACTION_SCREEN_OFF`: encerra ao sair/trocar de app ou desligar a tela, revogação do Acesso ao uso usa o último instante válido, sessões < 60 s são descartadas e ≥ 60 s gravam no CSV sem URI/arquivo/`PastimeId`; falha de escrita guarda pendência mínima em `filesDir/session-store` para a Etapa 07 — `docs/03-arquitetura.md` v1.4, `docs/05-qualidade-e-testes.md` v1.4.
 - Etapa 06 sem novas dependências; `ReadEra` é apenas app de teste da v1, não padrão do produto; validar manualmente EPUB/MOBI/PDF — `docs/01-especificacao.md` v1.4.
-- Ajustes do Marco 01 (issue #11) na Etapa 06a: aparência Sistema/Claro/Escuro persistida em `aparencia`; Configurações sem transição/flicker no `NavHost`; Histórico abre em Dia; nome até 60 caracteres Unicode; toque longo abre edição na Início; lista centralizada com cartão agrupado no rodapé; canal da notificação inicial `retome_sessao_inicial_v2` com som padrão e vibração leve de 100 ms e canal legado removido — `docs/prompts/etapa-06a-ajuste.md`, `docs/adr/007-ajustes-marco-01.md`. Fechar app-alvo após notificação final fica como limitação do Android 16.
+- Ajustes do Marco 01 (issue #11) na Etapa 06a: aparência Sistema/Claro/Escuro persistida em `aparencia`; `NavHost` sem transições (o flicker perceptível ao abrir Configurações permanece pendente); Histórico abre em Dia; nome até 60 caracteres Unicode; toque longo abre edição na Início; lista centralizada com cartão agrupado no rodapé; canal da notificação inicial `retome_sessao_inicial_v2` com som padrão e vibração leve de 100 ms (ainda curta no aparelho real) e canal legado removido; exportação por período adiada — `docs/prompts/etapa-06a-ajuste.md`, `docs/adr/007-ajustes-marco-01.md`. Fechar app-alvo após notificação final fica como limitação do Android 16.
 
 ## Tabela de validações
 
@@ -44,3 +45,4 @@
 | 7 (ciclo 01) | Preparação do ciclo (histórico, AGENTS, fluxo GitHub) | Erick | 2026-12-27 |
 | 8 (ciclo 01) | Prompts de execução e revisão | Erick | 2026-12-27 |
 | Ajuste (ciclo 01) | Planejamento do ajuste do Marco 01 (issue #11): especificação, contrato, arquitetura, ADR 007, qualidade, roteiros e prompt 06a | Erick | 2026-12-31 |
+| Etapa 06 / Marco 01 (ciclo 01) | Sessão ativa, notificações, passatempos e ajustes da issue #11; roteiro revalidado em aparelho Samsung real com ReadEra e arquivos sintéticos | Erick | 2026-12-31 |

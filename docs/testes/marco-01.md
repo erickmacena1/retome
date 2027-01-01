@@ -36,24 +36,24 @@
 
 ### Segurança
 
-- [ ] O app não pede permissão de internet, serviço de acessibilidade nem armazenamento amplo; usa apenas Acesso ao uso, notificações e SAF (pasta do CSV e arquivo vinculado).
+- [x] O app não pede permissão de internet, serviço de acessibilidade nem armazenamento amplo; usa apenas Acesso ao uso, notificações e SAF (pasta do CSV e arquivo vinculado).
 - [ ] O `<queries>` não é usado para acessar conteúdo de apps; nomes e ícones vêm do sistema em runtime.
-- [ ] Nenhum conteúdo de leitura, página, título de livro real ou tela do ReadEra é exibido, registrado ou enviado; nenhum arquivo é copiado ou lido pelo Retome.
-- [ ] O CSV contém apenas `aplicativo,atividade,inicio,fim,duracao_segundos` e dados sintéticos/de teste; nenhum URI, nome de arquivo, `PastimeId` ou `sessoes.csv` real foi adicionado ao repositório.
+- [x] Nenhum conteúdo de leitura, página, título de livro real ou tela do ReadEra é exibido, registrado ou enviado; nenhum arquivo é copiado ou lido pelo Retome.
+- [x] O CSV contém apenas `aplicativo,atividade,inicio,fim,duracao_segundos` e dados sintéticos/de teste; nenhum URI, nome de arquivo, `PastimeId` ou `sessoes.csv` real foi adicionado ao repositório.
 - [ ] Logs, relatórios e capturas não expõem URI, nome de arquivo, nome personalizado real ou segredos.
-- [ ] O app funciona sem internet e sem telemetria; permissões de arquivo são apenas de leitura e a permissão da pasta do CSV não é afetada.
+- [x] O app funciona sem internet e sem telemetria; permissões de arquivo são apenas de leitura e a permissão da pasta do CSV não é afetada.
 
 ### Visual
 
-- [ ] Boas-vindas (`01`), Configurações (`07`), Início lista (`08`), Início vazio (`09`), Início bloqueado (`10`), Passatempos (`11`) e Adicionar passatempo preenchido (`12`) correspondem ao contrato `docs/02-interfaces.md` e às imagens em claro e escuro; nas imagens `07`, `08`, `10` e `12`, geradas antes dos ajustes do Marco 01, vale o contrato textual (seção “APARÊNCIA”, centralização vertical/cartão no rodapé, contador “N/60” e toque longo).
-- [ ] Estados sem imagem (permissões negadas/concedidas, carregando, erro, aviso de notificações, formulário vazio/edição, picker, diálogos e confirmações) seguem o contrato textual.
-- [ ] Caco aparece apenas nos lugares previstos; ícone do passatempo é o do app de destino, com fallback quando indisponível.
-- [ ] Textos em pt-BR, alvos de toque mínimos de 48 dp, contraste legível, rolagem em fonte ampliada e ausência de cortes ou reticências em ações/status.
-- [ ] Notificações do sistema exibem os textos corretos e sem botões de ação na persistente.
+- [x] Boas-vindas (`01`), Configurações (`07`), Início lista (`08`), Início vazio (`09`), Início bloqueado (`10`), Passatempos (`11`) e Adicionar passatempo preenchido (`12`) correspondem ao contrato `docs/02-interfaces.md` e às imagens em claro e escuro; nas imagens `07`, `08`, `10` e `12`, geradas antes dos ajustes do Marco 01, vale o contrato textual (seção “APARÊNCIA”, centralização vertical/cartão no rodapé, contador “N/60” e toque longo).
+- [x] Estados sem imagem (permissões negadas/concedidas, carregando, erro, aviso de notificações, formulário vazio/edição, picker, diálogos e confirmações) seguem o contrato textual.
+- [x] Caco aparece apenas nos lugares previstos; ícone do passatempo é o do app de destino, com fallback quando indisponível.
+- [x] Textos em pt-BR, alvos de toque mínimos de 48 dp, contraste legível, rolagem em fonte ampliada e ausência de cortes ou reticências em ações/status.
+- [x] Notificações do sistema exibem os textos corretos e sem botões de ação na persistente.
 
 ### Regressão
 
-- [ ] Fluxos críticos de permissões/boas-vindas, Configurações (intervalo e pasta), CSV/Histórico/exportação básicos e tema/ícone continuam funcionando; `docs/testes/regressao.md` será consultado quando existir.
+- [x] Fluxos críticos de permissões/boas-vindas, Configurações (intervalo e pasta), CSV/Histórico/exportação básicos e tema/ícone continuam funcionando; `docs/testes/regressao.md` será consultado quando existir.
 - [ ] Nenhum teste ou gate foi removido ou enfraquecido para fazer a etapa passar.
 
 ## Tabela de resultado por execução
@@ -61,4 +61,13 @@
 | Execução | Commit/build testado | Resultado | Achados |
 |---|---|---|---|
 | 1 | Etapa 06 — commit `132a394` (build debug `1.0`, branch `etapa-06`) | [ ] aprovado [ ] reprovado | [achados] |
-| 2 | Ajuste do Marco 01 (issue #11) — commit `d75bc4b` (build debug `1.0`, branch `etapa-06`) | [ ] aprovado [ ] reprovado | [achados] |
+| 2 | Ajuste do Marco 01 (issue #11) — commit `d75bc4b` (build debug `1.0`, branch `etapa-06`) | [x] aprovado [ ] reprovado | Aprovado com apontamentos não bloqueantes: flicker em Configurações não resolvido (adiado); vibração da notificação inicial de 100 ms ainda curta (alongar no futuro); CSV exportado conferido (11 linhas válidas, timestamps UTC com milissegundos, durações ≥ 60 s, sem URI/`PastimeId`/nome de arquivo); Exportar por período (Dia/Semana/Mês/Tudo) fica para o futuro. Itens deixados em branco por Erick: `<queries>`, logs/relatórios/capturas e remoção/enfraquecimento de gates; revisão independente verificou os dois primeiros no manifesto/código/testes e o último no diff e nos gates/CI. |
+
+## Revisão independente (2026-12-31)
+
+- **Veredito:** aprovado com achados não bloqueantes, mantendo o status humano “aprovado” e registrando os apontamentos para etapa futura.
+- **Escopo conferido:** `AGENTS.md`, `PROGRESS.md`, instruções compartilhadas, Etapa 06/06a, ADR 007, `docs/testes/marco-01.md`, issue #11 e comentário de Erick, commits da `etapa-06` até `3577569`, PR #10 e checks do CI.
+- **Comentário de Erick (2026-12-31):** flicker em Configurações não resolvido; vibração muito curta; CSV exportado para verificação; futuramente perguntar Dia/Semana/Mês/Tudo ao exportar. O CSV exportado foi conferido apenas estruturalmente (cabeçalho, 11 linhas, timestamps UTC com milissegundos, durações inteiras ≥ 60 s, `inicio` único, ausência de URI/`PastimeId`/nome de arquivo e coerência entre duração e timestamps); nenhum nome personalizado foi exposto nesta revisão.
+- **Vibração — como é ativada hoje:** a notificação inicial usa o canal `retome_sessao_inicial_v2` (`NotificacoesSessao.kt`), criado em `criarCanais()` com importância `DEFAULT`, som padrão do sistema, `enableVibration(true)` e padrão `[0, 100]` ms; o canal é criado antes de `notificarInicial()` no início do `ServicoSessao` e o builder também define som/padrão de vibração, embora no Android 8+ quem controla som/vibração é o canal. Para alongar a vibração no futuro é necessário criar um novo ID de canal (por exemplo `v3`) e remover o legado, porque alterações em canal já existente não são aplicadas pelo sistema; validar fisicamente no aparelho.
+- **Achados:** (1) médio — flicker em Configurações persiste; o `NavHost` está sem transições (`RetomeNavHost.kt`) e o teste `abrirConfiguracoesTrocaDeTelaSemTransicaoInstavel` não detecta flicker de quadros, então a causa segue não identificada e o problema fica registrado para o futuro (os textos “sem flicker” em `PROGRESS.md`, `docs/historico.md` e `docs/05-qualidade-e-testes.md` devem ser ajustados na próxima oportunidade); (2) médio — vibração de 100 ms ainda curta, alongar conforme explicado acima; (3) baixo — Exportar hoje compartilha o CSV inteiro conforme RF-09; perguntar Dia/Semana/Mês/Tudo é evolução de escopo para o futuro; (4) baixo — documentação declara ausência de flicker, divergente da validação humana.
+- **Verificação efetuada:** `./scripts/gate-rapido.sh` verde; `gitleaks git . --redact --no-banner` sem achados; `osv-scanner scan source -r .` sem problemas; CI do PR #10 no head `3577569` com `gate-rapido` e `gate-completo` concluídos com sucesso. O `gate-completo` local foi interrompido durante os testes instrumentados (50/99), sem falha registrada; a cobertura completa do head foi confirmada pelo CI. Capturas do aparelho e o restante dos itens não marcados por Erick não foram revalidados nesta revisão.

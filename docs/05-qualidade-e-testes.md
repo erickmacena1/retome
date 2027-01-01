@@ -56,9 +56,9 @@ osv-scanner scan source -r .
 ### Deltas do ajuste do Marco 01 (Etapa 06a)
 
 - Os comandos oficiais dos gates rápido e completo e os checks obrigatórios do CI (`gate-rapido` e `gate-completo`) permanecem os mesmos; sem ferramenta nem dependência nova.
-- Testes novos/ajustados cobrem: preferência de aparência (`sistema` padrão, `claro`, `escuro`) com persistência, aplicação global e controle segmentado em Configurações; limite de 60 caracteres Unicode após trim, contador “N/60” e preenchimento pelo nome do arquivo; toque longo em cartão da Início (disponível, indisponível e bloqueado) abrindo “Editar passatempo” sem iniciar sessão e ação de acessibilidade “Editar [nome exibido]”; Histórico abrindo com Dia selecionado; vibração leve e som padrão da notificação inicial; ausência de flicker/transição estável ao abrir Configurações.
+- Testes novos/ajustados cobrem: preferência de aparência (`sistema` padrão, `claro`, `escuro`) com persistência, aplicação global e controle segmentado em Configurações; limite de 60 caracteres Unicode após trim, contador “N/60” e preenchimento pelo nome do arquivo; toque longo em cartão da Início (disponível, indisponível e bloqueado) abrindo “Editar passatempo” sem iniciar sessão e ação de acessibilidade “Editar [nome exibido]”; Histórico abrindo com Dia selecionado; vibração leve e som padrão da notificação inicial; transição estável ao abrir Configurações nos testes instrumentados (o flicker perceptível no aparelho real permanece pendente).
 - Verificação visual do alinhamento vertical da lista de passatempos e do cartão agrupado no rodapé em claro/escuro e 360–430 dp; as imagens `07`, `08`, `10` e `12` são referências anteriores aos ajustes e vale o contrato textual.
-- O roteiro `docs/testes/marco-01.md` é atualizado com as novas verificações, sem remover ou enfraquecer as existentes, e continua exigindo validação humana antes da integração.
+- O roteiro `docs/testes/marco-01.md` foi atualizado com as novas verificações, sem remover ou enfraquecer as existentes, e revalidado por Erick em aparelho real com apontamentos não bloqueantes; permanece como referência de regressão.
 
 ## Skills externas para agentes
 
