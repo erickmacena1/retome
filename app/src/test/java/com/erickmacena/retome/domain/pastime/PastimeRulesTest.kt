@@ -14,23 +14,35 @@ class PastimeRulesTest {
     }
 
     @Test
-    fun `limita nome a 40 caracteres Unicode sem quebrar par substituto`() {
-        val quarenta = "a".repeat(40)
-        assertFalse(PastimeRules.excedeLimite(quarenta))
-        assertEquals(quarenta, PastimeRules.limitarNome("  $quarenta  "))
+    fun `limita nome a 60 caracteres Unicode sem quebrar par substituto`() {
+        val sessenta = "a".repeat(60)
+        assertFalse(PastimeRules.excedeLimite(sessenta))
+        assertEquals(sessenta, PastimeRules.limitarNome("  $sessenta  "))
 
-        val comEmoji = "Livro \uD83D\uDCDA ".repeat(10)
+        val comEmoji = "Livro \uD83D\uDCDA ".repeat(15)
         val limitado = PastimeRules.limitarNome(comEmoji)
-        assertEquals(40, limitado.codePointCount(0, limitado.length))
-        assertTrue(PastimeRules.excedeLimite("b".repeat(41)))
-        assertEquals(40, PastimeRules.limitarNome("b".repeat(41)).length)
+        assertEquals(60, limitado.codePointCount(0, limitado.length))
+        assertTrue(PastimeRules.excedeLimite("b".repeat(61)))
+        assertEquals(60, PastimeRules.limitarNome("b".repeat(61)).length)
+        val emoji = "\uD83D\uDCDA".repeat(61)
+        val limitadoEmoji = PastimeRules.limitarNome(emoji)
+        assertEquals(60, limitadoEmoji.codePointCount(0, limitadoEmoji.length))
+        assertEquals(120, limitadoEmoji.length)
+    }
+
+    @Test
+    fun `nomes com ate 40 caracteres continuam validos no limite de 60`() {
+        val nomeAntigo = "a".repeat(40)
+        assertEquals(ResultadoNome.Valido(nomeAntigo), PastimeRules.nomeParaSalvar(nomeAntigo))
+        assertFalse(PastimeRules.excedeLimite(nomeAntigo))
     }
 
     @Test
     fun `nomeParaSalvar remove personalizacao quando vazio e bloqueia acima do limite`() {
         assertEquals(ResultadoNome.Valido(null), PastimeRules.nomeParaSalvar("   "))
         assertEquals(ResultadoNome.Valido("Meu livro"), PastimeRules.nomeParaSalvar(" Meu livro "))
-        assertEquals(ResultadoNome.AcimaDoLimite, PastimeRules.nomeParaSalvar("c".repeat(41)))
+        assertEquals(ResultadoNome.Valido("c".repeat(60)), PastimeRules.nomeParaSalvar("c".repeat(60)))
+        assertEquals(ResultadoNome.AcimaDoLimite, PastimeRules.nomeParaSalvar("c".repeat(61)))
     }
 
     @Test
@@ -49,7 +61,7 @@ class PastimeRulesTest {
         assertEquals("Meu arquivo", PastimeRules.nomeDoArquivo("Meu arquivo."))
         val longo = "Livro muito comprido ".repeat(4) + ".epub"
         val nomeDoArquivo = PastimeRules.nomeDoArquivo(longo)
-        assertEquals(40, nomeDoArquivo.codePointCount(0, nomeDoArquivo.length))
+        assertEquals(60, nomeDoArquivo.codePointCount(0, nomeDoArquivo.length))
     }
 
     @Test

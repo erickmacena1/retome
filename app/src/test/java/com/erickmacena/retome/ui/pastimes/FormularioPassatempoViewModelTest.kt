@@ -117,15 +117,50 @@ class FormularioPassatempoViewModelTest {
     }
 
     @Test
-    fun `nome respeita limite de 40 caracteres Unicode`() {
+    fun `nome respeita limite de 60 caracteres Unicode`() {
         val ambiente = Ambiente()
         val vm = ambiente.adicionar()
-        vm.aoDigitarNome("a".repeat(45))
-        assertEquals(40, vm.estado.value.nome.texto.length)
+        vm.aoDigitarNome("a".repeat(65))
+        assertEquals(60, vm.estado.value.nome.texto.length)
 
-        vm.aoDigitarNome("\uD83D\uDCDA".repeat(50))
+        vm.aoDigitarNome("\uD83D\uDCDA".repeat(70))
         val texto = vm.estado.value.nome.texto
-        assertEquals(40, texto.codePointCount(0, texto.length))
+        assertEquals(60, texto.codePointCount(0, texto.length))
+        assertEquals(120, texto.length)
+    }
+
+    @Test
+    fun `nome com 60 caracteres apos trim e salvo e acima do limite e limitado`() {
+        val ambiente = Ambiente()
+        val vm = ambiente.adicionar()
+        vm.aoSelecionarApp(pacote, rotulo)
+        vm.aoDigitarNome("  " + "a".repeat(60) + "  ")
+        assertEquals(
+            60,
+            vm.estado.value.nome.texto
+                .trim()
+                .length,
+        )
+        vm.aoSalvar()
+        assertEquals(
+            "a".repeat(60),
+            ambiente.repo.atual
+                .single()
+                .customName,
+        )
+
+        val outroAmbiente = Ambiente()
+        val outro = outroAmbiente.adicionar()
+        outro.aoSelecionarApp(pacote, rotulo)
+        outro.aoDigitarNome("b".repeat(61))
+        assertEquals(60, outro.estado.value.nome.texto.length)
+        outro.aoSalvar()
+        assertEquals(
+            "b".repeat(60),
+            outroAmbiente.repo.atual
+                .single()
+                .customName,
+        )
     }
 
     @Test

@@ -1,7 +1,7 @@
 # 006 — Passatempos configurados e arquivo vinculado opcional
 
 - **Data:** 2026-12-27
-- **Status:** Vigente
+- **Status:** Substituído por 007
 
 ## Contexto
 

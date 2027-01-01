@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -46,6 +47,7 @@ import com.erickmacena.retome.domain.pastime.PastimeId
 import com.erickmacena.retome.domain.permissoes.StatusPermissao
 import com.erickmacena.retome.ui.components.CacoIlustracao
 import com.erickmacena.retome.ui.components.CacoSimbolo
+import com.erickmacena.retome.ui.components.DialogoNaoFoiPossivelAbrir
 import com.erickmacena.retome.ui.components.DialogoPassatempoIndisponivel
 import com.erickmacena.retome.ui.components.RetomeBotaoPrimario
 import com.erickmacena.retome.ui.components.RetomeBotaoTexto
@@ -76,6 +78,8 @@ fun InicioTela(
     onTentarNovamente: () -> Unit,
     onEditarPassatempo: (PastimeId) -> Unit,
     onIniciarSessao: (ItemPastime) -> Unit = {},
+    falhaAbertura: ItemPastime? = null,
+    onFecharFalhaAbertura: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var indisponivel by remember { mutableStateOf<ItemPastime?>(null) }
@@ -93,8 +97,6 @@ fun InicioTela(
                 estado = estado,
                 margem = margem,
                 onAdicionarPassatempo = onAdicionarPassatempo,
-                onAbrirHistorico = onAbrirHistorico,
-                onAbrirConfiguracoes = onAbrirConfiguracoes,
                 onConcederAcesso = onConcederAcesso,
                 onEntenderPermissoes = onEntenderPermissoes,
                 onAtivarNotificacoes = onAtivarNotificacoes,
@@ -107,8 +109,12 @@ fun InicioTela(
                         indisponivel = item
                     }
                 },
+                onEditarPassatempo = onEditarPassatempo,
                 modifier = Modifier.weight(1f),
             )
+            if (estado !is InicioUiState.Carregando) {
+                RodapeInicio(margem, onAbrirHistorico, onAbrirConfiguracoes)
+            }
         }
     }
     indisponivel?.let { item ->
@@ -124,6 +130,15 @@ fun InicioTela(
             )
         }
     }
+    falhaAbertura?.let { item ->
+        DialogoNaoFoiPossivelAbrir(
+            onCancelar = onFecharFalhaAbertura,
+            onEditar = {
+                onFecharFalhaAbertura()
+                onEditarPassatempo(item.pastime.id)
+            },
+        )
+    }
 }
 
 @Composable
@@ -131,13 +146,12 @@ private fun CorpoInicio(
     estado: InicioUiState,
     margem: androidx.compose.ui.unit.Dp,
     onAdicionarPassatempo: () -> Unit,
-    onAbrirHistorico: () -> Unit,
-    onAbrirConfiguracoes: () -> Unit,
     onConcederAcesso: () -> Unit,
     onEntenderPermissoes: () -> Unit,
     onAtivarNotificacoes: () -> Unit,
     onTentarNovamente: () -> Unit,
     onTocarCartao: (ItemPastime) -> Unit,
+    onEditarPassatempo: (PastimeId) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (estado) {
@@ -154,8 +168,6 @@ private fun CorpoInicio(
             InicioErro(
                 margem = margem,
                 onTentarNovamente = onTentarNovamente,
-                onAbrirHistorico = onAbrirHistorico,
-                onAbrirConfiguracoes = onAbrirConfiguracoes,
                 modifier = modifier,
             )
         }
@@ -165,8 +177,6 @@ private fun CorpoInicio(
                 ConteudoVazio(
                     margem = margem,
                     onAdicionarPassatempo = onAdicionarPassatempo,
-                    onAbrirHistorico = onAbrirHistorico,
-                    onAbrirConfiguracoes = onAbrirConfiguracoes,
                     modifier = modifier,
                 )
             } else {
@@ -174,11 +184,10 @@ private fun CorpoInicio(
                     estado = estado,
                     margem = margem,
                     onTocarCartao = onTocarCartao,
+                    onEditarPassatempo = onEditarPassatempo,
                     onConcederAcesso = onConcederAcesso,
                     onEntenderPermissoes = onEntenderPermissoes,
                     onAtivarNotificacoes = onAtivarNotificacoes,
-                    onAbrirHistorico = onAbrirHistorico,
-                    onAbrirConfiguracoes = onAbrirConfiguracoes,
                     modifier = modifier,
                 )
             }
@@ -190,8 +199,6 @@ private fun CorpoInicio(
 private fun InicioErro(
     margem: androidx.compose.ui.unit.Dp,
     onTentarNovamente: () -> Unit,
-    onAbrirHistorico: () -> Unit,
-    onAbrirConfiguracoes: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -200,19 +207,16 @@ private fun InicioErro(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = margem)
-                .padding(bottom = RetomeEspacamento.ExtraGrande),
-        verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.ExtraGrande),
+                .padding(vertical = RetomeEspacamento.Pequeno),
     ) {
-        RetomePainelErro(
-            titulo = stringResource(R.string.inicio_erro_titulo),
-            corpo = stringResource(R.string.inicio_erro_corpo),
-            acaoTexto = stringResource(R.string.acao_tentar_novamente),
-            onAcao = onTentarNovamente,
-        )
-        CartaoAgrupado(
-            onAbrirHistorico = onAbrirHistorico,
-            onAbrirConfiguracoes = onAbrirConfiguracoes,
-        )
+        Box(modifier = Modifier.fillMaxWidth().testTag("inicio_conteudo_erro")) {
+            RetomePainelErro(
+                titulo = stringResource(R.string.inicio_erro_titulo),
+                corpo = stringResource(R.string.inicio_erro_corpo),
+                acaoTexto = stringResource(R.string.acao_tentar_novamente),
+                onAcao = onTentarNovamente,
+            )
+        }
     }
 }
 
@@ -227,6 +231,7 @@ private fun CabecalhoInicio(
         modifier =
             Modifier
                 .fillMaxWidth()
+                .testTag("inicio_cabecalho")
                 .padding(horizontal = margem)
                 .padding(vertical = RetomeEspacamento.Grande),
         verticalAlignment = Alignment.CenterVertically,
@@ -254,33 +259,25 @@ private fun CabecalhoInicio(
 private fun ConteudoVazio(
     margem: androidx.compose.ui.unit.Dp,
     onAdicionarPassatempo: () -> Unit,
-    onAbrirHistorico: () -> Unit,
-    onAbrirConfiguracoes: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val cores = RetomeTheme.cores
-    Column(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(horizontal = margem)
-                .padding(top = RetomeEspacamento.Medio, bottom = RetomeEspacamento.ExtraGrande),
-        verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.ExtraGrande),
-    ) {
-        BoxWithConstraints(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentAlignment = Alignment.Center,
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val alturaMinima = maxHeight
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = alturaMinima)
+                    .padding(horizontal = margem)
+                    .padding(vertical = RetomeEspacamento.Pequeno),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
-            val alturaMinima = maxHeight
             Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .heightIn(min = alturaMinima)
-                        .padding(vertical = RetomeEspacamento.Grande),
+                modifier = Modifier.fillMaxWidth().testTag("inicio_conteudo_vazio"),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
             ) {
                 CacoIlustracao(tamanho = 128.dp)
                 Spacer(modifier = Modifier.height(RetomeEspacamento.Grande))
@@ -310,10 +307,6 @@ private fun ConteudoVazio(
                 )
             }
         }
-        CartaoAgrupado(
-            onAbrirHistorico = onAbrirHistorico,
-            onAbrirConfiguracoes = onAbrirConfiguracoes,
-        )
     }
 }
 
@@ -322,47 +315,61 @@ private fun ConteudoLista(
     estado: InicioUiState.Conteudo,
     margem: androidx.compose.ui.unit.Dp,
     onTocarCartao: (ItemPastime) -> Unit,
+    onEditarPassatempo: (PastimeId) -> Unit,
     onConcederAcesso: () -> Unit,
     onEntenderPermissoes: () -> Unit,
     onAtivarNotificacoes: () -> Unit,
-    onAbrirHistorico: () -> Unit,
-    onAbrirConfiguracoes: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val acessoConcedido = estado.permissoes.acessoUsoConcedido
     val bloqueio = if (acessoConcedido) null else estado.permissoes.acessoUso
-    Column(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = margem)
-                .padding(top = RetomeEspacamento.Pequeno, bottom = RetomeEspacamento.ExtraGrande),
-        verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.ExtraGrande),
-    ) {
-        if (bloqueio != null) {
-            PainelBloqueioAcessoUso(
-                status = bloqueio,
-                onConcederAcesso = onConcederAcesso,
-                onEntenderPermissoes = onEntenderPermissoes,
-            )
-        } else if (!estado.permissoes.notificacoesConcedidas) {
-            AvisoNotificacoes(onAtivar = onAtivarNotificacoes)
+    val alerta: (@Composable () -> Unit)? =
+        when {
+            bloqueio != null -> {
+                {
+                    PainelBloqueioAcessoUso(
+                        status = bloqueio,
+                        onConcederAcesso = onConcederAcesso,
+                        onEntenderPermissoes = onEntenderPermissoes,
+                    )
+                }
+            }
+
+            !estado.permissoes.notificacoesConcedidas -> {
+                { AvisoNotificacoes(onAtivar = onAtivarNotificacoes) }
+            }
+
+            else -> null
         }
-        Column(verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Medio)) {
+    val alertasComTag: (@Composable () -> Unit)? =
+        if (alerta != null) {
+            {
+                Box(modifier = Modifier.fillMaxWidth().testTag("inicio_alertas")) {
+                    alerta()
+                }
+            }
+        } else {
+            null
+        }
+    AreaCentralInicio(
+        margem = margem,
+        modifier = modifier,
+        alertas = alertasComTag,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().testTag("inicio_conteudo_lista"),
+            verticalArrangement = Arrangement.spacedBy(RetomeEspacamento.Medio),
+        ) {
             RetomeRotuloSecao(texto = stringResource(R.string.inicio_passatempos_rotulo))
             estado.itens.forEach { item ->
                 CartaoPassatempoInicio(
                     item = item,
                     bloqueio = bloqueio,
                     onTocar = { onTocarCartao(item) },
+                    onEditar = { onEditarPassatempo(item.pastime.id) },
                 )
             }
         }
-        CartaoAgrupado(
-            onAbrirHistorico = onAbrirHistorico,
-            onAbrirConfiguracoes = onAbrirConfiguracoes,
-        )
     }
 }
 
@@ -496,7 +503,7 @@ private fun AvisoNotificacoes(onAtivar: () -> Unit) {
 }
 
 @Composable
-private fun CartaoAgrupado(
+internal fun CartaoAgrupado(
     onAbrirHistorico: () -> Unit,
     onAbrirConfiguracoes: () -> Unit,
     modifier: Modifier = Modifier,

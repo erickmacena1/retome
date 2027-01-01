@@ -3,7 +3,8 @@ package com.erickmacena.retome.ui.pastimes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,11 +20,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -166,6 +169,7 @@ fun CartaoPassatempoInicio(
     item: ItemPastime,
     bloqueio: StatusPermissao?,
     onTocar: () -> Unit,
+    onEditar: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val cores = RetomeTheme.cores
@@ -173,6 +177,7 @@ fun CartaoPassatempoInicio(
     val bloqueado = bloqueio != null
     val motivo = item.problema?.let { textoProblema(it) }
     val rotuloAcessivel = rotuloAcessivelCartao(item.nomeExibido, bloqueio, motivo)
+    val rotuloEditar = stringResource(R.string.editar_pastime_desc, item.nomeExibido)
     val acaoLabel =
         if (!bloqueado && motivo != null) stringResource(R.string.cartao_problema_acao) else null
     val base =
@@ -183,14 +188,26 @@ fun CartaoPassatempoInicio(
             .border(RetomeDimensoes.BordaFina, cores.border, forma)
     val interativo =
         if (bloqueado) {
-            base.semantics(mergeDescendants = true) { contentDescription = rotuloAcessivel }
+            base
+                .pointerInput(onEditar) { detectTapGestures(onLongPress = { onEditar() }) }
+                .semantics(mergeDescendants = true) {
+                    contentDescription = rotuloAcessivel
+                    onLongClick(label = rotuloEditar) {
+                        onEditar()
+                        true
+                    }
+                }
         } else {
             base
-                .clickable(
+                .combinedClickable(
                     role = Role.Button,
                     onClickLabel = acaoLabel,
+                    onLongClickLabel = rotuloEditar,
+                    onLongClick = onEditar,
                     onClick = onTocar,
-                ).semantics(mergeDescendants = true) { contentDescription = rotuloAcessivel }
+                ).semantics(mergeDescendants = true) {
+                    contentDescription = rotuloAcessivel
+                }
         }
     Row(
         modifier =

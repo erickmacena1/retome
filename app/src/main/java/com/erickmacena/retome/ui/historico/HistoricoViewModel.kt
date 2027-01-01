@@ -41,7 +41,7 @@ class HistoricoViewModel(
 
     private var sessoes: List<Sessao> = emptyList()
     private var linhasInvalidas = false
-    private var periodoSelecionado = PeriodoHistorico.SEMANA
+    private var periodoSelecionado = PeriodoHistorico.DIA
     private var leitura: Job? = null
 
     init {

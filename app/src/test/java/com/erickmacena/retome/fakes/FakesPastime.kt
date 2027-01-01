@@ -7,6 +7,7 @@ import com.erickmacena.retome.data.pastime.ResultadoGravacao
 import com.erickmacena.retome.data.permissoes.GerenciadorPermissoes
 import com.erickmacena.retome.data.preferencias.Preferencias
 import com.erickmacena.retome.data.preferencias.PreferenciasRepository
+import com.erickmacena.retome.domain.configuracoes.Aparencia
 import com.erickmacena.retome.domain.pastime.LinkedFile
 import com.erickmacena.retome.domain.pastime.Pastime
 import com.erickmacena.retome.domain.pastime.PastimeId
@@ -124,6 +125,10 @@ class FakePreferenciasRepository(
 
     override suspend fun definirPastaCsvUri(uri: String?) {
         estado.value = estado.value.copy(pastaCsvUri = uri)
+    }
+
+    override suspend fun definirAparencia(aparencia: Aparencia) {
+        estado.value = estado.value.copy(aparencia = aparencia)
     }
 }
 
